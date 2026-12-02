@@ -1,0 +1,18 @@
+# Notebook support
+ipykernel
+ipywidgets
+
+# Data science
+numpy
+pandas
+matplotlib
+seaborn
+scipy
+scikit-learn
+
+# Data acquisition and storage
+requests
+openpyxl
+pyarrow
+duckdb
+pyyaml
