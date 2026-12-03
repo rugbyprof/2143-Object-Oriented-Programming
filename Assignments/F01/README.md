@@ -2,6 +2,15 @@
 
 The final covers the whole semester. Work through both tests and all nine worksheets, then check yourself against the keys below.
 
+### Practice Questions
+
+| File                                       | What it is                                                                                     |
+| :----------------------------------------- | :--------------------------------------------------------------------------------------------- |
+| [F01-Practice.md](./F01-Practice.md)       | 81 practice questions in 8 parts: variations of the quiz, worksheet, and test questions        |
+| [F01-Practice-Key.md](./F01-Practice-Key.md) | Answers, with the reason behind each one                                                    |
+
+Each practice question names the original it was based on (for example `W06 Q7`), so you can compare the two.
+
 | Type      | Folder         | Title                                                | Key                                                                               |
 | :-------- | :------------- | :--------------------------------------------------- | :-------------------------------------------------------------------------------- |
 | Test      | [T01](../T01/) | Test 1 — C++ Review and OOP Basics                   | [PDF](../T01/T01-Key.pdf)                                                         |
