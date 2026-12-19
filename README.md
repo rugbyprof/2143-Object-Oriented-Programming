@@ -4,6 +4,12 @@
   <img src="./images/cmps-2143-header.png" width="100%" alt="Midwestern State University — CMPS 2143 Object Oriented Programming in C++">
 </picture>
 
+<!-- <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="dark-mode-image.png">
+  <source media="(prefers-color-scheme: light)" srcset="light-mode-image.png">
+  <img alt="Description of the image" src="light-mode-image.png">
+</picture> -->
+
 # Spring 2027 Course Overview
 
 ## Contact Information
