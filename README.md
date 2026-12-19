@@ -1,30 +1,27 @@
-<img src="https://ik.imagekit.io/1922msu/msulogo.png" width="300">
+<p align="center">
+<img src="./images/cmps-2143-header.png">
+</p>
 
-# **Object-Oriented Programming - Fall 2026**
-
-# 1. Course Information
+# Spring 2027 Course Overview
 
 ## Contact Information
 
 - **Instructor:** Dr. Terry Griffin
 - **Office:** Bolin Hall 124-F
-- **Office Hours:** MW: 2:30 p.m. – 4:00 p.m.; TTh: 11:00 a.m. – 12:00 p.m.
 - **Office Phone:** (940) 397-4439
 - **Email:** terry.griffin@msutexas.edu
 
-## Important Dates, Times, and Location
-
-- **Course:** CMPS 2143 — Object-Oriented Programming
-- **Days:** Monday / Wednesday / Friday
-- **Time:** 11:00 a.m. – 11:50 a.m.
-- **Location:** Bolin 103
-- **Semester Start:** Monday August 23<sup>rd</sup>
-- **Semester End:** Friday December 4<sup>th</sup>
-- **Labor Day:** Monday September 7<sup>th</sup>
-- **Thanksgiving Holiday:** Wednesday November 25<sup>th</sup> – Sunday November 29<sup>th</sup>
-- **Last Day for "W":** Monday November 23<sup>rd</sup>
-- **Final Exam:** Monday December 7<sup>th</sup>, 10:30 a.m. – 12:30 p.m.
-
+## General Course Info
+- __Days:__ TR 12:30 p.m. - 1:50 p.m. 
+- [__Location:__](https://msutexas.edu/about/_assets/files/maps/campus-map-legend.pdf) BO 103
+- [__Semester:__](https://msutexas.edu/registrar/schedule/spring/index.php) Tuesday January 19<sup>th</sup> - Friday May 7<sup>th</sup>, 2027
+- [__Holidays:__](https://msutexas.edu/registrar/calendars) 
+  - __Spring Break__ Monday March 15<sup>th</sup> - Friday March 19<sup>th</sup>
+  - __Good Friday__ Friday March 26<sup>th</sup>
+- [__Last Day for “W”:__](https://msutexas.edu/registrar/calendars) Wednesday April 28<sup>th</sup>
+- [__Last Day of Class:__](https://msutexas.edu/registrar/calendars) Wednesday April 28<sup>th</sup>
+- [__Final Exam:__](https://msutexas.edu/registrar/schedule/finalexamschedule.php) Thursday May 13<sup>th</sup> 10:00 a.m. - 12:30 p.m.
+- 
 ## Course Communication
 
 - **Course Communication Platform:** Discord
@@ -56,7 +53,7 @@ Students should enter the course with experience in:
 
 ---
 
-# 2. Course Overview
+# Course Overview
 
 ## Course Description
 
@@ -82,7 +79,7 @@ The objective is to create useful abstractions.
 
 ---
 
-# 3. Learning Objectives
+## Learning Objectives
 
 By the end of the course, students should be able to:
 
@@ -106,11 +103,11 @@ By the end of the course, students should be able to:
 
 ---
 
-# 4. Course Content
+# Course Content
 
 ## Major Course Themes
 
-### User-Defined Types and Abstraction
+## User-Defined Types and Abstraction
 
 Classes will be treated as mechanisms for defining new types rather than simply grouping variables and functions.
 
@@ -127,7 +124,7 @@ Topics may include:
 - class invariants; and
 - `const` correctness.
 
-### Object Construction, Lifetime, and Ownership
+## Object Construction, Lifetime, and Ownership
 
 Students will study how objects are created, copied, moved, and destroyed.
 
@@ -151,7 +148,7 @@ Topics may include:
 - Rule of Five; and
 - Rule of Zero.
 
-### Operator Overloading and Natural Interfaces
+## Operator Overloading and Natural Interfaces
 
 C++ allows user-defined types to participate in many of the same operations as built-in types.
 
@@ -170,7 +167,7 @@ Topics may include:
 
 Operator overloading will be used to develop types whose operations are consistent with the abstraction they represent.
 
-### Object Relationships and Composition
+## Object Relationships and Composition
 
 Larger programs are constructed by combining objects with different responsibilities.
 
@@ -186,7 +183,7 @@ Topics may include:
 
 Composition will be compared with inheritance as an alternative method for constructing larger systems from smaller components.
 
-### Inheritance and Runtime Polymorphism
+## Inheritance and Runtime Polymorphism
 
 Inheritance will be studied as one mechanism for representing type relationships and supporting runtime polymorphism.
 
@@ -207,7 +204,7 @@ Topics may include:
 
 Students will distinguish between inheritance used to represent meaningful type relationships and inheritance used only for code reuse.
 
-### Generic Programming
+## Generic Programming
 
 C++ templates provide another form of polymorphism that does not depend on inheritance.
 
@@ -223,7 +220,7 @@ Topics may include:
 
 Students will compare runtime polymorphism with compile-time generic programming.
 
-### Standard Library Integration
+## Standard Library Integration
 
 The C++ standard library provides examples of reusable types and algorithms designed around common interfaces.
 
@@ -240,7 +237,7 @@ Topics may include:
 - ranges where appropriate; and
 - using user-defined types with standard containers and algorithms.
 
-### Object-Oriented Design
+## Object-Oriented Design
 
 The course will introduce principles intended to improve maintainability and reduce unnecessary complexity.
 
@@ -272,11 +269,11 @@ The following topics may be introduced as needed within assignments and projects
 - Git/GitHub workflow; and
 - development environment configuration.
 
-## Tentative Course Progression
+# Tentative Course Progression
 
 The exact sequence and pace may change based on class progress, assignments, projects, student questions, and topics that arise during the semester.
 
-### Part I — Classes and User-Defined Types
+## Part I — Classes and User-Defined Types
 
 - Classes and objects
 - Encapsulation and abstraction
@@ -285,7 +282,7 @@ The exact sequence and pace may change based on class progress, assignments, pro
 - `const` correctness
 - Class invariants
 
-### Part II — Value Types and Natural Interfaces
+## Part II — Value Types and Natural Interfaces
 
 - Function overloading
 - Operator overloading
@@ -294,7 +291,7 @@ The exact sequence and pace may change based on class progress, assignments, pro
 - Stream operators
 - Conversions
 
-### Part III — Lifetime and Resource Management
+## Part III — Lifetime and Resource Management
 
 - Destructors
 - Copy semantics
@@ -305,7 +302,7 @@ The exact sequence and pace may change based on class progress, assignments, pro
 - Move semantics
 - Rule of Three / Five / Zero
 
-### Part IV — Object Relationships
+## Part IV — Object Relationships
 
 - Association
 - Aggregation
@@ -325,7 +322,7 @@ The exact sequence and pace may change based on class progress, assignments, pro
 - Object slicing
 - Composition versus inheritance
 
-### Part VI — Generic Programming and the Standard Library
+## Part VI — Generic Programming and the Standard Library
 
 - Templates
 - Generic algorithms
@@ -334,7 +331,7 @@ The exact sequence and pace may change based on class progress, assignments, pro
 - Lambdas
 - Concepts where appropriate
 
-### Part VII — Software Design
+## Part VII — Software Design
 
 - Coupling and cohesion
 - Refactoring
@@ -345,9 +342,9 @@ The exact sequence and pace may change based on class progress, assignments, pro
 
 ---
 
-# 5. Coursework and Assessment
+# Coursework and Assessment
 
-## Programming Assignments
+##  Programming Assignments
 
 Programming assignments will emphasize both correctness and software design.
 
@@ -460,7 +457,7 @@ The GitHub portfolio will be evaluated separately as part of the final course gr
 
 ---
 
-# 6. Grading
+# Grading
 
 ## Grade Distribution
 
@@ -502,7 +499,7 @@ Programming assignments, quizzes, and examinations may build on material introdu
 
 ---
 
-# 7. Common Course Policies
+# Common Course Policies
 
 ## Participation
 
@@ -732,7 +729,7 @@ Recordings, course materials, slides, assignments, examinations, or other instru
 
 ---
 
-# 8. Department Resources and Policies
+# Department Resources and Policies
 
 ## Computer Science Tutoring
 
@@ -784,7 +781,7 @@ Students should consult the current MSU Student Handbook and Department of Compu
 
 ---
 
-# 9. University Policies and Resources
+# University Policies and Resources
 
 ## Academic Misconduct
 

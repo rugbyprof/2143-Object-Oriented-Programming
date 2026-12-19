@@ -1,8 +1,6 @@
 ## Resources
 
-| Is Due | Folder | Title | Description | Date Due | Days Left |
-| :----- | :----- | :---- | :---------- | -------: | :-------: |
-| — | [01-ftxui](./ftxui/) | NO TITLE | NO DESCRIPTION | N/A | N/A |
-| — | [02-sdl3](./sdl3/) | NO TITLE | NO DESCRIPTION | N/A | N/A |
+| Is Due | Folder        | Title                  | Description          |            Date Due | Days Left |
+| :----- | :------------ | :--------------------- | :------------------- | ------------------: | :-------: |
 
-<sup>Last Updated: 2026-11-23 (Mon @ 10:33)</sup>
+<sup>Last Updated: 2026-12-19 (Sat @ 12:36)</sup>
