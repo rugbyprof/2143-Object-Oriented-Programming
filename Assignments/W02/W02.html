@@ -1,0 +1,888 @@
+<title>Constructors, const &amp; static</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --paper: #f5f6f2;
+    --paper-line: #dfe3da;
+    --ink: #1c211d;
+    --ink-soft: #55605a;
+    --rule: #c7cec4;
+    --accent: #2f6f5e;
+    --accent-soft: #e4ede9;
+    --amber: #9c5a1f;
+    --amber-soft: #f3e6d6;
+    --code-bg: #eceee7;
+    --code-border: #d3d8cd;
+    --shadow: rgba(20, 30, 24, 0.18);
+    --wrap-bg: #e4e6de;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #14181a;
+      --paper-line: #23282a;
+      --ink: #e9ece6;
+      --ink-soft: #a9b3aa;
+      --rule: #3a413b;
+      --accent: #6fc2a8;
+      --accent-soft: #1c2f29;
+      --amber: #e0a25f;
+      --amber-soft: #332417;
+      --code-bg: #1c211f;
+      --code-border: #333b34;
+      --shadow: rgba(0, 0, 0, 0.5);
+      --wrap-bg: #0c0f0d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #14181a;
+    --paper-line: #23282a;
+    --ink: #e9ece6;
+    --ink-soft: #a9b3aa;
+    --rule: #3a413b;
+    --accent: #6fc2a8;
+    --accent-soft: #1c2f29;
+    --amber: #e0a25f;
+    --amber-soft: #332417;
+    --code-bg: #1c211f;
+    --code-border: #333b34;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --wrap-bg: #0c0f0d;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--wrap-bg);
+    color: var(--ink);
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    margin: 0;
+    padding: 2.5rem 1rem 4rem;
+  }
+
+  .wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.25rem;
+  }
+
+  .sheet {
+    width: 8.5in;
+    min-height: 11in;
+    flex: 0 0 auto;
+    background:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px),
+      var(--paper);
+    background-size: 0.25in 0.25in, 0.25in 0.25in, auto;
+    background-position: -1px -1px;
+    box-shadow: 0 12px 32px var(--shadow);
+    padding: 0.42in 0.62in;
+    position: relative;
+  }
+
+  .band {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.1in;
+    margin-bottom: 0.08in;
+  }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    font-family: "Archivo", sans-serif;
+    font-weight: 800;
+    font-size: 1.55rem;
+    letter-spacing: -0.01em;
+    margin: 0.05em 0 0;
+    text-wrap: balance;
+  }
+  .tagline {
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    margin-top: 0.08in;
+  }
+
+  .idbar {
+    display: flex;
+    gap: 1.4em;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.74rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.12in;
+    flex-wrap: wrap;
+  }
+  .idbar span { white-space: nowrap; }
+  .fill {
+    display: inline-block;
+    border-bottom: 1px solid var(--ink-soft);
+    min-width: 1.6in;
+    height: 1.05em;
+  }
+
+  .part-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0.1in 0 0.06in;
+  }
+  .part-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 0.04em 0.5em;
+  }
+  .part-title {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+  }
+  .part-note {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin-left: auto;
+  }
+
+  .copy {
+    font-size: 0.79rem;
+    line-height: 1.42;
+    margin: 0 0 0.08in;
+  }
+
+  ol.blanks {
+    margin: 0;
+    padding-left: 1.3em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.075in;
+  }
+  ol.blanks li {
+    font-size: 0.8rem;
+    line-height: 1.32;
+  }
+  .blank {
+    display: inline-block;
+    border-bottom: 1.3px solid var(--ink);
+    min-width: 1.15in;
+    height: 1em;
+    vertical-align: -0.15em;
+  }
+  code.k {
+    font-family: "JetBrains Mono", monospace;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 3px;
+    padding: 0.02em 0.32em;
+    font-size: 0.85em;
+  }
+
+  .wordbank {
+    margin-top: 0.08in;
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+    padding: 0.06in 0.14in;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.08in 0.3in;
+  }
+  .wordbank strong {
+    color: var(--ink);
+    font-family: "Source Sans 3", sans-serif;
+    font-weight: 600;
+    margin-right: 0.1in;
+  }
+
+  .snippet {
+    border-left: 3px solid var(--amber);
+    background: var(--amber-soft);
+    border-radius: 0 5px 5px 0;
+    padding: 0.06in 0.11in;
+    margin-bottom: 0.045in;
+  }
+  .snippet-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.04in;
+  }
+  pre {
+    margin: 0 0 0.06in;
+    overflow-x: auto;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0.06in 0.1in;
+  }
+  pre, pre code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.6rem;
+    line-height: 1.2;
+    color: var(--ink);
+    white-space: pre;
+  }
+  .prompt {
+    font-size: 0.73rem;
+    line-height: 1.26;
+  }
+  .answer-rule {
+    display: block;
+    border-bottom: 1px solid var(--ink-soft);
+    height: 0.17in;
+    margin-top: 0.03in;
+  }
+
+  .twocol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in;
+  }
+  .twocol .span2 { grid-column: 1 / -1; }
+
+  ol.saq {
+    margin: 0;
+    padding-left: 1.25em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05in;
+  }
+  ol.saq li {
+    font-size: 0.75rem;
+    line-height: 1.22;
+  }
+  ol.saq .answer-rule { margin-top: 0.02in; height: 0.11in; }
+  ol.saq .answer-rule + .answer-rule { margin-top: 0.03in; }
+
+  .diagram {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.62rem;
+    line-height: 1.3;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0.08in 0.14in;
+    margin: 0 0 0.08in;
+    white-space: pre;
+  }
+
+  .matchlist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05in;
+  }
+  .matchlist li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.3in;
+    font-size: 0.78rem;
+  }
+  .matchlist code.k { font-size: 0.82em; }
+  .verdict-blank {
+    display: inline-block;
+    border-bottom: 1.3px solid var(--ink);
+    min-width: 1.3in;
+    height: 1em;
+    flex: 0 0 auto;
+  }
+
+  .taskbox {
+    border: 1px dashed var(--rule);
+    border-radius: 5px;
+    background: var(--code-bg);
+    min-height: 1.9in;
+    padding: 0.08in 0.12in;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.62rem;
+    color: var(--ink-soft);
+    margin: 0 0 0.08in;
+  }
+  .taskbox .hint { font-style: italic; }
+
+  table.trace, table.cheat {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.74rem;
+    margin: 0 0 0.08in;
+  }
+  table.trace th, table.trace td,
+  table.cheat th, table.cheat td {
+    border: 1px solid var(--rule);
+    padding: 0.06in 0.09in;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.trace th, table.cheat th {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .predictgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in;
+    font-size: 0.75rem;
+  }
+  .predictgrid .obj { font-family: "JetBrains Mono", monospace; color: var(--accent); margin-bottom: 0.02in; }
+  .predictgrid dl { margin: 0; }
+  .predictgrid dt { display: inline-block; min-width: 0.6in; color: var(--ink-soft); }
+
+  .footer-rule {
+    position: absolute;
+    bottom: 0.3in;
+    left: 0.62in;
+    right: 0.62in;
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--rule);
+    padding-top: 0.06in;
+  }
+
+  @page { size: letter; margin: 0; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .wrap { gap: 0; align-items: stretch; }
+    .sheet {
+      box-shadow: none;
+      width: 8.5in;
+      min-height: 11in;
+      page-break-after: always;
+    }
+  }
+  @media (max-width: 9in) {
+    .sheet { width: 100%; min-width: 8.5in; }
+  }
+  pre, code, .diagram { font-variant-ligatures: none; }   /* show >= and != as typed */
+  .twocol { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }   /* long code lines must not squeeze the other column */
+  .compact table.cheat { font-size: 0.71rem; }   /* cheat-sheet page: tighter tables */
+  .compact table.cheat th, .compact table.cheat td { padding: 0.04in 0.08in; }
+</style>
+
+
+<div class="wrap">
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band">
+      <div>
+        <div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div>
+        <h1>Constructors, <code>const</code> &amp; <code>static</code> &mdash; Building Valid Objects</h1>
+        <div class="tagline">Review worksheet &mdash; default, parameterized, and overloaded constructors, member initializer lists, delegating constructors, <code>this</code>, <code>const</code> member functions, <code>static</code> members, class invariants, and <code>enum class</code></div>
+      </div>
+    </div>
+    <div class="idbar">
+      <span>Name <span class="fill"></span></span>
+      <span>Date <span class="fill" style="min-width:1in;"></span></span>
+      <span>GitHub user <span class="fill" style="min-width:1.3in;"></span></span>
+    </div>
+
+    <p class="copy">Answer on this sheet <strong>or</strong> in the Markdown template <code class="k">W02-Answers.md</code>. Either way, the template goes into your course repo by <strong>11:59 p.m. Tuesday, February 2</strong>. Most of the worksheet uses the <code class="k">Time</code> class below, so keep this page handy.</p>
+
+    <div class="part-head">
+      <span class="part-tag">part 1</span>
+      <span class="part-title">Which Constructor Runs?</span>
+      <span class="part-note">default, parameterized, overloaded</span>
+    </div>
+    <p class="copy">A <strong>constructor</strong> runs automatically every time an object is created. Its job is to put the object into a valid state. A class can <strong>overload</strong> constructors, and the compiler picks one from the arguments, just as it does for ordinary functions. <code class="k">Time</code> stores one number, the minutes after midnight, and works out the hour and minute from it.</p>
+    <pre><code>// Time.h
+#pragma once
+
+#include &lt;string&gt;
+
+enum class Period { AM, PM };
+
+class Time {
+public:
+    Time();                                     // midnight: 12:00 AM
+    Time(int hour, int minute);                 // 24-hour clock
+    Time(int hour, int minute, Period period);  // 12-hour clock: (9, 30, Period::PM)
+
+    int hour() const;                           // 0 to 23
+    int minute() const;                         // 0 to 59
+    Period period() const;
+    std::string toString() const;               // "9:05 PM"
+    Time&amp; addMinutes(int minutes);              // may be negative; returns *this
+
+    static int count();                         // Time objects constructed so far
+    static constexpr int kMinutesPerDay = 1440;
+
+private:
+    static int wrap(int minutes);               // any int -&gt; 0 .. 1439
+    int minutes_;                               // minutes after midnight
+    static int count_;
+};</code></pre>
+
+    <div class="snippet">
+      <div class="snippet-head"><span>Question 1</span><span>which one, and what time?</span></div>
+      <div class="prompt" style="margin-bottom:0.04in;">For each line, name the constructor that runs: <strong>()</strong>, <strong>(h, m)</strong>, <strong>(h, m, p)</strong>, or <strong>error / not an object</strong>. Then write what <code class="k">toString()</code> returns. The constructors wrap around midnight (Part 6).</div>
+      <table class="trace">
+        <tr><th style="width:2.1in;">Line</th><th style="width:1.6in;">Constructor</th><th><code>toString()</code></th></tr>
+        <tr><td><code class="k">Time a;</code></td><td></td><td></td></tr>
+        <tr><td><code class="k">Time b(9, 5);</code></td><td></td><td></td></tr>
+        <tr><td><code class="k">Time c{21, 30};</code></td><td></td><td></td></tr>
+        <tr><td><code class="k">Time d(9, 30, Period::PM);</code></td><td></td><td></td></tr>
+        <tr><td><code class="k">Time e(25, 70);</code></td><td></td><td></td></tr>
+        <tr><td><code class="k">Time f();</code></td><td></td><td></td></tr>
+        <tr><td><code class="k">Time g(9);</code></td><td></td><td></td></tr>
+      </table>
+    </div>
+
+    <div class="footer-rule"><span>2143 &middot; Week 2 &middot; due Tue Feb 2</span><span>page 1 of 7</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band">
+      <div>
+        <div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div>
+        <h1>Constructors, <code>const</code> &amp; <code>static</code> &mdash; Building Valid Objects</h1>
+        <div class="tagline">Review worksheet &mdash; default, parameterized, and overloaded constructors, member initializer lists, delegating constructors, <code>this</code>, <code>const</code> member functions, <code>static</code> members, class invariants, and <code>enum class</code></div>
+      </div>
+    </div>
+    <div class="snippet">
+      <div class="snippet-head"><span>Question 2</span><span>short answer</span></div>
+      <ol class="blanks">
+        <li><code class="k">Time f();</code> compiles, but <code class="k">f.hour()</code> on the next line doesn't. What did <code class="k">Time f();</code> actually declare? Write two ways to make a default <code class="k">Time</code> object. <span class="answer-rule"></span><span class="answer-rule"></span></li>
+        <li>Why is it a good thing that <code class="k">Time g(9);</code> is an error, rather than quietly making some time? <span class="answer-rule"></span></li>
+        <li><code class="k">Time</code> has no way to make an object with garbage in <code class="k">minutes_</code>. Why does that matter? <span class="answer-rule"></span></li>
+      </ol>
+    </div>
+
+    <div class="part-head">
+      <span class="part-tag">part 2</span>
+      <span class="part-title">Member Initializer Lists and <code>this</code></span>
+      <span class="part-note">initialize, don't assign</span>
+    </div>
+    <p class="copy">A <strong>member initializer list</strong> (<code class="k">: minutes_(...)</code>) gives each member its first value <em>as it is created</em>. Code in the constructor's body runs later and can only <em>assign</em> to members that already exist. Use the list for <code class="k">const</code> members, references, and members with no default constructor. Members are always initialized in the order they're <strong>declared in the class</strong>, whatever order the list uses. Inside a member function, <code class="k">this</code> points to the object the function was called on.</p>
+
+    <div class="twocol">
+      <div class="snippet">
+        <div class="snippet-head"><span>Case A</span><span>compiles, but&hellip;</span></div>
+        <pre><code>class Point {
+public:
+    Point(int x, int y) {
+        x = x;
+        y = y;
+    }
+    void print() const {
+        cout &lt;&lt; "(" &lt;&lt; x &lt;&lt; ", "
+             &lt;&lt; y &lt;&lt; ")\n";
+    }
+private:
+    int x = 0;
+    int y = 0;
+};
+// Point p(3, 4); p.print();</code></pre>
+        <div class="prompt">What does it print, and why? Fix it two ways: once with <code class="k">this</code>, and once with an initializer list.</div>
+        <span class="answer-rule"></span>
+        <span class="answer-rule"></span>
+        <span class="answer-rule"></span>
+      </div>
+
+      <div class="snippet">
+        <div class="snippet-head"><span>Case B</span><span>compiles? Y / N</span></div>
+        <pre><code>class Account {
+public:
+    Account(int id, double balance) {
+        id_ = id;
+        balance_ = balance;
+    }
+private:
+    const int id_;
+    double balance_;
+};
+// Account a(42, 100.0);</code></pre>
+        <div class="prompt">What's wrong? Rewrite the constructor so it works.</div>
+        <span class="answer-rule"></span>
+        <span class="answer-rule"></span>
+        <span class="answer-rule"></span>
+        <span class="answer-rule"></span>
+      </div>
+    </div>
+
+    <div class="footer-rule"><span>2143 &middot; Week 2 &middot; due Tue Feb 2</span><span>page 2 of 7</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band">
+      <div>
+        <div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div>
+        <h1>Constructors, <code>const</code> &amp; <code>static</code> &mdash; Building Valid Objects</h1>
+        <div class="tagline">Review worksheet &mdash; default, parameterized, and overloaded constructors, member initializer lists, delegating constructors, <code>this</code>, <code>const</code> member functions, <code>static</code> members, class invariants, and <code>enum class</code></div>
+      </div>
+    </div>
+    <div class="part-head">
+      <span class="part-tag">part 2</span>
+      <span class="part-title">Member Initializer Lists (continued)</span>
+    </div>
+    <div class="twocol">
+      <div class="snippet">
+        <div class="snippet-head"><span>Case C</span><span>compiles, but&hellip;</span></div>
+        <pre><code>class Alarm {
+public:
+    Alarm(int hour, int minute) {
+        time_ = Time(hour, minute);
+    }
+private:
+    Time time_;
+};
+
+int main() {
+    Alarm wakeUp(6, 45);
+    cout &lt;&lt; Time::count() &lt;&lt; "\n";
+}</code></pre>
+        <div class="prompt">Only one <code class="k">Alarm</code> was made, but this prints <code class="k">2</code>. Where did the second <code class="k">Time</code> come from? Rewrite the constructor so it prints <code class="k">1</code>. If <code class="k">Time</code> had <em>no</em> default constructor, which version would still compile?</div>
+        <span class="answer-rule"></span>
+        <span class="answer-rule"></span>
+        <span class="answer-rule"></span>
+        <span class="answer-rule"></span>
+      </div>
+
+      <div class="snippet">
+        <div class="snippet-head"><span>Case D</span><span>compiles, but&hellip;</span></div>
+        <pre><code>class Range {
+public:
+    Range(int low, int size)
+        : low_(low), high_(low_ + size) {
+    }
+    int low() const { return low_; }
+    int high() const { return high_; }
+private:
+    int high_;
+    int low_;
+};
+
+// Range r(10, 5);
+// cout &lt;&lt; r.low() &lt;&lt; " " &lt;&lt; r.high();</code></pre>
+        <div class="prompt">You'd expect <code class="k">10 15</code>, but <code class="k">high()</code> returns garbage. The list looks correct. Why does it fail? Give two different fixes.</div>
+        <span class="answer-rule"></span>
+        <span class="answer-rule"></span>
+        <span class="answer-rule"></span>
+        <span class="answer-rule"></span>
+      </div>
+    </div>
+
+    <div class="part-head">
+      <span class="part-tag">part 3</span>
+      <span class="part-title">Delegating Constructors and <code>*this</code></span>
+      <span class="part-note">write it once</span>
+    </div>
+    <p class="copy">A <strong>delegating constructor</strong> hands the work to another constructor of the same class. Here are three of <code class="k">Time</code>'s member function definitions:</p>
+    <pre><code>Time::Time() : Time(0, 0) {
+}
+
+Time::Time(int hour, int minute) : minutes_(wrap(hour * 60 + minute)) {
+    ++count_;
+}
+
+Time::Time(int hour, int minute, Period period)
+    : Time(hour % 12 + (period == Period::PM ? 12 : 0), minute) {
+}
+
+Time&amp; Time::addMinutes(int minutes) {
+    minutes_ = wrap(minutes_ + minutes);
+    return *this;
+}</code></pre>
+
+    <div class="snippet">
+      <div class="snippet-head"><span>Question 3</span><span>short answer</span></div>
+      <ol class="blanks">
+        <li>How many times does <code class="k">++count_</code> run for <code class="k">Time d(9, 30, Period::PM);</code>? <span class="blank" style="min-width:0.4in;"></span> Give two reasons delegating beats copying the body into all three constructors. <span class="answer-rule"></span><span class="answer-rule"></span></li>
+        <li><code class="k">Time(12, 15, Period::AM)</code> is 15 minutes after midnight. Show that the delegation gets this right: what does it pass to <code class="k">Time(int, int)</code>? <span class="answer-rule"></span></li>
+      </ol>
+    </div>
+
+    <div class="footer-rule"><span>2143 &middot; Week 2 &middot; due Tue Feb 2</span><span>page 3 of 7</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band">
+      <div>
+        <div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div>
+        <h1>Constructors, <code>const</code> &amp; <code>static</code> &mdash; Building Valid Objects</h1>
+        <div class="tagline">Review worksheet &mdash; default, parameterized, and overloaded constructors, member initializer lists, delegating constructors, <code>this</code>, <code>const</code> member functions, <code>static</code> members, class invariants, and <code>enum class</code></div>
+      </div>
+    </div>
+    <div class="snippet">
+      <div class="snippet-head"><span>Question 4</span><span>chaining with <code>*this</code></span></div>
+      <ol class="blanks">
+        <li><code class="k">Time t(23, 0); t.addMinutes(30).addMinutes(45);</code> &nbsp;Now <code class="k">t.toString()</code> is <span class="blank" style="min-width:1in;"></span>. Why can the second <code class="k">addMinutes</code> be called on the result of the first? <span class="answer-rule"></span></li>
+        <li>Suppose <code class="k">addMinutes</code> returned <code class="k">Time</code> instead of <code class="k">Time&amp;</code>. It still compiles. What would <code class="k">t</code> be after the same line, and why? <span class="answer-rule"></span><span class="answer-rule"></span></li>
+      </ol>
+    </div>
+
+    <div class="snippet">
+      <div class="snippet-head"><span>Case E</span><span>compiles? Y / N</span></div>
+      <div class="twocol">
+        <pre style="margin:0;"><code>class Point {
+public:
+    Point() : Point(0, 0) {}
+    Point(int x = 0, int y = 0)
+        : x_(x), y_(y) {}
+private:
+    int x_;
+    int y_;
+};
+
+int main() {
+    Point a;
+    Point b(3);
+    Point c(3, 4);
+}</code></pre>
+        <div>
+          <div class="prompt">With default arguments, one constructor can take 0, 1, or 2 arguments. Which line fails, and why? What's the smallest fix?</div>
+          <span class="answer-rule"></span>
+          <span class="answer-rule"></span>
+          <span class="answer-rule"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="part-head">
+      <span class="part-tag">part 4</span>
+      <span class="part-title"><code>const</code> Correctness</span>
+      <span class="part-note">promises the compiler checks</span>
+    </div>
+    <p class="copy">A <strong><code>const</code> member function</strong> (<code class="k">int hour() const;</code>) promises not to change the object. On a <code class="k">const</code> object, or through a <code class="k">const&amp;</code>, only <code class="k">const</code> member functions can be called.</p>
+
+    <div class="snippet">
+      <div class="snippet-head"><span>Case F</span><span>three errors</span></div>
+      <div class="twocol">
+        <pre style="margin:0;"><code>class Point {
+public:
+    Point(int x, int y) : x_(x), y_(y) {
+    }
+    int x() {
+        return x_;
+    }
+    int y() const {
+        ++reads_;
+        return y_;
+    }
+private:
+    int x_;
+    int y_;
+    int reads_ = 0;
+};
+
+double distance(const Point&amp; a, const Point&amp; b) {
+    int dx = a.x() - b.x();
+    int dy = a.y() - b.y();
+    return std::sqrt(dx * dx + dy * dy);
+}</code></pre>
+        <div>
+          <div class="prompt">Find all three errors and explain each one. (Two come from the same mistake.)</div>
+          <span class="answer-rule"></span>
+          <span class="answer-rule"></span>
+          <span class="answer-rule"></span>
+          <span class="answer-rule"></span>
+          <div class="prompt" style="margin-top:0.06in;">Why does <code class="k">distance</code> take <code class="k">const Point&amp;</code> rather than <code class="k">Point</code> or <code class="k">Point&amp;</code>? Give one reason for each.</div>
+          <span class="answer-rule"></span>
+          <span class="answer-rule"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-rule"><span>2143 &middot; Week 2 &middot; due Tue Feb 2</span><span>page 4 of 7</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band">
+      <div>
+        <div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div>
+        <h1>Constructors, <code>const</code> &amp; <code>static</code> &mdash; Building Valid Objects</h1>
+        <div class="tagline">Review worksheet &mdash; default, parameterized, and overloaded constructors, member initializer lists, delegating constructors, <code>this</code>, <code>const</code> member functions, <code>static</code> members, class invariants, and <code>enum class</code></div>
+      </div>
+    </div>
+    <div class="snippet">
+      <div class="snippet-head"><span>Question 5</span><span>should it be <code>const</code>?</span></div>
+      <div class="prompt" style="margin-bottom:0.05in;">For each member of <code class="k">Time</code>, write <strong>const</strong>, <strong>not const</strong>, or <strong>can't be const</strong>, with a few words of reason.</div>
+      <ul class="matchlist">
+        <li><span><code class="k">int hour()</code></span> <span class="verdict-blank" style="min-width:3.4in;"></span></li>
+        <li><span><code class="k">std::string toString()</code></span> <span class="verdict-blank" style="min-width:3.4in;"></span></li>
+        <li><span><code class="k">Time&amp; addMinutes(int minutes)</code></span> <span class="verdict-blank" style="min-width:3.4in;"></span></li>
+        <li><span><code class="k">Time(int hour, int minute)</code></span> <span class="verdict-blank" style="min-width:3.4in;"></span></li>
+        <li><span><code class="k">static int count()</code></span> <span class="verdict-blank" style="min-width:3.4in;"></span></li>
+      </ul>
+    </div>
+
+    <div class="part-head">
+      <span class="part-tag">part 5</span>
+      <span class="part-title"><code>static</code> Members</span>
+      <span class="part-note">one per class, not one per object</span>
+    </div>
+    <p class="copy">A <strong>static data member</strong> belongs to the class itself. All objects share one copy. A <strong>static member function</strong> is called on the class (<code class="k">Time::count()</code>), has no <code class="k">this</code>, and so can't touch any one object's members. A static data member must be <em>defined</em> exactly once, in a <code class="k">.cpp</code> file: <code class="k">int Time::count_ = 0;</code></p>
+    <div class="twocol">
+      <pre style="margin:0;"><code>cout &lt;&lt; Time::count() &lt;&lt; " ";
+Time a;
+Time b(9, 30);
+Time c(9, 30, Period::PM);
+cout &lt;&lt; Time::count() &lt;&lt; " "
+     &lt;&lt; a.count() &lt;&lt; " ";
+Time trip[2];
+cout &lt;&lt; Time::count() &lt;&lt; "\n";</code></pre>
+      <pre style="margin:0;"><code>// Case G, in Time.cpp
+int Time::count() {
+    return count_ + minutes_;
+}</code></pre>
+    </div>
+
+    <div class="snippet" style="margin-top:0.08in;">
+      <div class="snippet-head"><span>Question 6</span><span>static</span></div>
+      <ol class="blanks">
+        <li>The left program prints <span class="blank" style="min-width:1.4in;"></span>. (Hint: what does <code class="k">Time trip[2];</code> construct?)</li>
+        <li><code class="k">a.count()</code> compiles. Is it a different count from <code class="k">Time::count()</code>? <span class="answer-rule"></span></li>
+        <li>Case G doesn't compile. Why can't a static member function use <code class="k">minutes_</code>? <span class="answer-rule"></span></li>
+        <li><code class="k">sizeof(Time)</code> is 4 bytes: one <code class="k">int</code>. Where are <code class="k">count_</code> and <code class="k">kMinutesPerDay</code> stored, and why does it matter that they aren't in every object? <span class="answer-rule"></span><span class="answer-rule"></span></li>
+      </ol>
+    </div>
+
+    <div class="part-head">
+      <span class="part-tag">part 6</span>
+      <span class="part-title">Class Invariants</span>
+      <span class="part-note">the rule that's always true</span>
+    </div>
+    <p class="copy">A <strong>class invariant</strong> is a rule about an object's data that holds whenever outside code can see the object. For <code class="k">Time</code> it's <code class="k">0 &lt;= minutes_ &lt; 1440</code>. Constructors <em>establish</em> it, non-<code class="k">const</code> members <em>preserve</em> it, and <code class="k">private</code> stops anyone else from breaking it. <code class="k">Time</code> keeps it with <code class="k">wrap</code>:</p>
+    <pre><code>int Time::wrap(int minutes) {
+    return (minutes % kMinutesPerDay + kMinutesPerDay) % kMinutesPerDay;
+}</code></pre>
+
+    <div class="footer-rule"><span>2143 &middot; Week 2 &middot; due Tue Feb 2</span><span>page 5 of 7</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band">
+      <div>
+        <div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div>
+        <h1>Constructors, <code>const</code> &amp; <code>static</code> &mdash; Building Valid Objects</h1>
+        <div class="tagline">Review worksheet &mdash; default, parameterized, and overloaded constructors, member initializer lists, delegating constructors, <code>this</code>, <code>const</code> member functions, <code>static</code> members, class invariants, and <code>enum class</code></div>
+      </div>
+    </div>
+    <div class="snippet">
+      <div class="snippet-head"><span>Question 7</span><span>trace <code>wrap</code></span></div>
+      <table class="trace">
+        <tr><th style="width:1.4in;"><code>minutes</code></th><th style="width:1.5in;"><code>minutes % 1440</code></th><th style="width:1.5in;"><code>wrap(minutes)</code></th><th>As a time</th></tr>
+        <tr><td>1570 &nbsp;<em>(from <code class="k">Time e(25, 70)</code>)</em></td><td></td><td></td><td></td></tr>
+        <tr><td>-60 &nbsp;<em>(from <code class="k">Time(-1, 0)</code>)</em></td><td></td><td></td><td></td></tr>
+        <tr><td>2880</td><td></td><td></td><td></td></tr>
+        <tr><td>-1500</td><td></td><td></td><td></td></tr>
+      </table>
+      <ol class="blanks">
+        <li>Why isn't <code class="k">minutes % 1440</code> enough on its own? <span class="answer-rule"></span></li>
+        <li>Which members of <code class="k">Time</code> must you check to be sure the invariant always holds? Why can you skip the <code class="k">const</code> ones? <span class="answer-rule"></span><span class="answer-rule"></span></li>
+        <li><code class="k">Time</code> <em>wraps</em> bad input. A <code class="k">Thermostat</code> (Question 9) <em>clamps</em> it to its range instead. Give one class where wrapping is right and one where clamping is right. <span class="answer-rule"></span></li>
+      </ol>
+    </div>
+
+    <div class="part-head">
+      <span class="part-tag">part 7</span>
+      <span class="part-title"><code>enum class</code></span>
+      <span class="part-note">a type with named values</span>
+    </div>
+    <p class="copy">An <strong><code>enum class</code></strong> makes a new type with a fixed set of named values. Unlike a plain C <code class="k">enum</code>, its names stay <strong>inside</strong> the type (<code class="k">Period::PM</code>), and it <strong>doesn't convert</strong> to <code class="k">int</code> unless you ask.</p>
+    <div class="twocol">
+      <pre style="margin:0;"><code>enum class Period { AM, PM };
+
+int main() {
+    Period p = PM;                          // line 4
+    Period q = Period::AM;                  // line 5
+    int n = Period::PM;                     // line 6
+    if (q == 0) {                           // line 7
+        cout &lt;&lt; "morning\n";
+    }
+    int m = static_cast&lt;int&gt;(Period::PM);   // line 10
+}</code></pre>
+      <pre style="margin:0;"><code>// plain C-style enums
+enum Color { Red, Orange, Green };
+enum Fruit { Apple, Orange, Banana };</code></pre>
+    </div>
+
+    <div class="snippet" style="margin-top:0.08in;">
+      <div class="snippet-head"><span>Question 8</span><span>which lines compile?</span></div>
+      <ol class="blanks">
+        <li>Lines 4&ndash;10 (left): list the lines that <strong>don't</strong> compile, with a reason for each. What is <code class="k">m</code>? <span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></li>
+        <li>The two plain <code class="k">enum</code>s (right) don't compile together. Why? How would <code class="k">enum class</code> fix it? <span class="answer-rule"></span><span class="answer-rule"></span></li>
+        <li><code class="k">Time</code> could have used <code class="k">bool isPM</code> instead of <code class="k">Period</code>. Which is clearer at the call site, <code class="k">Time(9, 30, true)</code> or <code class="k">Time(9, 30, Period::PM)</code>? Why? <span class="answer-rule"></span></li>
+      </ol>
+    </div>
+
+    <div class="footer-rule"><span>2143 &middot; Week 2 &middot; due Tue Feb 2</span><span>page 6 of 7</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band">
+      <div>
+        <div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div>
+        <h1>Constructors, <code>const</code> &amp; <code>static</code> &mdash; Building Valid Objects</h1>
+        <div class="tagline">Review worksheet &mdash; default, parameterized, and overloaded constructors, member initializer lists, delegating constructors, <code>this</code>, <code>const</code> member functions, <code>static</code> members, class invariants, and <code>enum class</code></div>
+      </div>
+    </div>
+    <div class="snippet">
+      <div class="snippet-head"><span>Question 9 &mdash; Write It</span><span><code>Thermostat</code></span></div>
+      <div class="prompt" style="margin-bottom:0.04in;">Write a complete <code class="k">Thermostat</code> class, with every member function defined inside the class. It must have:</div>
+      <ul class="copy" style="margin:0 0 0.05in;padding-left:1.2em;">
+        <li><code class="k">enum class Mode { Off, Heat, Cool };</code></li>
+        <li>An invariant: the target temperature is always from 50 to 90 &deg;F. Any value outside that range is <em>clamped</em> (95 becomes 90). Write the check <strong>once</strong>, in a private helper.</li>
+        <li><code class="k">Thermostat(int target, Mode mode)</code>, using a member initializer list.</li>
+        <li><code class="k">Thermostat()</code>: 70 &deg;F and <code class="k">Mode::Off</code>, by <strong>delegating</strong>.</li>
+        <li>Getters <code class="k">target()</code> and <code class="k">mode()</code>, marked correctly, and <code class="k">setTarget(int)</code>, which keeps the invariant.</li>
+        <li>A static count of how many <code class="k">Thermostat</code>s have been constructed, with a static <code class="k">count()</code> function.</li>
+      </ul>
+      <div class="taskbox" style="min-height:4.4in;"></div>
+      <div class="prompt">With your class, what does this print? <code class="k">Thermostat a; Thermostat b(95, Mode::Cool); const Thermostat c(40, Mode::Heat); b.setTarget(68);</code> then <code class="k">a.target()</code>, <code class="k">b.target()</code>, <code class="k">c.target()</code>, <code class="k">Thermostat::count()</code>: <span class="blank" style="min-width:1.6in;"></span></div>
+    </div>
+
+    <div class="part-head">
+      <span class="part-tag">part 8</span>
+      <span class="part-title">Short Answer</span>
+      <span class="part-note">your own words</span>
+    </div>
+    <ol class="saq" style="gap:0.1in;">
+      <li>Name three situations where a member <strong>must</strong> be set in the initializer list, not in the constructor body.
+        <span class="answer-rule"></span><span class="answer-rule"></span>
+      </li>
+      <li>In W01, <code class="k">Stack</code>'s rule was <code class="k">-1 &lt;= top_ &lt;= kCapacity - 1</code>. Using this week's words, which <code class="k">Stack</code> members establish, preserve, or can't affect that invariant?
+        <span class="answer-rule"></span><span class="answer-rule"></span>
+      </li>
+    </ol>
+
+    <div class="footer-rule"><span>2143 &middot; Week 2 &middot; due Tue Feb 2</span><span>page 7 of 7</span></div>
+  </section>
+
+</div>
