@@ -1,0 +1,10 @@
+# A small, quick fight for testing your changes.
+
+team Two Friends
+Barbarian  Brom   2
+Rogue      Lyra   2
+
+team The Ambush
+Goblin     Snik
+Goblin     Snak
+Skeleton   Rattles

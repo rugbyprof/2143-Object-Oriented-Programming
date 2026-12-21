@@ -1,0 +1,51 @@
+Seed: 3
+=== The Lantern Company vs The Bonepile ===
+Initiative: Seraphine 20, Lyra 12, Brienne 8, Tobin 8, Grak 5, Rattles 3, Clatter 3, Snik 3, Mog 1  [d20=7 d20=9 d20=18 d20=8 d20=1 d20=1 d20=1 d20=6 d20=2]
+--- Round 1 ---
+Seraphine -> Rattles: Burning Hands, save 8 vs DC 13 FAILED, 11 fire (Rattles 13 -> 2)  [3d6=11 d20=6]
+Seraphine -> Clatter: Burning Hands, save 12 vs DC 13 FAILED, 11 fire (Clatter 13 -> 2)  [d20=10]
+Seraphine -> Snik: Burning Hands, save 9 vs DC 13 FAILED, 11 fire (Snik 7 -> 0)  [d20=7]
+Snik falls!
+Lyra -> Clatter: shortsword 21 vs AC 13 HIT, 10 piercing (Clatter 2 -> 0)  [d4=2 d20=16 1d6=1 2d6=6]
+Clatter falls!
+Brienne -> Rattles: longsword 15 vs AC 13 HIT, 11 slashing (Rattles 2 -> 0)  [d3=1 d20=10 1d8=8]
+Rattles falls!
+Tobin -> Grak: Sacred Flame, save 18 vs DC 13 SAVED, no damage  [d4=3 1d8=1 d20=19]
+Grak -> Lyra: greatclub 21 vs AC 14 HIT, 14 bludgeoning (Lyra 24 -> 10)  [d4=2 d20=15 2d8=10]
+Mog -> Seraphine: greatclub 18 vs AC 12 HIT, 11 bludgeoning (Seraphine 17 -> 6)  [d4=3 d20=12 2d8=7]
+--- Round 2 ---
+Seraphine -> Grak: Burning Hands, save 0 vs DC 13 FAILED, 13 fire (Grak 59 -> 46)  [3d6=13 d20=1]
+Seraphine -> Mog: Burning Hands, save 2 vs DC 13 FAILED, 13 fire (Mog 59 -> 46)  [d20=3]
+Lyra -> Mog: shortsword 19 vs AC 11 HIT, 11 piercing (Mog 46 -> 35)  [d2=2 d20=14 1d6=1 2d6=7]
+Brienne -> Grak: longsword 17 vs AC 11 HIT, 4 slashing (Grak 46 -> 42)  [d2=1 d20=12 1d8=1]
+Tobin -> Seraphine: Cure Wounds heals 5 (Seraphine 6 -> 11)  [d2=2 1d8=2]
+Grak -> Tobin: greatclub 10 vs AC 18 MISS  [d4=4 d20=4]
+Mog -> Brienne: greatclub 16 vs AC 16 HIT, 16 bludgeoning (Brienne 28 -> 12)  [d4=1 d20=10 2d8=12]
+--- Round 3 ---
+Seraphine -> Grak: Burning Hands, save 6 vs DC 13 FAILED, 8 fire (Grak 42 -> 34)  [3d6=8 d20=7]
+Seraphine -> Mog: Burning Hands, save 12 vs DC 13 FAILED, 8 fire (Mog 35 -> 27)  [d20=13]
+Lyra -> Grak: shortsword 9 vs AC 11 MISS  [d2=1 d20=4]
+Brienne -> Brienne: Second Wind heals 4 (Brienne 12 -> 16)  [1d10=1]
+Tobin -> Lyra: Cure Wounds heals 4 (Lyra 10 -> 14)  [1d8=1]
+Grak -> Brienne: greatclub 24 vs AC 16 HIT, 12 bludgeoning (Brienne 16 -> 4)  [d4=1 d20=18 2d8=8]
+Mog -> Tobin: greatclub 12 vs AC 18 MISS  [d4=4 d20=6]
+--- Round 4 ---
+Seraphine -> Grak: Burning Hands, save 17 vs DC 13 SAVED, 5 fire (Grak 34 -> 29)  [3d6=10 d20=18]
+Seraphine -> Mog: Burning Hands, save 17 vs DC 13 SAVED, 5 fire (Mog 27 -> 22)  [d20=18]
+Lyra -> Grak: shortsword 19 vs AC 11 HIT, 13 piercing (Grak 29 -> 16)  [d2=1 d20=14 1d6=2 2d6=8]
+Brienne -> Mog: longsword 25 vs AC 11 CRIT, 10 slashing (Mog 22 -> 12)  [d2=2 d20=20 2d8=7]
+Tobin -> Brienne: Cure Wounds heals 8 (Brienne 4 -> 12)  [1d8=5]
+Grak -> Brienne: greatclub 26 vs AC 16 CRIT, 18 bludgeoning (Brienne 12 -> 0)  [d4=1 d20=20 4d8=14]
+Brienne falls!
+Mog -> Seraphine: greatclub 7 vs AC 12 MISS  [d3=2 d20=1]
+--- Round 5 ---
+Seraphine -> Grak: Fire Bolt 16 vs AC 11 HIT, 4 fire (Grak 16 -> 12)  [d2=1 d20=11 1d10=4]
+Lyra -> Mog: shortsword 18 vs AC 11 HIT, 15 piercing (Mog 12 -> 0)  [d2=2 d20=13 1d6=4 2d6=8]
+Mog falls!
+Tobin -> Grak: mace 17 vs AC 11 HIT, 4 bludgeoning (Grak 12 -> 8)  [d2=1 d20=13 1d6=2]
+Grak -> Seraphine: greatclub 23 vs AC 12 HIT, 11 bludgeoning (Seraphine 11 -> 0)  [d3=2 d20=17 2d8=7]
+Seraphine falls!
+--- Round 6 ---
+Lyra -> Grak: shortsword 16 vs AC 11 HIT, 10 piercing (Grak 8 -> 0)  [d20=11 1d6=3 2d6=4]
+Grak falls!
+=== The Lantern Company wins in round 6 ===

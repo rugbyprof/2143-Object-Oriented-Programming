@@ -1,0 +1,12 @@
+# A boss fight: level-5 heroes against a young red dragon and its goblins.
+
+team The Lantern Company
+Fighter    Brienne    5
+Barbarian  Brom       5
+Wizard     Seraphine  5
+Cleric     Tobin      5
+
+team The Red Lair
+Wyrmling   Cinder
+Goblin     Snik
+Goblin     Snak

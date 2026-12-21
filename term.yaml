@@ -1,9 +1,0 @@
-  days: TR
-  time: {start: "12:30 p.m.", end: "1:50 p.m."}
-  location: BO 103
-  semester: {start: 2027-01-19, end: 2027-05-07}
-  holidays:
-    - {name: Spring Break, start: 2027-03-15, end: 2027-03-19}
-    - {name: Good Friday, start: 2027-03-26, end:2027-03-28}      # one-day holiday uses date:
-  last_day_w: 2027-04-28
-  final_exam: {date: 2027-05-13, start: "10:00 a.m.", end: "12:30 p.m."}

@@ -1,0 +1,24 @@
+Seed: 1
+=== Two Friends vs The Ambush ===
+Initiative: Lyra 23, Snak 11, Snik 7, Brom 7, Rattles 6  [d20=6 d20=20 d20=5 d20=9 d20=4]
+--- Round 1 ---
+Lyra -> Snak: shortsword 17 vs AC 15 HIT, 15 piercing (Snak 7 -> 0)  [d3=2 d20=12 1d6=6 1d6=6]
+Snak falls!
+Snik -> Brom: scimitar 13 vs AC 13 HIT, 6 slashing (Brom 23 -> 17)  [d2=1 d20=9 1d6=4]
+Brom: Rage
+Rattles -> Brom: shortsword 8 vs AC 13 MISS  [d2=1 d20=4]
+--- Round 2 ---
+Lyra -> Rattles: shortsword 6 vs AC 13 MISS  [d2=2 d20=1]
+Snik -> Brom: scimitar 6 vs AC 13 MISS  [d2=1 d20=2]
+Brom -> Snik: greataxe 22 vs AC 15 HIT, 12 slashing (Snik 7 -> 0)  [d2=1 d20=17 1d12=7]
+Snik falls!
+Rattles -> Lyra: shortsword 11 vs AC 14 MISS  [d2=2 d20=7]
+--- Round 3 ---
+Lyra -> Rattles: shortsword 10 vs AC 13 MISS  [d20=5]
+Brom -> Rattles: greataxe 9 vs AC 13 MISS  [d20=4]
+Rattles -> Brom: shortsword 19 vs AC 13 HIT, 5 piercing (Brom 17 -> 15)  [d2=1 d20=15 1d6=3]
+--- Round 4 ---
+Lyra -> Rattles: shortsword 15 vs AC 13 HIT, 11 piercing (Rattles 13 -> 2)  [d20=10 1d6=5 1d6=3]
+Brom -> Rattles: greataxe 22 vs AC 13 HIT, 9 slashing (Rattles 2 -> 0)  [d20=17 1d12=4]
+Rattles falls!
+=== Two Friends wins in round 4 ===

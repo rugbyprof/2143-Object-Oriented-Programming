@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="10in" height="8in" viewBox="0 0 1000 800" font-family="Inter, 'Helvetica Neue', Arial, sans-serif">
+<defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#FFF8E6"/><line x1="0" y1="0" x2="0" y2="8" stroke="#F2D58A" stroke-width="3"/></pattern><filter id="sh" x="-5%" y="-5%" width="110%" height="120%"><feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-opacity="0.18"/></filter></defs>
+<rect width="1000" height="800" fill="#FFFFFF"/>
+<rect x="0" y="0" width="1000" height="8" fill="#2F3B52"/>
+<text x="500.0" y="52.0" font-size="29" font-weight="800" fill="#2F3B52" text-anchor="middle" font-family="'Inter Display', Inter, sans-serif" letter-spacing="-0.3">Dr. Griffin’s Spring 2027 Schedule and Office Hours</text>
+<text x="500.0" y="78.0" font-size="12" font-weight="500" fill="#6B7280" text-anchor="middle" >Office: BO 124F   ·   terry.griffin@msutexas.edu   ·   940.397.4439</text>
+<rect x="440.0" y="88" width="120" height="3" rx="1.5" fill="#D2691E"/>
+<rect x="30" y="98" width="36" height="13" rx="6.5" fill="#2F3B52"/>
+<text x="48.0" y="107.5" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.6">MWF</text>
+<rect x="30" y="140.0" width="534" height="29.0" fill="#F6F8FB"/>
+<rect x="30" y="198.0" width="534" height="29.0" fill="#F6F8FB"/>
+<rect x="30" y="256.0" width="534" height="29.0" fill="#F6F8FB"/>
+<rect x="30" y="314.0" width="534" height="29.0" fill="#F6F8FB"/>
+<rect x="30" y="372.0" width="534" height="29.0" fill="#F6F8FB"/>
+<rect x="30" y="430.0" width="534" height="29.0" fill="#F6F8FB"/>
+<rect x="30" y="488.0" width="534" height="29.0" fill="#F6F8FB"/>
+<rect x="30" y="546.0" width="534" height="29.0" fill="#F6F8FB"/>
+<rect x="30" y="604.0" width="534" height="29.0" fill="#F6F8FB"/>
+<rect x="30" y="662.0" width="534" height="29.0" fill="#F6F8FB"/>
+<line x1="30" y1="140.0" x2="564" y2="140.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<line x1="30" y1="169.0" x2="564" y2="169.0" stroke="#D9DEE7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="30" y1="198.0" x2="564" y2="198.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<line x1="30" y1="227.0" x2="564" y2="227.0" stroke="#D9DEE7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="30" y1="256.0" x2="564" y2="256.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<line x1="30" y1="285.0" x2="564" y2="285.0" stroke="#D9DEE7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="30" y1="314.0" x2="564" y2="314.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<line x1="30" y1="343.0" x2="564" y2="343.0" stroke="#D9DEE7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="30" y1="372.0" x2="564" y2="372.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<line x1="30" y1="401.0" x2="564" y2="401.0" stroke="#D9DEE7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="30" y1="430.0" x2="564" y2="430.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<line x1="30" y1="459.0" x2="564" y2="459.0" stroke="#D9DEE7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="30" y1="488.0" x2="564" y2="488.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<line x1="30" y1="517.0" x2="564" y2="517.0" stroke="#D9DEE7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="30" y1="546.0" x2="564" y2="546.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<line x1="30" y1="575.0" x2="564" y2="575.0" stroke="#D9DEE7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="30" y1="604.0" x2="564" y2="604.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<line x1="30" y1="633.0" x2="564" y2="633.0" stroke="#D9DEE7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="30" y1="662.0" x2="564" y2="662.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<line x1="30" y1="691.0" x2="564" y2="691.0" stroke="#D9DEE7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<rect x="30" y="112" width="534" height="28" rx="5" fill="#2F3B52"/>
+<text x="60.0" y="130.5" font-size="11" font-weight="600" fill="#C9D2E3" text-anchor="middle" >Time</text>
+<text x="169.0" y="130.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.3">Monday</text>
+<line x1="90" y1="140" x2="90" y2="691.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<text x="327.0" y="130.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.3">Wednesday</text>
+<line x1="248" y1="140" x2="248" y2="691.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<text x="485.0" y="130.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.3">Friday</text>
+<line x1="406" y1="140" x2="406" y2="691.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<rect x="30" y="140" width="534" height="551.0" fill="none" stroke="#B8C0CE" stroke-width="1"/>
+<text x="84.0" y="158.5" font-size="8" font-weight="600" fill="#6B7280" text-anchor="end" >am</text>
+<text x="71.0" y="158.5" font-size="11.5" font-weight="700" fill="#1F2430" text-anchor="end" >8:00</text>
+<text x="71.0" y="187.5" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="end" >8:30</text>
+<text x="84.0" y="216.5" font-size="8" font-weight="600" fill="#6B7280" text-anchor="end" >am</text>
+<text x="71.0" y="216.5" font-size="11.5" font-weight="700" fill="#1F2430" text-anchor="end" >9:00</text>
+<text x="71.0" y="245.5" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="end" >9:30</text>
+<text x="84.0" y="274.5" font-size="8" font-weight="600" fill="#6B7280" text-anchor="end" >am</text>
+<text x="71.0" y="274.5" font-size="11.5" font-weight="700" fill="#1F2430" text-anchor="end" >10:00</text>
+<text x="71.0" y="303.5" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="end" >10:30</text>
+<text x="84.0" y="332.5" font-size="8" font-weight="600" fill="#6B7280" text-anchor="end" >am</text>
+<text x="71.0" y="332.5" font-size="11.5" font-weight="700" fill="#1F2430" text-anchor="end" >11:00</text>
+<text x="71.0" y="361.5" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="end" >11:30</text>
+<text x="84.0" y="390.5" font-size="8" font-weight="600" fill="#6B7280" text-anchor="end" >pm</text>
+<text x="71.0" y="390.5" font-size="11.5" font-weight="700" fill="#1F2430" text-anchor="end" >12:00</text>
+<text x="71.0" y="419.5" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="end" >12:30</text>
+<text x="84.0" y="448.5" font-size="8" font-weight="600" fill="#6B7280" text-anchor="end" >pm</text>
+<text x="71.0" y="448.5" font-size="11.5" font-weight="700" fill="#1F2430" text-anchor="end" >1:00</text>
+<text x="71.0" y="477.5" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="end" >1:30</text>
+<text x="84.0" y="506.5" font-size="8" font-weight="600" fill="#6B7280" text-anchor="end" >pm</text>
+<text x="71.0" y="506.5" font-size="11.5" font-weight="700" fill="#1F2430" text-anchor="end" >2:00</text>
+<text x="71.0" y="535.5" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="end" >2:30</text>
+<text x="84.0" y="564.5" font-size="8" font-weight="600" fill="#6B7280" text-anchor="end" >pm</text>
+<text x="71.0" y="564.5" font-size="11.5" font-weight="700" fill="#1F2430" text-anchor="end" >3:00</text>
+<text x="71.0" y="593.5" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="end" >3:30</text>
+<text x="84.0" y="622.5" font-size="8" font-weight="600" fill="#6B7280" text-anchor="end" >pm</text>
+<text x="71.0" y="622.5" font-size="11.5" font-weight="700" fill="#1F2430" text-anchor="end" >4:00</text>
+<text x="71.0" y="651.5" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="end" >4:30</text>
+<text x="84.0" y="680.5" font-size="8" font-weight="600" fill="#6B7280" text-anchor="end" >pm</text>
+<text x="71.0" y="680.5" font-size="11.5" font-weight="700" fill="#1F2430" text-anchor="end" >5:00</text>
+<rect x="594" y="98" width="36" height="13" rx="6.5" fill="#2F3B52"/>
+<text x="612.0" y="107.5" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.6">TTh</text>
+<rect x="594" y="140.0" width="376" height="29.0" fill="#F6F8FB"/>
+<rect x="594" y="198.0" width="376" height="29.0" fill="#F6F8FB"/>
+<rect x="594" y="256.0" width="376" height="29.0" fill="#F6F8FB"/>
+<rect x="594" y="314.0" width="376" height="29.0" fill="#F6F8FB"/>
+<rect x="594" y="372.0" width="376" height="29.0" fill="#F6F8FB"/>
+<rect x="594" y="430.0" width="376" height="29.0" fill="#F6F8FB"/>
+<rect x="594" y="488.0" width="376" height="29.0" fill="#F6F8FB"/>
+<rect x="594" y="546.0" width="376" height="29.0" fill="#F6F8FB"/>
+<rect x="594" y="604.0" width="376" height="29.0" fill="#F6F8FB"/>
+<rect x="594" y="662.0" width="376" height="29.0" fill="#F6F8FB"/>
+<line x1="594" y1="140.0" x2="970" y2="140.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<line x1="594" y1="169.0" x2="970" y2="169.0" stroke="#D9DEE7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="594" y1="198.0" x2="970" y2="198.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<line x1="594" y1="227.0" x2="970" y2="227.0" stroke="#D9DEE7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="594" y1="256.0" x2="970" y2="256.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<line x1="594" y1="285.0" x2="970" y2="285.0" stroke="#D9DEE7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="594" y1="314.0" x2="970" y2="314.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<line x1="594" y1="343.0" x2="970" y2="343.0" stroke="#D9DEE7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="594" y1="372.0" x2="970" y2="372.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<line x1="594" y1="401.0" x2="970" y2="401.0" stroke="#D9DEE7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="594" y1="430.0" x2="970" y2="430.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<line x1="594" y1="459.0" x2="970" y2="459.0" stroke="#D9DEE7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="594" y1="488.0" x2="970" y2="488.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<line x1="594" y1="517.0" x2="970" y2="517.0" stroke="#D9DEE7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="594" y1="546.0" x2="970" y2="546.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<line x1="594" y1="575.0" x2="970" y2="575.0" stroke="#D9DEE7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="594" y1="604.0" x2="970" y2="604.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<line x1="594" y1="633.0" x2="970" y2="633.0" stroke="#D9DEE7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="594" y1="662.0" x2="970" y2="662.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<line x1="594" y1="691.0" x2="970" y2="691.0" stroke="#D9DEE7" stroke-width="0.5" stroke-dasharray="3 3"/>
+<rect x="594" y="112" width="376" height="28" rx="5" fill="#2F3B52"/>
+<text x="624.0" y="130.5" font-size="11" font-weight="600" fill="#C9D2E3" text-anchor="middle" >Time</text>
+<text x="733.0" y="130.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.3">Tuesday</text>
+<line x1="654" y1="140" x2="654" y2="691.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<text x="891.0" y="130.5" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.3">Thursday</text>
+<line x1="812" y1="140" x2="812" y2="691.0" stroke="#D9DEE7" stroke-width="0.9"/>
+<rect x="594" y="140" width="376" height="551.0" fill="none" stroke="#B8C0CE" stroke-width="1"/>
+<text x="648.0" y="158.5" font-size="8" font-weight="600" fill="#6B7280" text-anchor="end" >am</text>
+<text x="635.0" y="158.5" font-size="11.5" font-weight="700" fill="#1F2430" text-anchor="end" >8:00</text>
+<text x="635.0" y="187.5" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="end" >8:30</text>
+<text x="648.0" y="216.5" font-size="8" font-weight="600" fill="#6B7280" text-anchor="end" >am</text>
+<text x="635.0" y="216.5" font-size="11.5" font-weight="700" fill="#1F2430" text-anchor="end" >9:00</text>
+<text x="635.0" y="245.5" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="end" >9:30</text>
+<text x="648.0" y="274.5" font-size="8" font-weight="600" fill="#6B7280" text-anchor="end" >am</text>
+<text x="635.0" y="274.5" font-size="11.5" font-weight="700" fill="#1F2430" text-anchor="end" >10:00</text>
+<text x="635.0" y="303.5" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="end" >10:30</text>
+<text x="648.0" y="332.5" font-size="8" font-weight="600" fill="#6B7280" text-anchor="end" >am</text>
+<text x="635.0" y="332.5" font-size="11.5" font-weight="700" fill="#1F2430" text-anchor="end" >11:00</text>
+<text x="635.0" y="361.5" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="end" >11:30</text>
+<text x="648.0" y="390.5" font-size="8" font-weight="600" fill="#6B7280" text-anchor="end" >pm</text>
+<text x="635.0" y="390.5" font-size="11.5" font-weight="700" fill="#1F2430" text-anchor="end" >12:00</text>
+<text x="635.0" y="419.5" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="end" >12:30</text>
+<text x="648.0" y="448.5" font-size="8" font-weight="600" fill="#6B7280" text-anchor="end" >pm</text>
+<text x="635.0" y="448.5" font-size="11.5" font-weight="700" fill="#1F2430" text-anchor="end" >1:00</text>
+<text x="635.0" y="477.5" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="end" >1:30</text>
+<text x="648.0" y="506.5" font-size="8" font-weight="600" fill="#6B7280" text-anchor="end" >pm</text>
+<text x="635.0" y="506.5" font-size="11.5" font-weight="700" fill="#1F2430" text-anchor="end" >2:00</text>
+<text x="635.0" y="535.5" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="end" >2:30</text>
+<text x="648.0" y="564.5" font-size="8" font-weight="600" fill="#6B7280" text-anchor="end" >pm</text>
+<text x="635.0" y="564.5" font-size="11.5" font-weight="700" fill="#1F2430" text-anchor="end" >3:00</text>
+<text x="635.0" y="593.5" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="end" >3:30</text>
+<text x="648.0" y="622.5" font-size="8" font-weight="600" fill="#6B7280" text-anchor="end" >pm</text>
+<text x="635.0" y="622.5" font-size="11.5" font-weight="700" fill="#1F2430" text-anchor="end" >4:00</text>
+<text x="635.0" y="651.5" font-size="9.5" font-weight="400" fill="#6B7280" text-anchor="end" >4:30</text>
+<text x="648.0" y="680.5" font-size="8" font-weight="600" fill="#6B7280" text-anchor="end" >pm</text>
+<text x="635.0" y="680.5" font-size="11.5" font-weight="700" fill="#1F2430" text-anchor="end" >5:00</text>
+<rect x="94" y="432.0" width="150" height="112.0" rx="6" fill="url(#hatch)" stroke="#D9A520" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="104.0" y="449.0" font-size="12" font-weight="700" fill="#8A6100" text-anchor="start" >Office Hours</text>
+<text x="104.0" y="466.0" font-size="10" font-weight="500" fill="#8A6100" text-anchor="start" >1:00pm–3:00pm</text>
+<rect x="252" y="432.0" width="150" height="112.0" rx="6" fill="url(#hatch)" stroke="#D9A520" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="262.0" y="449.0" font-size="12" font-weight="700" fill="#8A6100" text-anchor="start" >Office Hours</text>
+<text x="262.0" y="466.0" font-size="10" font-weight="500" fill="#8A6100" text-anchor="start" >1:00pm–3:00pm</text>
+<rect x="658" y="490.0" width="150" height="54.0" rx="6" fill="url(#hatch)" stroke="#D9A520" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="668.0" y="507.0" font-size="12" font-weight="700" fill="#8A6100" text-anchor="start" >Office Hours</text>
+<text x="668.0" y="524.0" font-size="10" font-weight="500" fill="#8A6100" text-anchor="start" >2:00pm–3:00pm</text>
+<rect x="816" y="490.0" width="150" height="54.0" rx="6" fill="url(#hatch)" stroke="#D9A520" stroke-width="1.2" stroke-dasharray="5 3"/>
+<text x="826.0" y="507.0" font-size="12" font-weight="700" fill="#8A6100" text-anchor="start" >Office Hours</text>
+<text x="826.0" y="524.0" font-size="10" font-weight="500" fill="#8A6100" text-anchor="start" >2:00pm–3:00pm</text>
+<g filter="url(#sh)"><rect x="658" y="402.5" width="150" height="74.3" rx="6" fill="#E2EBF4"/></g>
+<rect x="658" y="402.5" width="6" height="74.3" rx="3" fill="#2F6FB3"/>
+<text x="671.0" y="418.5" font-size="13.5" font-weight="800" fill="#235386" text-anchor="start" >CMPS 2143</text>
+<text x="671.0" y="432.5" font-size="10.5" font-weight="500" fill="#1F2430" text-anchor="start" >Object-Oriented</text>
+<text x="671.0" y="444.5" font-size="10.5" font-weight="500" fill="#1F2430" text-anchor="start" >Programming</text>
+<rect x="670" y="457.8" width="51" height="14" rx="7" fill="#2F6FB3"/>
+<text x="695.6" y="468.0" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle" >BO 103</text>
+<text x="800.0" y="468.0" font-size="9" font-weight="500" fill="#6B7280" text-anchor="end" >12:30pm–1:50pm</text>
+<g filter="url(#sh)"><rect x="816" y="402.5" width="150" height="74.3" rx="6" fill="#E2EBF4"/></g>
+<rect x="816" y="402.5" width="6" height="74.3" rx="3" fill="#2F6FB3"/>
+<text x="829.0" y="418.5" font-size="13.5" font-weight="800" fill="#235386" text-anchor="start" >CMPS 2143</text>
+<text x="829.0" y="432.5" font-size="10.5" font-weight="500" fill="#1F2430" text-anchor="start" >Object-Oriented</text>
+<text x="829.0" y="444.5" font-size="10.5" font-weight="500" fill="#1F2430" text-anchor="start" >Programming</text>
+<rect x="828" y="457.8" width="51" height="14" rx="7" fill="#2F6FB3"/>
+<text x="853.6" y="468.0" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle" >BO 103</text>
+<text x="958.0" y="468.0" font-size="9" font-weight="500" fill="#6B7280" text-anchor="end" >12:30pm–1:50pm</text>
+<g filter="url(#sh)"><rect x="94" y="576.5" width="150" height="74.3" rx="6" fill="#E0EFEB"/></g>
+<rect x="94" y="576.5" width="6" height="74.3" rx="3" fill="#1E8A6E"/>
+<text x="107.0" y="592.5" font-size="13.5" font-weight="800" fill="#166852" text-anchor="start" >CMPS 3013</text>
+<text x="107.0" y="606.5" font-size="10.5" font-weight="500" fill="#1F2430" text-anchor="start" >Adv Structures &amp;</text>
+<text x="107.0" y="618.5" font-size="10.5" font-weight="500" fill="#1F2430" text-anchor="start" >Algorithms</text>
+<rect x="106" y="631.8" width="51" height="14" rx="7" fill="#1E8A6E"/>
+<text x="131.6" y="642.0" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle" >BO 313</text>
+<text x="236.0" y="642.0" font-size="9" font-weight="500" fill="#6B7280" text-anchor="end" >3:30pm–4:50pm</text>
+<g filter="url(#sh)"><rect x="252" y="576.5" width="150" height="74.3" rx="6" fill="#E0EFEB"/></g>
+<rect x="252" y="576.5" width="6" height="74.3" rx="3" fill="#1E8A6E"/>
+<text x="265.0" y="592.5" font-size="13.5" font-weight="800" fill="#166852" text-anchor="start" >CMPS 3013</text>
+<text x="265.0" y="606.5" font-size="10.5" font-weight="500" fill="#1F2430" text-anchor="start" >Adv Structures &amp;</text>
+<text x="265.0" y="618.5" font-size="10.5" font-weight="500" fill="#1F2430" text-anchor="start" >Algorithms</text>
+<rect x="264" y="631.8" width="51" height="14" rx="7" fill="#1E8A6E"/>
+<text x="289.6" y="642.0" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle" >BO 313</text>
+<text x="394.0" y="642.0" font-size="9" font-weight="500" fill="#6B7280" text-anchor="end" >3:30pm–4:50pm</text>
+<g filter="url(#sh)"><rect x="658" y="315.5" width="150" height="74.3" rx="6" fill="#F9EAE0"/></g>
+<rect x="658" y="315.5" width="6" height="74.3" rx="3" fill="#D2691E"/>
+<text x="671.0" y="331.5" font-size="13.5" font-weight="800" fill="#9E4F16" text-anchor="start" >CMPS 4443</text>
+<text x="671.0" y="345.5" font-size="10.5" font-weight="500" fill="#1F2430" text-anchor="start" >TopPltFrmDev:</text>
+<text x="671.0" y="357.5" font-size="10.5" font-weight="500" fill="#1F2430" text-anchor="start" >MobileAppDev</text>
+<rect x="670" y="370.8" width="51" height="14" rx="7" fill="#D2691E"/>
+<text x="695.6" y="381.0" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle" >BO 103</text>
+<text x="800.0" y="381.0" font-size="9" font-weight="500" fill="#6B7280" text-anchor="end" >11:00am–12:20pm</text>
+<g filter="url(#sh)"><rect x="816" y="315.5" width="150" height="74.3" rx="6" fill="#F9EAE0"/></g>
+<rect x="816" y="315.5" width="6" height="74.3" rx="3" fill="#D2691E"/>
+<text x="829.0" y="331.5" font-size="13.5" font-weight="800" fill="#9E4F16" text-anchor="start" >CMPS 4443</text>
+<text x="829.0" y="345.5" font-size="10.5" font-weight="500" fill="#1F2430" text-anchor="start" >TopPltFrmDev:</text>
+<text x="829.0" y="357.5" font-size="10.5" font-weight="500" fill="#1F2430" text-anchor="start" >MobileAppDev</text>
+<rect x="828" y="370.8" width="51" height="14" rx="7" fill="#D2691E"/>
+<text x="853.6" y="381.0" font-size="9" font-weight="700" fill="#FFFFFF" text-anchor="middle" >BO 103</text>
+<text x="958.0" y="381.0" font-size="9" font-weight="500" fill="#6B7280" text-anchor="end" >11:00am–12:20pm</text>
+<rect x="30" y="705.0" width="534" height="52" rx="8" fill="#EFEBF7" stroke="#C4B6E2"/>
+<rect x="30" y="705.0" width="6" height="52" rx="3" fill="#7C5CBF"/>
+<rect x="46" y="717.0" width="58" height="16" rx="8" fill="#7C5CBF"/>
+<text x="75.0" y="728.5" font-size="9.5" font-weight="800" fill="#FFFFFF" text-anchor="middle" letter-spacing="0.8">ONLINE</text>
+<text x="114.0" y="730.0" font-size="14" font-weight="800" fill="#574086" text-anchor="start" >CMPS 1023  The Digital Culture</text>
+<text x="46.0" y="748.0" font-size="10.5" font-weight="500" fill="#6B7280" text-anchor="start" >Internet course — no scheduled meeting time. Contact me by email or through the course site.</text>
+<rect x="594" y="705.0" width="376" height="52" rx="8" fill="url(#hatch)" stroke="#D9A520" stroke-dasharray="5 3"/>
+<text x="608.0" y="727.0" font-size="14" font-weight="800" fill="#8A6100" text-anchor="start" >Office Hours · 6 hrs/week</text>
+<text x="608.0" y="745.0" font-size="10.5" font-weight="500" fill="#8A6100" text-anchor="start" >MW 1:00pm–3:00pm  +  TTh 2:00pm–3:00pm  ·  BO 124F</text>
+<text x="500.0" y="788.0" font-size="9" font-weight="500" fill="#9AA3B2" text-anchor="middle" >Schedule subject to change  ·  Office hours also available by appointment</text>
+</svg>

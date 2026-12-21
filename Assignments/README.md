@@ -1,6 +1,14 @@
 ## Assignments
 
-| Is Due | Folder        | Title                  | Description          |            Date Due | Days Left |
-| :----- | :------------ | :--------------------- | :------------------- | ------------------: | :-------: |
+| Title | Description | Due | Days Left | Link | Last Updated |
+|-------|-------------|-----|-----------|------|---------------|
 
-<sup>Last Updated: 2026-12-19 (Sat @ 12:36)</sup>
+<sup>Last Updated: 20-Dec-2026 (Sun @ 00:43)</sup>
+
+<sup>***Days Left is only accurate if the `Last Updated` date is today. Otherwise, use the due date!***</sup>
+
+### Older Assignments
+
+| Title | Description | Due | Days Left | Link | Last Updated |
+|-------|-------------|-----|-----------|------|---------------|
+

@@ -1,0 +1,16 @@
+# The demo battle: four level-3 heroes against a pile of bones and two ogres.
+# (About an even fight: over 300 seeds the heroes win 45%.)
+# The expected logs in expected/ were made from this file.
+
+team The Lantern Company
+Fighter    Brienne    3
+Rogue      Lyra       3
+Wizard     Seraphine  3
+Cleric     Tobin      3
+
+team The Bonepile
+Skeleton   Rattles
+Skeleton   Clatter
+Goblin     Snik
+Ogre       Grak
+Ogre       Mog

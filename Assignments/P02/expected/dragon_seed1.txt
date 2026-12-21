@@ -1,0 +1,36 @@
+Seed: 1
+=== The Lantern Company vs The Red Lair ===
+Initiative: Brom 21, Snik 16, Snak 14, Tobin 9, Seraphine 7, Brienne 7, Cinder 4  [d20=6 d20=20 d20=5 d20=9 d20=4 d20=14 d20=12]
+--- Round 1 ---
+Brom: Rage
+Snik -> Brom: scimitar 24 vs AC 13 CRIT, 6 slashing (Brom 50 -> 47)  [d4=2 d20=20 2d6=4]
+Snak -> Brom: scimitar 21 vs AC 13 HIT, 8 slashing (Brom 47 -> 43)  [d4=2 d20=17 1d6=6]
+Tobin -> Snik: mace 6 vs AC 15 MISS  [d6=2 d20=1]
+Seraphine -> Cinder: Burning Hands, save 17 vs DC 14 SAVED, 4 fire (Cinder 75 -> 71)  [3d6=8 d20=17]
+Seraphine -> Snik: Burning Hands, save 13 vs DC 14 FAILED, 8 fire (Snik 7 -> 0)  [d20=11]
+Snik falls!
+Seraphine -> Snak: Burning Hands, save 16 vs DC 14 SAVED, 4 fire (Snak 7 -> 3)  [d20=14]
+Brienne -> Cinder: longsword 11 vs AC 17 MISS  [d2=1 d20=5]
+Cinder -> Brienne: Fire Breath, save 18 vs DC 13 SAVED, 13 fire (Brienne 44 -> 31)  [7d6=27 d20=17]
+Cinder -> Brom: Fire Breath, save 9 vs DC 13 FAILED, 27 fire (Brom 43 -> 16)  [d20=8]
+Cinder -> Seraphine: Fire Breath, save 6 vs DC 13 FAILED, 27 fire (Seraphine 27 -> 0)  [d20=4]
+Seraphine falls!
+Cinder -> Tobin: Fire Breath, save 18 vs DC 13 SAVED, 13 fire (Tobin 33 -> 20)  [d20=18]
+--- Round 2 ---
+Brom -> Snak: greataxe 10 vs AC 15 MISS  [d2=2 d20=4]
+Snak -> Brienne: scimitar 17 vs AC 16 HIT, 5 slashing (Brienne 31 -> 26)  [d3=1 d20=13 1d6=3]
+Tobin -> Brom: Cure Wounds heals 9 (Brom 16 -> 25)  [1d8=6]
+Brienne -> Snak: longsword 12 vs AC 15 MISS  [d2=2 d20=6]
+Cinder: Fire Breath recharge 6 READY  [d6=6]
+Cinder -> Brienne: Fire Breath, save 7 vs DC 13 FAILED, 25 fire (Brienne 26 -> 1)  [7d6=25 d20=6]
+Cinder -> Brom: Fire Breath, save 10 vs DC 13 FAILED, 25 fire (Brom 25 -> 0)  [d20=9]
+Brom falls!
+Cinder -> Tobin: Fire Breath, save 1 vs DC 13 FAILED, 25 fire (Tobin 20 -> 0)  [d20=1]
+Tobin falls!
+--- Round 3 ---
+Snak -> Brienne: scimitar 6 vs AC 16 MISS  [d20=2]
+Brienne -> Brienne: Second Wind heals 9 (Brienne 1 -> 10)  [1d10=4]
+Cinder: Fire Breath recharge 6 READY  [d6=6]
+Cinder -> Brienne: Fire Breath, save 15 vs DC 13 SAVED, 11 fire (Brienne 10 -> 0)  [7d6=22 d20=14]
+Brienne falls!
+=== The Red Lair wins in round 3 ===

@@ -4,22 +4,11 @@
   <img src="./images/cmps-2143-header.png" width="100%" alt="Midwestern State University — CMPS 2143 Object Oriented Programming in C++">
 </picture>
 
-<!-- <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="dark-mode-image.png">
-  <source media="(prefers-color-scheme: light)" srcset="light-mode-image.png">
-  <img alt="Description of the image" src="light-mode-image.png">
-</picture> -->
+# CMPS 2143 — Object-Oriented Programming in C++
 
-# Spring 2027 Course Overview
+## Course Information
 
-## Contact Information
-
-- **Instructor:** Dr. Terry Griffin
-- **Office:** Bolin Hall 124-F
-- **Office Phone:** (940) 397-4439
-- **Email:** terry.griffin@msutexas.edu
-
-## General Course Info
+### General Course Info
 - __Days:__ TR 12:30 p.m. - 1:50 p.m. 
 - [__Location:__](https://msutexas.edu/about/_assets/files/maps/campus-map-legend.pdf) BO 103
 - [__Semester:__](https://msutexas.edu/registrar/schedule/spring/index.php) Tuesday January 19<sup>th</sup> - Friday May 7<sup>th</sup>, 2027
@@ -29,8 +18,21 @@
 - [__Last Day for “W”:__](https://msutexas.edu/registrar/calendars) Wednesday April 28<sup>th</sup>
 - [__Last Day of Class:__](https://msutexas.edu/registrar/calendars) Wednesday April 28<sup>th</sup>
 - [__Final Exam:__](https://msutexas.edu/registrar/schedule/finalexamschedule.php) Thursday May 13<sup>th</sup> 10:00 a.m. - 12:30 p.m.
-- 
-## Course Communication
+
+### Instructor and Contact
+
+- **Instructor:** Dr. Terry Griffin
+- **Office:** Bolin Hall 124-F
+- **Office Phone:** (940) 397-4439
+- **Email:** terry.griffin@msutexas.edu
+
+### Office Hours
+
+<p align="center">
+<a href="./images/Griffin_Office_Spring_2027.svg" target="_blank"><img src="./images/Griffin_Office_Spring_2027.svg" alt="image host" width="600"/></a>
+</p>
+
+### Course Communication
 
 - **Course Communication Platform:** Discord
 - **Zoom:** https://msutexas-edu.zoom.us/j/9403974439
@@ -38,7 +40,7 @@
 
 Course announcements, assignment information, questions, and class discussion may be distributed through the course communication platform and GitHub.
 
-## Textbook and Course Materials
+### Textbook and Resources
 
 **Required Textbook:** None
 
@@ -46,7 +48,7 @@ No textbook is required. Course materials will be provided by the instructor or 
 
 Students will need access to a computer capable of compiling and running modern C++ programs, Git/GitHub, and other development tools introduced during the semester.
 
-## Prerequisites and Expected Background
+### Prerequisites
 
 This course assumes prior programming experience.
 
@@ -61,9 +63,9 @@ Students should enter the course with experience in:
 
 ---
 
-# Course Overview
+## Course Overview
 
-## Course Description
+### Course Description
 
 This course develops object-oriented programming and software design skills using C++.
 
@@ -71,23 +73,7 @@ The course emphasizes the design of user-defined types that behave predictably a
 
 Object-oriented programming will be presented as one collection of tools for software design rather than as a required solution for every programming problem. Particular attention will be given to choosing appropriate abstractions and relationships among program components.
 
-## Course Approach
-
-A central theme of the course is the design of **useful user-defined types**.
-
-C++ allows programmers to create types that can behave much like types built into the language. A well-designed class can be constructed, copied, moved, compared, printed, stored in containers, passed to algorithms, and used naturally through overloaded operators.
-
-The course will therefore emphasize not simply how to create classes, but how to design classes with interfaces that are natural, predictable, and appropriate for the abstraction being represented.
-
-Inheritance and runtime polymorphism are important object-oriented techniques, but they are not appropriate solutions for every problem. Students will compare inheritance with composition, generic programming, and other approaches and will be expected to select techniques based on the needs of the problem.
-
-The objective is not to maximize the number of classes or inheritance relationships in a program.
-
-The objective is to create useful abstractions.
-
----
-
-## Learning Objectives
+### Learning Objectives
 
 By the end of the course, students should be able to:
 
@@ -108,251 +94,237 @@ By the end of the course, students should be able to:
 15. Refactor object-oriented code toward clearer and more maintainable designs.
 16. Evaluate whether an object-oriented solution is appropriate for a given problem.
 17. Explain and defend significant software-design decisions.
+18. Implement classes in Python and compare Python's object model with C++.
 
----
+### Teaching Approach
 
-# Course Content
+A central theme of the course is the design of **useful user-defined types**.
 
-## Major Course Themes
+C++ allows programmers to create types that can behave much like types built into the language. A well-designed class can be constructed, copied, moved, compared, printed, stored in containers, passed to algorithms, and used naturally through overloaded operators.
 
-## User-Defined Types and Abstraction
+The course will therefore emphasize not simply how to create classes, but how to design classes with interfaces that are natural, predictable, and appropriate for the abstraction being represented.
+
+Inheritance and runtime polymorphism are important object-oriented techniques, but they are not appropriate solutions for every problem. Students will compare inheritance with composition, generic programming, and other approaches and will be expected to select techniques based on the needs of the problem.
+
+The objective is not to maximize the number of classes or inheritance relationships in a program.
+
+The objective is to create useful abstractions.
+
+### Major Course Themes
+
+#### Classes as User-Defined Types
 
 Classes will be treated as mechanisms for defining new types rather than simply grouping variables and functions.
 
-Topics may include:
+Topics include:
 
-- classes and objects;
-- `struct` versus `class`;
-- abstraction;
-- encapsulation;
-- public and private interfaces;
-- access control;
-- member functions;
+- classes and objects; `struct` versus `class`;
+- abstraction and encapsulation;
+- public interfaces, access control, and member functions;
+- header and implementation files;
+- constructors, member initializer lists, and delegating constructors;
+- the `this` pointer;
+- `const` correctness;
 - static members;
 - class invariants; and
-- `const` correctness.
+- `enum class`.
 
-## Object Construction, Lifetime, and Ownership
-
-Students will study how objects are created, copied, moved, and destroyed.
-
-Topics may include:
-
-- constructors;
-- member initializer lists;
-- destructors;
-- object lifetime;
-- pointers and references;
-- dynamic memory;
-- ownership;
-- copy constructors;
-- copy assignment;
-- move constructors;
-- move assignment;
-- shallow versus deep copying;
-- RAII;
-- smart pointers;
-- Rule of Three;
-- Rule of Five; and
-- Rule of Zero.
-
-## Operator Overloading and Natural Interfaces
+#### Overloading and Natural Interfaces
 
 C++ allows user-defined types to participate in many of the same operations as built-in types.
 
-Topics may include:
+Topics include:
 
 - function overloading;
-- arithmetic operators;
-- comparison operators;
-- assignment operators;
-- stream insertion and extraction;
+- arithmetic, comparison, and assignment operators;
+- member versus non-member operators and `friend`;
+- stream insertion and extraction, including file streams;
 - indexing;
-- conversion constructors;
-- conversion operators;
-- `explicit`; and
-- three-way comparison where appropriate.
+- conversion constructors, conversion operators, and `explicit`; and
+- three-way comparison (`<=>`) where appropriate.
 
 Operator overloading will be used to develop types whose operations are consistent with the abstraction they represent.
 
-## Object Relationships and Composition
+#### Object Lifetime, Ownership, and Resources
+
+Students will study how objects are created, copied, moved, and destroyed, and who is responsible for cleaning up.
+
+Topics include:
+
+- stack versus heap and object lifetime;
+- dynamic memory with `new` and `delete`;
+- destructors;
+- shallow versus deep copying;
+- copy constructors and copy assignment;
+- move constructors, move assignment, and `std::move`;
+- the Rule of Three, Rule of Five, and Rule of Zero;
+- `= default` and `= delete`;
+- RAII;
+- smart pointers (`unique_ptr`, `shared_ptr`); and
+- exceptions and exception safety.
+
+#### Object Relationships and Composition
 
 Larger programs are constructed by combining objects with different responsibilities.
 
-Topics may include:
+Topics include:
 
-- association;
-- aggregation;
-- composition;
-- dependency;
-- delegation;
-- ownership relationships; and
-- dependency injection.
+- association, aggregation, and composition;
+- ownership in relationships;
+- delegation; and
+- UML class diagrams.
 
 Composition will be compared with inheritance as an alternative method for constructing larger systems from smaller components.
 
-## Inheritance and Runtime Polymorphism
+#### Inheritance and Runtime Polymorphism
 
 Inheritance will be studied as one mechanism for representing type relationships and supporting runtime polymorphism.
 
-Topics may include:
+Topics include:
 
-- base and derived classes;
-- protected members;
-- overriding;
-- virtual functions;
-- pure virtual functions;
-- abstract classes;
+- base and derived classes and `protected` members;
+- constructor chaining;
+- overriding versus overloading;
+- virtual functions, `override`, and `final`;
 - virtual destructors;
+- abstract classes and pure virtual functions as interfaces;
 - base-class references and pointers;
-- object slicing;
-- `override`;
-- `final`; and
+- polymorphic containers (`vector<unique_ptr<Base>>`);
+- object slicing; and
 - substitutability.
 
 Students will distinguish between inheritance used to represent meaningful type relationships and inheritance used only for code reuse.
 
-## Generic Programming
+#### Generic Programming and the Standard Library
 
-C++ templates provide another form of polymorphism that does not depend on inheritance.
+C++ templates provide another form of polymorphism that does not depend on inheritance, and the standard library is built on them.
 
-Topics may include:
+Topics include:
 
-- function templates;
-- class templates;
-- template parameters;
-- generic algorithms;
-- compile-time polymorphism;
-- type requirements; and
-- C++ concepts where appropriate.
-
-Students will compare runtime polymorphism with compile-time generic programming.
-
-## Standard Library Integration
-
-The C++ standard library provides examples of reusable types and algorithms designed around common interfaces.
-
-Topics may include:
-
-- `vector`;
-- `list`;
-- `deque`;
-- stacks and queues;
-- maps and sets;
-- iterators;
-- algorithms;
+- function templates and class templates;
+- compile-time versus runtime polymorphism;
+- standard containers (`vector`, `list`, `deque`, `map`, `set`, stacks and queues);
+- iterators and algorithms;
 - lambdas;
-- ranges where appropriate; and
-- using user-defined types with standard containers and algorithms.
+- using user-defined types with standard containers and algorithms; and
+- concepts, briefly.
 
-## Object-Oriented Design
+#### Object-Oriented Design
 
 The course will introduce principles intended to improve maintainability and reduce unnecessary complexity.
 
-Topics may include:
+Topics include:
 
-- cohesion;
-- coupling;
+- cohesion and coupling;
 - separation of concerns;
-- composition versus inheritance;
-- selected SOLID principles;
-- refactoring;
-- code smells;
-- selected design patterns; and
+- selected SOLID principles (single responsibility, open/closed, Liskov substitution);
+- design patterns used in course projects: Strategy, Factory, Adapter, Composite, and Observer;
+- refactoring and code smells; and
 - unit testing.
 
 Design principles and patterns will be treated as tools rather than fixed rules.
 
-## Supporting Topics
+#### Object-Oriented Programming in Python
 
-The following topics may be introduced as needed within assignments and projects:
+The last part of the semester revisits the course's ideas in Python and compares the two languages.
 
-- exception handling;
-- file I/O;
-- UML and simple design diagrams;
-- testing;
-- debugging;
-- header and implementation file organization;
-- build tools;
-- Git/GitHub workflow; and
-- development environment configuration.
+Topics include:
 
-# Tentative Course Progression
+- the Python object model, `self`, and `__init__`;
+- instance and class attributes;
+- encapsulation by convention and properties;
+- class methods, static methods, and `@dataclass`;
+- protocols and dunder methods (Python's operator overloading);
+- inheritance, `super()`, and duck typing;
+- abstract base classes and Protocols;
+- modules and packages; and
+- deterministic destruction in C++ versus reference counting and garbage collection in Python.
 
-The exact sequence and pace may change based on class progress, assignments, projects, student questions, and topics that arise during the semester.
+#### Supporting Tools
 
-## Part I — Classes and User-Defined Types
+The following are introduced as needed within assignments and projects:
 
-- Classes and objects
-- Encapsulation and abstraction
-- Public interfaces
-- Constructors
-- `const` correctness
-- Class invariants
-
-## Part II — Value Types and Natural Interfaces
-
-- Function overloading
-- Operator overloading
-- Assignment
-- Comparison
-- Stream operators
-- Conversions
-
-## Part III — Lifetime and Resource Management
-
-- Destructors
-- Copy semantics
-- Dynamic resources
-- Ownership
-- RAII
-- Smart pointers
-- Move semantics
-- Rule of Three / Five / Zero
-
-## Part IV — Object Relationships
-
-- Association
-- Aggregation
-- Composition
-- Delegation
-- Dependencies
-- Ownership relationships
-
-### Part V — Inheritance and Polymorphism
-
-- Base and derived classes
-- Overriding
-- Virtual functions
-- Abstract classes
-- Runtime polymorphism
-- Substitutability
-- Object slicing
-- Composition versus inheritance
-
-## Part VI — Generic Programming and the Standard Library
-
-- Templates
-- Generic algorithms
-- Containers
-- Iterators
-- Lambdas
-- Concepts where appropriate
-
-## Part VII — Software Design
-
-- Coupling and cohesion
-- Refactoring
-- Selected SOLID principles
-- Selected design patterns
-- Testing
-- Program architecture
+- build tools (CMake);
+- Git/GitHub workflow;
+- debugging; and
+- terminal user interfaces for projects.
 
 ---
 
-# Coursework and Assessment
+## Topics
 
-##  Programming Assignments
+> Tentative order. The exact pace may change based on class progress and student questions. Every exam has a study guide listing what it covers. The day-by-day plan is in [SCHEDULE.md](SCHEDULE.md).
+
+- [ ] **Part I — Classes and Natural Interfaces (weeks 1 – 3)**
+  - [ ] Tools: compiler, CMake, Git/GitHub; C++ refresher
+  - [ ] From `struct` to `class`: encapsulation, access control, member functions
+  - [ ] Header and implementation files
+  - [ ] Constructors, member initializer lists, delegating constructors, `this`
+  - [ ] `const` correctness, `static` members, class invariants, `enum class`
+  - [ ] Function and operator overloading; member vs. non-member; `friend`
+  - [ ] Stream operators and file streams; indexing; conversions and `explicit`
+- [ ] **Part II — Lifetime, Ownership, and Relationships (weeks 5 – 8)**
+  - [ ] Stack vs. heap, `new` / `delete`, destructors
+  - [ ] Shallow vs. deep copy; copy constructor and copy assignment; Rule of Three
+  - [ ] Move semantics; Rule of Five and Rule of Zero; `= default` / `= delete`
+  - [ ] RAII and smart pointers
+  - [ ] Exceptions and exception safety
+  - [ ] Association, aggregation, composition; ownership in relationships
+  - [ ] Delegation and UML class diagrams
+- [ ] **Part III — Inheritance, Polymorphism, Templates, and Design (weeks 10 – 13)**
+  - [ ] Base and derived classes, `protected`, constructor chaining
+  - [ ] Overriding vs. overloading; `virtual`, `override`, `final`; virtual destructors
+  - [ ] Abstract classes as interfaces; polymorphic containers; object slicing
+  - [ ] Composition vs. inheritance; Strategy and Factory patterns
+  - [ ] Function and class templates; compile-time vs. runtime polymorphism
+  - [ ] Standard containers, iterators, algorithms, and lambdas
+  - [ ] Cohesion, coupling, selected SOLID principles; Adapter, Composite, Observer; unit testing
+- [ ] **Part IV — Object-Oriented Programming in Python (weeks 13 – 15)**
+  - [ ] The Python object model: `self`, `__init__`, attributes, `__str__` / `__repr__`
+  - [ ] Encapsulation by convention, properties, class and static methods, `@dataclass`
+  - [ ] Dunder methods and protocols; inheritance, `super()`, duck typing
+  - [ ] Composition, ABCs and Protocols; modules and packages; C++ vs. Python
+
+## Course Calendar
+
+Tentative; exam dates are confirmed in class. Holidays, the last day for a "W" and the final exam are listed in General Course Info. **Full day-by-day schedule with due dates: [SCHEDULE.md](SCHEDULE.md)**
+
+| Week  | Dates           | Topics                                                                  | Assessment             |
+| :---: | :-------------- | :---------------------------------------------------------------------- | :--------------------- |
+|   1   | Jan 19 – Jan 21 | Course intro, tools, from `struct` to `class`                           |                        |
+|   2   | Jan 26 – Jan 28 | Constructors, `const`, `static`, invariants                             | Q01                    |
+|   3   | Feb 2 – Feb 4   | Function and operator overloading, streams, conversions                 | Q02                    |
+|   4   | Feb 9 – Feb 11  | Value-type workshop and review                                          | **Exam 1** (Thu Feb 11) |
+|   5   | Feb 16 – Feb 18 | Memory, destructors, copy semantics, Rule of Three                      | Q03                    |
+|   6   | Feb 23 – Feb 25 | Move semantics, Rule of Five / Zero                                     | Q04                    |
+|   7   | Mar 2 – Mar 4   | RAII, smart pointers, exceptions                                        | Q05; P01 assigned      |
+|   8   | Mar 9 – Mar 11  | Object relationships, delegation, UML                                   | Q06                    |
+|   —   | Mar 15 – Mar 19 | *Spring Break*                                                          |                        |
+|   9   | Mar 23 – Mar 25 | Review                                                                  | **Exam 2** (Thu Mar 25) |
+|  10   | Mar 30 – Apr 1  | Inheritance, virtual functions                                          | Q07; P01 due; P02 assigned |
+|  11   | Apr 6 – Apr 8   | Abstract classes, polymorphism, composition vs. inheritance             | Q08                    |
+|  12   | Apr 13 – Apr 15 | Templates and the standard library                                      | Q09; P02 due; P03 assigned |
+|  13   | Apr 20 – Apr 22 | Design principles and testing; **Python begins**                        | Q10                    |
+|  14   | Apr 27 – Apr 29 | Python: encapsulation, properties, dataclasses                          | **Exam 3** (Thu Apr 29) |
+|  15   | May 4 – May 6   | Python: protocols, inheritance, ABCs; final review                      | P03 due                |
+|   —   | Thu May 13      | **Final Exam**, 10:00 a.m. – 12:30 p.m.                                 |                        |
+
+### Key Dates
+
+- **Exam 1:** Thursday, February 11 (week 4), covering weeks 1 – 3
+- **Exam 2:** Thursday, March 25 (week 9), covering weeks 5 – 8
+- **Exam 3:** Thursday, April 29 (week 14), covering weeks 10 – 13 (C++)
+- **Final Exam:** Thursday, May 13, 10:00 a.m. – 12:30 p.m., comprehensive, including Python
+- **Spring Break:** March 15 – 19
+- **Quizzes:** when given, the last 10–15 minutes of class on Thursdays, in weeks without an exam
+- **Due dates:** always a class day; uploads are due in your repo by **11:59 p.m.** Worksheets are due the Tuesday after the week they cover (see [SCHEDULE.md](SCHEDULE.md))
+- **Programs:** P01 due Tue Mar 30 · P02 due Thu Apr 15 · P03 due Thu May 6. Bring a printed copy of your program's README to class on the due date
+
+---
+
+## Coursework and Assessment
+
+### Programming Assignments
 
 Programming assignments will emphasize both correctness and software design.
 
@@ -373,9 +345,20 @@ Assignments must compile and run successfully.
 
 Students are responsible for understanding and being able to explain submitted code.
 
-## Projects
+All work is due on a class day and must be uploaded to the student's course repository by 11:59 p.m. that day. Worksheets are due the Tuesday after the week they cover; exact dates are in [SCHEDULE.md](SCHEDULE.md).
 
-A programming project will require students to combine several major course concepts into a larger software solution.
+### Projects
+
+Three programming projects require students to combine several major course concepts into larger software solutions:
+
+- **P01 — Image Tool, Part 1:** a `Color` class with overloaded operators, an RAII `Image` class (exceptions, static factories), a command-line parser, and six published image-adjustment formulas (BT.601 grayscale, sepia, contrast, gamma, …).
+- **P02 — Party Battle:** heroes vs. monsters. A four-level hierarchy of ten character classes plus one of your own design, teams, and a `Battle` that runs them all without checking types (inheritance and runtime polymorphism). Graded by seeded, reproducible battle logs; an FTXUI arena view lets you watch or play.
+- **P03 — Image Tool, Part 2:** a polymorphic filter pipeline, a `Matrix<T>` class template, convolution kernels, and Sobel edge detection, using the Strategy, Template Method, Adapter, Composite, and Factory patterns, with unit tests.
+
+Every project submission has two parts:
+
+1. **A printed copy of the program's README**, handed in at class on the due date. The README must include a detailed discussion of the solution and instructions for building and running the program.
+2. **The code and README uploaded to the student's course repository** by 11:59 p.m. on the due date.
 
 Project requirements may include:
 
@@ -391,9 +374,9 @@ Project requirements may include:
 
 Project-specific requirements will be provided separately.
 
-## Quizzes
+### Quizzes
 
-Quizzes are normally given on Fridays.
+Quizzes, when given, take the last 10–15 minutes of class on Thursdays in weeks without an exam.
 
 Quizzes may cover:
 
@@ -405,15 +388,15 @@ Quizzes may cover:
 
 Quiz scheduling may change when necessary because of examinations, holidays, projects, or changes in course pace.
 
-## Examinations
+### Examinations
 
 Three major examinations are planned during the semester.
 
-They are tentatively positioned near:
+They are scheduled for:
 
-- **Exam 1:** approximately Week 4
-- **Exam 2:** approximately Week 8
-- **Exam 3:** approximately Week 12
+- **Exam 1:** Week 4 (Thursday, February 11)
+- **Exam 2:** Week 9 (Thursday, March 25)
+- **Exam 3:** Week 14 (Thursday, April 29)
 
 Examinations may include:
 
@@ -427,7 +410,7 @@ Examinations may include:
 
 Study guides will identify the major material students should prepare for each examination.
 
-## Final Examination
+### Final Examination
 
 The final examination will be comprehensive and will emphasize the major concepts developed throughout the semester.
 
@@ -439,12 +422,13 @@ Students should be prepared to:
 - use and interpret overloaded operators;
 - compare composition and inheritance;
 - reason about polymorphism;
-- work with templates and generic programming; and
-- evaluate alternative software designs.
+- work with templates and generic programming;
+- evaluate alternative software designs; and
+- write and explain object-oriented code in Python.
 
 The examination will emphasize understanding and application rather than memorization of isolated definitions.
 
-## GitHub Portfolio
+### GitHub Portfolio
 
 Students will maintain a GitHub repository containing their work from the course.
 
@@ -465,21 +449,21 @@ The GitHub portfolio will be evaluated separately as part of the final course gr
 
 ---
 
-# Grading
+## Grading
 
-## Grade Distribution
+### Grade Weights
 
-| Category            |   Weight |                       |
-| ------------------- | -------: | :-------------------- |
-| Exams (3)           |      40% | Weeks 4,8,12          |
-| Quizzes             |      20% | Every Friday          |
-| Final Examination   |      15% | Monday the 7th of Dec |
-| Programming Project |      10% |                       |
-| GitHub Portfolio    |      10% | Resume builder        |
-| Participation       |       5% | Just show up          |
-| **Total**           | **100%** |                       |
+| Category                 |   Weight | Notes                        |
+| :----------------------- | -------: | :--------------------------- |
+| Exams (3)                |      40% | Weeks 4, 9, 14               |
+| Quizzes                  |      20% | Thursdays, non-exam weeks    |
+| Final Examination        |      15% | Date in General Course Info  |
+| Programming Projects (3) |      10% | Printed README + repo upload |
+| GitHub Portfolio         |      10% | Resume builder               |
+| Participation            |       5% | Just show up                 |
+| **Total**                | **100%** |                              |
 
-## Grade Scale
+### Grade Scale
 
 | Grade | Percentage |
 | :---: | ---------: |
@@ -489,7 +473,7 @@ The GitHub portfolio will be evaluated separately as part of the final course gr
 |   D   |      60–69 |
 |   F   |   Below 60 |
 
-## Grading Notes
+### Grading Notes
 
 Grades will be based on demonstrated understanding of course concepts as well as successful completion of assigned work.
 
@@ -507,99 +491,46 @@ Programming assignments, quizzes, and examinations may build on material introdu
 
 ---
 
-# Common Course Policies
+<!-- BEGIN common-policies (source: _Common/syllabus/policies.md — edit there, not in a course README) -->
 
-## Participation
+## Common Course Policies
 
-This course depends on discussion, experimentation, troubleshooting, and asking questions.
+### Attendance
 
-Participation therefore includes more than simply being physically present in class.
+Excessive absences will result in a reduction of your overall grade.
 
-Examples of meaningful participation include:
+<!-- TBD: define "excessive" (number of absences) and the size of the reduction. A university catalog page (seen only in a search snippet; the page itself refused automated access) says that when attendance counts toward the grade, the instructor must tell students the specifics in writing at the start of the semester. -->
 
-- attending and participating in class;
-- asking questions;
-- contributing to class discussions;
-- participating in the course communication platform;
-- helping identify unclear instructions or unexpected behavior;
-- discussing programming and technical concepts;
-- helping classmates with conceptual problems; and
-- sharing useful discoveries or resources with the class.
+### Classroom Conduct
 
-Questions are especially valuable. A question asked by one student frequently identifies something that should be clarified for the entire class.
+You are expected to pay attention in class. If you are overly involved with your own electronic devices, I will ask you to turn them off or put them away.
 
-## Course Delivery
+### Late Work
 
-Course topics may not always be presented in a fixed sequence.
+Late work may be accepted unless an assignment specifies that late submissions are not allowed.
 
-Instruction may be adjusted based on:
+Unless otherwise stated:
 
-- class progress;
-- student questions;
-- programming assignments and projects;
-- current developments in computing; and
-- topics that arise naturally while solving problems.
+- the initial late penalty is **15 points**;
+- an additional **5 points** may be deducted for each subsequent class period;
+- penalties may continue until the assignment has lost up to 50 points; and
+- extremely late work may be refused at the instructor's discretion.
 
-Core course objectives will remain consistent regardless of the exact order in which material is presented.
+Some assignments, particularly assignments near the end of the semester, may have firm deadlines and may not be accepted late.
 
-## Assignment and Submission Requirements
+### Missed Exams and Quizzes
 
-Students are responsible for understanding and being able to explain all submitted work.
+I do not give makeup quizzes.
 
-Unless otherwise stated, assignments should:
+If you are going to miss an exam, inform me and we can possibly work something out. This is not a guarantee. I can replace a missed exam with your final exam score, but again, it depends on attendance, participation in class, paying attention, and the like.
 
-- satisfy the stated requirements;
-- contain all required files;
-- be appropriately organized;
-- include documentation when appropriate; and
-- be submitted through the required course mechanism.
+### Testing Procedures
 
-Students are responsible for confirming that submitted files and repository contents are complete.
+- Nothing is allowed on the desk except the exam and a pencil. Calculators are not necessary in my class.
+- Everything else must be placed at the back of the room, or under your desk in a completely zipped bag.
+- If I see a device such as an AirPod, a phone, or glasses with a camera, I will take your exam with no questions asked, and you will earn a zero.
 
-## Program Execution and Documentation Requirements
-
-Programs must compile or execute successfully.
-
-Programming submissions should:
-
-- follow assignment requirements;
-- be reasonably formatted;
-- contain meaningful names;
-- include appropriate comments;
-- include required input or configuration files;
-- contain sufficient instructions to run the program; and
-- include documentation appropriate to the size of the assignment.
-
-Programs containing syntax errors or programs that cannot be executed may be returned without grading or may receive substantial deductions.
-
-## GitHub and Repository Requirements
-
-Students may be required to maintain a GitHub repository containing course work.
-
-Repositories should be organized, readable, and reproducible.
-
-Passwords, private keys, API keys, tokens, credentials, or other sensitive information must not be committed to GitHub.
-
-Students are responsible for verifying that work has been successfully pushed to the required repository.
-
-## Understanding and Oral Defense of Submitted Work
-
-Students may be asked to explain, modify, or extend submitted programming assignments.
-
-Questions may concern:
-
-- the purpose of particular code;
-- algorithms or data structures used;
-- design decisions;
-- debugging decisions;
-- external resources used; and
-- alternative approaches to solving the problem.
-
-Inability to explain submitted work may result in deductions and may result in further review for academic misconduct.
-
-Students should expect programming assignments to provide material for quizzes and examinations.
-
-## Use of Large Language Models and AI-Assisted Tools
+### Use of Large Language Models and AI-Assisted Tools
 
 Large language models and AI-assisted programming tools may be useful for:
 
@@ -626,243 +557,62 @@ Submitting generated work that a student does not understand does not demonstrat
 
 Individual assignments may impose additional restrictions or requirements concerning AI-assisted tools.
 
-## Attendance
+### Recording of Classes
 
-Regular attendance is strongly encouraged and attendance may be recorded.
-
-Students who accumulate excessive absences while performing poorly may be reported through appropriate university procedures.
-
-Classes will not normally be streamed or individually recreated for absent students.
-
-Students are responsible for announcements, material, assignments, and deadlines missed because of an absence.
-
-## Classroom Conduct
-
-Students are expected to maintain a classroom environment conducive to learning.
-
-Questions and relevant discussion are encouraged.
-
-Electronic devices may be used when appropriate to course activities. Devices used in a distracting or disruptive manner may be required to be put away.
-
-Students should avoid activities that interfere with their own learning or the learning of others.
-
-## Computer and Internet Requirements
-
-Students must have reasonable access to a computer and the Internet to complete course work and access online materials.
-
-Personal computer problems generally do not constitute grounds for extending assignment deadlines.
-
-Students should:
-
-- maintain backups of important work;
-- push work to repositories regularly;
-- avoid waiting until immediately before a deadline to submit work; and
-- notify the instructor promptly when significant technical problems occur.
-
-Campus computing resources are available when personal equipment is unavailable.
-
-## Late Work
-
-Late work may be accepted unless an assignment specifies that late submissions are not allowed.
-
-Unless otherwise stated:
-
-- the initial late penalty is **15 points**;
-- an additional **5 points** may be deducted for each subsequent class period;
-- penalties may continue until the assignment has lost up to 50 points; and
-- extremely late work may be refused at the instructor's discretion.
-
-Some assignments, particularly assignments near the end of the semester, may have firm deadlines and may not be accepted late.
-
-## Missed Exams and Quizzes
-
-### Planned Excused Absences
-
-Students should contact the instructor in advance. An examination may be taken early or another arrangement may be made when appropriate.
-
-### Unplanned Documented Absences
-
-The instructor may provide an alternative assessment or use another course assessment, such as the final examination, when appropriate.
-
-### Unplanned Undocumented Absences
-
-A missed examination or quiz may receive a grade of zero.
-
-Specific arrangements remain at the instructor's discretion and are subject to department and university policies.
-
-## Final Examination Scheduling
-
-The final examination will be administered at the officially scheduled university date and time.
-
-Students should plan travel, employment, weddings, vacations, airline reservations, and other personal activities around the university final-examination schedule.
-
-The final examination will not normally be administered early for personal travel or scheduling convenience.
-
-Exceptions require circumstances recognized through appropriate university procedures.
-
-## Testing Procedures
-
-Unless otherwise announced:
-
-- bags, books, electronic devices, and other materials will be stored in an area designated by the instructor;
-- only permitted testing materials may remain at the student's desk;
-- phones, watches, headphones, and other electronic devices must be turned off and stored; and
-- a student who leaves the examination room may be required to submit the examination before leaving.
-
-Additional requirements may be announced for individual examinations.
-
-## Academic Collaboration
-
-Students are encouraged to discuss course concepts and help one another understand course material.
-
-Collaboration becomes academic misconduct when a student submits another person's work as their own or provides work for another student to submit.
-
-Students should distinguish among:
-
-- discussing a problem;
-- explaining a concept;
-- helping locate an error;
-- sharing a small example where permitted; and
-- providing a solution that another student submits.
-
-Allowing another student to copy submitted work may constitute collusion and may result in academic misconduct penalties for all students involved.
-
-## Recording of Classes
-
-Students must obtain permission before recording classroom lectures or activities unless an approved accommodation specifically provides otherwise.
-
-Authorized recordings are intended for the personal educational use of the student making the recording.
-
-Recordings, course materials, slides, assignments, examinations, or other instructor-provided materials may not be publicly distributed or posted online without permission.
+You do not have my permission to record lectures unless you have an approved accommodation that states it is necessary. In any case, you do not have my permission to post any audio or video of my lectures.
 
 ---
 
-# Department Resources and Policies
+## Department Policies and Resources
 
-## Computer Science Tutoring
+### Academic Misconduct Policy
 
-Computer Science tutoring is available in **Bolin Room 119** and through the **Office of Tutoring and Academic Support Programs (TASP)** in Moffett Library.
+<!-- Verbatim from the Department of Computer Science Graduate Student Handbook 2024-2025:
+     https://msutexas.edu/academics/scienceandmath/computer-science/_assets/files/cmps-graduate-handbook.pdf
+     Paragraph 1 = its "Academic Dishonesty Policy" definition; the rest = its "Computer Science Program Academic Dishonesty Procedure".
+     The department's Fall 2026 CMPS 1044 syllabus uses the same text, except "within the program" for "in the program"
+     and "Office of Student Conduct" for "Office of Student Rights and Responsibilities". -->
 
-Tutors may assist students with:
+Cheating, collusion, and plagiarism (the act of using source material of other persons, either published or unpublished, without following the accepted techniques of crediting, or the submission for credit of work not the individual's to whom credit is given). Additional guidelines on procedures in these matters may be found in the Office of Student Rights and Responsibilities.
 
-- course concepts;
-- programming techniques;
-- debugging strategies; and
-- homework or project requirements.
+The Department of Computer Science has adopted the following policy related to academic misconduct. The policy will be applied to all submission of work for credit as determined by the instructor of the course, e.g., assignments, quizzes and exams. (See below for link to MSU definitions.)
 
-Tutors may not complete assignments for students.
+- 1st instance of cheating in the program: The student will be assigned a non-replaceable grade of zero for the assignment, project or exam. If the final grade in the course, does not result in a one letter grade reduction, the student will receive a one letter grade reduction in course.
+- Further instances of cheating in any course within the program: The student will receive a grade of F in the course & be removed from the course.
+- All instances of cheating will be reported to the Department Chair, the MCOSME Dean, the Dean of Graduate Students, if a graduate student, and the Office of Rights and Responsibilities, who may decide at their own discretion to impose a stiffer sanction based on knowledge of other instances of cheating at MSU Texas.
 
-Students are encouraged to seek assistance early.
+**Note: Letting a student look at your work is collusion and is academic misconduct!**
 
-## Department Testing Policy
+See Also: [MSU Student Handbook](https://msutexas.edu/student-life/_assets/files/handbook.pdf): Appendix E: Academic Misconduct Policy & Procedures.
 
-The Department of Computer Science has adopted procedures governing examinations.
+### Computer Science Tutoring
 
-Unless otherwise announced by the instructor:
-
-- bags, purses, electronics, books, and other materials will be placed in an area designated by the instructor;
-- only permitted testing materials may remain at the student's desk; and
-- a student who leaves the examination room may be required to submit the examination and may not be allowed to resume it.
-
-## Department Programming Assignment Policy
-
-Students are responsible for understanding programming assignments submitted for credit.
-
-Tests and quizzes may include material from out-of-class programming assignments.
-
-Students may be asked to orally answer questions concerning submitted assignments. Failure to demonstrate an appropriate understanding of submitted work may result in deductions from the assignment grade.
-
-## Department Academic Misconduct Procedures
-
-Cheating, collusion, plagiarism, and other forms of academic misconduct are subject to Department of Computer Science and university policies.
-
-Department policy may impose penalties including:
-
-- a non-replaceable zero on an assignment, project, or examination;
-- reduction of the final course grade;
-- failure of the course for repeated offenses; and
-- reporting of incidents to appropriate department and university officials.
-
-Allowing another student to copy submitted work may constitute collusion and academic misconduct.
-
-Students should consult the current MSU Student Handbook and Department of Computer Science policies for complete definitions and procedures.
+Tutoring is offered in Bolin 123 and at the Moffett Library Computer Lab.
 
 ---
 
-# University Policies and Resources
+## University Policies and Resources
 
-## Academic Misconduct
+### Students Requiring Accommodations
 
-University policies concerning cheating, collusion, plagiarism, and other forms of academic misconduct apply to all course work.
+I will always accommodate students in a way that benefits them. This doesn't always include the Disability Support Center. However, if that is the solution best for you, it is located in Clark Student Center Room 168, and their number is (940) 397-4140.
 
-Students are responsible for reviewing the current **MSU Student Handbook, Appendix E: Academic Misconduct Policy & Procedures**.
+<!-- CHECK: the department's Fall 2026 CMPS 1044 syllabus says "Disability Support Services, located in the Student Wellness Center, (940) 397-4140". Confirm the office's current name and location before publishing. -->
 
-https://msutexas.edu/student-life/_assets/files/handbook.pdf
+### Midterm Progress Reports
 
-## Students Requiring Accommodations
+I have to submit a midterm progress report. The choices given to professors do not explain all situations. For example, if we have had only a single exam, you would appear to be in academic distress, so that is what I have to report. Again, I will work with any student to explain or clarify.
 
-Students who require academic accommodations because of a disability should contact the appropriate university disability-support office and provide required documentation.
+### Campus Carry
 
-Instructors cannot normally provide formal accommodations until appropriate verification has been received.
+<!-- Verbatim: Provost-supplied syllabus statement (quoted in the Fall 2025 MENG 1101 syllabus, which notes the statement is optional and aligns with Texas Tech University System legal guidance). Governing policy: MSU Operating Policy 02.41, Carrying Concealed Handguns on Campus. -->
 
-The Disability Support Office is located in Clark Student Center 168.
+Effective August 1, 2016, the Campus Carry law (Senate Bill 11) allows those licensed individuals to carry a concealed handgun in buildings on public university campuses, except in locations the University establishes as prohibited. The new Constitutional Carry law does not change this process. Concealed carry still requires a License to Carry permit, and openly carrying handguns is not allowed on college campuses. For more information, visit [Campus Carry](https://msutexas.edu/campus-carry/).
 
-**Phone:** (940) 397-4140
+### Tobacco Policy
 
-## Midterm Progress Reports
+<!-- Verbatim: MSU Smoking/Tobacco Policy statement as used in Fall 2026 department syllabi; matches the policy wording on the Wellness Center's Tobacco FREE Campus FAQ (https://msutexas.edu/student-life/wellness-center/faq.php). -->
 
-Midterm progress information will be provided through the student's MSU Portal according to university procedures.
+Midwestern State University seeks to provide a safe, healthy, pleasant environment for its faculty, staff, and students. To this end, the use of tobacco products, including smoke and smokeless tobacco, and the advertising, sale, free distribution, and discarding of tobacco products shall be prohibited in all indoor and outdoor facilities and in all university vehicles. The policy extends to faculty, staff, students, vendors, guests, and visitors.
 
-Midterm grades are intended to help students evaluate their progress.
-
-They are not reported on the permanent transcript and are not included in the cumulative GPA.
-
-Students earning below a C at midterm are strongly encouraged to:
-
-1. meet with the instructor; and
-2. make use of available tutoring resources.
-
-## Campus Carry
-
-Texas law and university policy permit licensed handgun holders to carry concealed handguns in permitted campus locations.
-
-Open carry and other prohibited forms of firearm possession remain subject to university and state restrictions.
-
-Students should consult the current MSU Campus Carry Policy for complete requirements and restrictions:
-
-https://msutexas.edu/campus-carry/rules-policies
-
-## Tobacco Policy
-
-Midwestern State University prohibits the use of tobacco products in university facilities and other locations covered by university policy.
-
-The policy applies to students, faculty, staff, vendors, guests, and visitors.
-
-Students should consult current university policy for complete requirements.
-
-## Moffett Library
-
-Moffett Library provides academic resources and services including:
-
-- books;
-- journals;
-- research databases;
-- multimedia materials;
-- study spaces;
-- media equipment;
-- research assistance; and
-- remote access to electronic resources.
-
-Students are encouraged to use library resources for course assignments, research, and technical work.
-
-## Student Technical Support
-
-Students experiencing difficulty accessing university technology or online services should use the university's student technical-support resources.
-
-Students should notify the instructor promptly when a university system problem affects course work.
-
-## Tutoring and Academic Support
-
-Students are encouraged to make use of university tutoring and academic-support programs.
-
-Seeking assistance early is strongly preferable to waiting until immediately before an examination or assignment deadline.
+<!-- END common-policies -->

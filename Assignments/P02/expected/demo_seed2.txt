@@ -1,0 +1,45 @@
+Seed: 2
+=== The Lantern Company vs The Bonepile ===
+Initiative: Clatter 22, Rattles 21, Grak 15, Lyra 11, Brienne 10, Snik 5, Tobin 5, Seraphine 4, Mog 0  [d20=9 d20=8 d20=2 d20=5 d20=19 d20=20 d20=3 d20=16 d20=1]
+--- Round 1 ---
+Clatter -> Tobin: shortsword 15 vs AC 18 MISS  [d4=4 d20=11]
+Rattles -> Lyra: shortsword 24 vs AC 14 CRIT, 8 piercing (Lyra 24 -> 16)  [d4=2 d20=20 2d6=6]
+Grak -> Tobin: greatclub 26 vs AC 18 CRIT, 25 bludgeoning (Tobin 21 -> 0)  [d4=4 d20=20 4d8=21]
+Tobin falls!
+Lyra -> Snik: shortsword 19 vs AC 15 HIT, 12 piercing (Snik 7 -> 0)  [d5=3 d20=14 1d6=6 2d6=3]
+Snik falls!
+Brienne -> Rattles: longsword 20 vs AC 13 HIT, 7 slashing (Rattles 13 -> 6)  [d4=1 d20=15 1d8=4]
+Seraphine -> Rattles: Burning Hands, save 9 vs DC 13 FAILED, 11 fire (Rattles 6 -> 0)  [3d6=11 d20=7]
+Rattles falls!
+Seraphine -> Clatter: Burning Hands, save 4 vs DC 13 FAILED, 11 fire (Clatter 13 -> 2)  [d20=2]
+Seraphine -> Grak: Burning Hands, save 6 vs DC 13 FAILED, 11 fire (Grak 59 -> 48)  [d20=7]
+Mog -> Seraphine: greatclub 26 vs AC 12 CRIT, 20 bludgeoning (Seraphine 17 -> 0)  [d3=3 d20=20 4d8=16]
+Seraphine falls!
+--- Round 2 ---
+Clatter -> Brienne: shortsword 23 vs AC 16 HIT, 8 piercing (Brienne 28 -> 20)  [d2=1 d20=19 1d6=6]
+Grak -> Lyra: greatclub 8 vs AC 14 MISS  [d2=2 d20=2]
+Lyra -> Grak: shortsword 8 vs AC 11 MISS  [d3=2 d20=3]
+Brienne -> Mog: longsword 14 vs AC 11 HIT, 10 slashing (Mog 59 -> 49)  [d3=3 d20=9 1d8=7]
+Mog -> Brienne: greatclub 9 vs AC 16 MISS  [d2=1 d20=3]
+--- Round 3 ---
+Clatter -> Brienne: shortsword 23 vs AC 16 HIT, 8 piercing (Brienne 20 -> 12)  [d2=1 d20=19 1d6=6]
+Grak -> Lyra: greatclub 8 vs AC 14 MISS  [d2=2 d20=2]
+Lyra -> Grak: shortsword 13 vs AC 11 HIT, 6 piercing (Grak 48 -> 42)  [d3=2 d20=8 1d6=1 2d6=2]
+Brienne -> Brienne: Second Wind heals 13 (Brienne 12 -> 25)  [1d10=10]
+Mog -> Brienne: greatclub 22 vs AC 16 HIT, 12 bludgeoning (Brienne 25 -> 13)  [d2=1 d20=16 2d8=8]
+--- Round 4 ---
+Clatter -> Brienne: shortsword 12 vs AC 16 MISS  [d2=1 d20=8]
+Grak -> Lyra: greatclub 13 vs AC 14 MISS  [d2=2 d20=7]
+Lyra -> Mog: shortsword 8 vs AC 11 MISS  [d3=3 d20=3]
+Brienne -> Grak: longsword 11 vs AC 11 HIT, 5 slashing (Grak 42 -> 37)  [d3=2 d20=6 1d8=2]
+Mog -> Lyra: greatclub 25 vs AC 14 CRIT, 23 bludgeoning (Lyra 16 -> 0)  [d2=2 d20=19 4d8=19]
+Lyra falls!
+--- Round 5 ---
+Clatter -> Brienne: shortsword 5 vs AC 16 MISS  [d20=1]
+Grak -> Brienne: greatclub 10 vs AC 16 MISS  [d20=4]
+Brienne -> Grak: longsword 8 vs AC 11 MISS  [d3=2 d20=3]
+Mog -> Brienne: greatclub 17 vs AC 16 HIT, 10 bludgeoning (Brienne 13 -> 3)  [d20=11 2d8=6]
+--- Round 6 ---
+Clatter -> Brienne: shortsword 19 vs AC 16 HIT, 3 piercing (Brienne 3 -> 0)  [d20=15 1d6=1]
+Brienne falls!
+=== The Bonepile wins in round 6 ===
