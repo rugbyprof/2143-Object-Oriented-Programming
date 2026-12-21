@@ -2,7 +2,7 @@
 <summary>⚙️ Metadata (auto-managed by <code>readmees</code> — edit values, not structure)</summary>
 
 ```yaml
-is_due: false
+is_due: true
 id: P01
 name: P01
 title: Image Tool, Part 1 — Colors, Images, and Real Formulas
@@ -10,10 +10,10 @@ description: Color class with operator overloading, an RAII Image class (static 
   exceptions), a command-line parser, and six published image-adjustment formulas
 category: Assignments
 date_due:
-  month: '03'
-  day: '30'
+  month: 3
+  day: 30
   year: 2027
-  hour: 23
+  hour: 2359
 ```
 
 </details>
@@ -34,16 +34,16 @@ You'll build `imgtool`, a command-line photo editor:
 
 The formulas inside it aren't classroom inventions. Photo editors, TV broadcast standards, and graphics cards use the same ones: the **BT.601 luma** weights for grayscale, a **sepia-tone matrix**, a **contrast factor**, and **gamma correction**. They're short, but they're real, and getting them exactly right is real-world programming.
 
-| Original | `-g` grayscale | `-s` sepia | `-i` invert | `-c 80` contrast | `-y 2.2` gamma |
-| :---: | :---: | :---: | :---: | :---: | :---: |
+|           Original            |         `-g` grayscale         |         `-s` sepia         |         `-i` invert         |       `-c 80` contrast        |       `-y 2.2` gamma       |
+| :---------------------------: | :----------------------------: | :------------------------: | :-------------------------: | :---------------------------: | :------------------------: |
 | ![](docs/images/original.jpg) | ![](docs/images/grayscale.jpg) | ![](docs/images/sepia.jpg) | ![](docs/images/invert.jpg) | ![](docs/images/contrast.jpg) | ![](docs/images/gamma.jpg) |
 
 This is the first of two programs that build the same tool:
 
-| Program | You build | The tool can… |
-| --- | --- | --- |
-| **P01** (this one) | `Color`, `Image`, `Args`, six adjustments | load, adjust (grayscale, sepia, invert, brighten, contrast, gamma), save |
-| P03 | filter classes, a `Matrix<T>` template, convolution kernels, a pipeline | everything above, plus flip, rotate, blur, sharpen, emboss, edge detection, presets |
+| Program            | You build                                                               | The tool can…                                                                       |
+| ------------------ | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| **P01** (this one) | `Color`, `Image`, `Args`, six adjustments                               | load, adjust (grayscale, sepia, invert, brighten, contrast, gamma), save            |
+| P03                | filter classes, a `Matrix<T>` template, convolution kernels, a pipeline | everything above, plus flip, rotate, blur, sharpen, emboss, edge detection, presets |
 
 **OOP ideas in this program:** encapsulation and class invariants, operator overloading (member and `friend`), static factory methods, a private constructor, RAII with `std::unique_ptr` and a custom deleter, exceptions, the Rule of Zero, `const`-correctness, and separate compilation.
 
@@ -98,14 +98,14 @@ On Windows, run `.\build\imgtool.exe`. There are no libraries to download, so th
 
 ### Suggested schedule
 
-| By | Have done |
-| --- | --- |
-| Tue Mar 9 | Part 1: every `Color` test passes |
-| Thu Mar 11 | Part 2: `Image` basics, load, and save tests pass |
-| *Mar 15–19* | *Spring Break* |
-| Tue Mar 23 | Part 3: every adjustment test passes, golden images included |
-| Thu Mar 25 | *Exam 2. Don't leave P01 for this week.* |
-| Tue Mar 30 | Part 4 (`Args`), your own tests, your README printed and pushed |
+| By          | Have done                                                       |
+| ----------- | --------------------------------------------------------------- |
+| Tue Mar 9   | Part 1: every `Color` test passes                               |
+| Thu Mar 11  | Part 2: `Image` basics, load, and save tests pass               |
+| *Mar 15–19* | *Spring Break*                                                  |
+| Tue Mar 23  | Part 3: every adjustment test passes, golden images included    |
+| Thu Mar 25  | *Exam 2. Don't leave P01 for this week.*                        |
+| Tue Mar 30  | Part 4 (`Args`), your own tests, your README printed and pushed |
 
 ---
 
@@ -113,17 +113,17 @@ On Windows, run `.\build\imgtool.exe`. There are no libraries to download, so th
 
 `Color.h` is provided. Its constructor clamps every channel to [0, 255], and the channels are **private**, so **no `Color` can ever be out of range**. That rule is the class's **invariant**. If you build every result with the `Color(int, int, int)` constructor, your operators keep the invariant for free.
 
-| Function | Behavior |
-| --- | --- |
-| `gray(level)` | `Color(level, level, level)` |
-| `fromHex("#ff8000")` | `Color(255, 128, 0)`. The `#` is optional. Exactly 6 hex digits, or throw `std::invalid_argument`. `std::stoi("ff", nullptr, 16)` is 255. |
-| `operator[](ch)` | 0 → r, 1 → g, 2 → b; anything else throws `std::out_of_range`. Returns `int`, not `int&`. (Why? See your README questions.) |
-| `luminance()` | `0.299 r + 0.587 g + 0.114 b`, **rounded** with `std::lround` (Part 3 explains the formula) |
-| `+`, `-` (Color) | channel by channel, clamped |
-| `+ int` | add to all three channels, clamped |
-| `* double`, `double *` | scale all three, rounded, clamped. The `double * Color` version is a `friend`: write it in **one line** using the member `operator*`. |
-| `==`, `!=` | all three channels equal |
-| `<<` | prints `rgb(255, 128, 0)` |
+| Function               | Behavior                                                                                                                                  |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| `gray(level)`          | `Color(level, level, level)`                                                                                                              |
+| `fromHex("#ff8000")`   | `Color(255, 128, 0)`. The `#` is optional. Exactly 6 hex digits, or throw `std::invalid_argument`. `std::stoi("ff", nullptr, 16)` is 255. |
+| `operator[](ch)`       | 0 → r, 1 → g, 2 → b; anything else throws `std::out_of_range`. Returns `int`, not `int&`. (Why? See your README questions.)               |
+| `luminance()`          | `0.299 r + 0.587 g + 0.114 b`, **rounded** with `std::lround` (Part 3 explains the formula)                                               |
+| `+`, `-` (Color)       | channel by channel, clamped                                                                                                               |
+| `+ int`                | add to all three channels, clamped                                                                                                        |
+| `* double`, `double *` | scale all three, rounded, clamped. The `double * Color` version is a `friend`: write it in **one line** using the member `operator*`.     |
+| `==`, `!=`             | all three channels equal                                                                                                                  |
+| `<<`                   | prints `rgb(255, 128, 0)`                                                                                                                 |
 
 Clamping right away has a cost: `-b 100 -b -100` does **not** give back the original image, because the first step already clipped the bright pixels at 255. That's the price of the invariant. In exchange, no other code ever has to check for out-of-range channels. You'll explain this trade-off in your README.
 
@@ -143,14 +143,14 @@ row 1    [3]     [4]     [5]        width_ = 3, height_ = 2
 
 **Invariant:** `width_ ≥ 1`, `height_ ≥ 1`, and `pixels_.size() == width_ * height_`. The members are private, and every member function keeps that true.
 
-| Function | What it does |
-| --- | --- |
-| `Image(w, h, fill)` | Throw `std::invalid_argument` if either dimension is < 1. (The member initializers and the fill are provided.) |
-| `index(row, col)` | Throw `std::out_of_range` if `(row, col)` is outside the image. Say which row/col and the image size in the message. |
-| `at(row, col)` | provided: uses `index` |
-| `operator<<` | prints `Image(546 x 640)` (width x height) |
-| `load(filename)` | see below |
-| `save(filename, quality)` | see below |
+| Function                  | What it does                                                                                                         |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `Image(w, h, fill)`       | Throw `std::invalid_argument` if either dimension is < 1. (The member initializers and the fill are provided.)       |
+| `index(row, col)`         | Throw `std::out_of_range` if `(row, col)` is outside the image. Say which row/col and the image size in the message. |
+| `at(row, col)`            | provided: uses `index`                                                                                               |
+| `operator<<`              | prints `Image(546 x 640)` (width x height)                                                                           |
+| `load(filename)`          | see below                                                                                                            |
+| `save(filename, quality)` | see below                                                                                                            |
 
 ### The Rule of Zero
 
@@ -284,15 +284,15 @@ Use `std::pow`.
 
 Both file names are required and must end in `.png`, `.jpg`, `.jpeg`, or `.bmp`, in any capitalization (`isImageFile` is provided).
 
-| Option | Short | Value | Becomes |
-| --- | --- | --- | --- |
-| `--grayscale` | `-g` | | `{"grayscale", 0}` |
-| `--sepia` | `-s` | | `{"sepia", 0}` |
-| `--invert` | `-i` | | `{"invert", 0}` |
-| `--brighten N` | `-b N` | integer in [-255, 255] | `{"brighten", N}` |
-| `--contrast N` | `-c N` | integer in [-255, 255] | `{"contrast", N}` |
-| `--gamma X` | `-y X` | number in [0.1, 10] | `{"gamma", X}` |
-| `--open` | | | sets `args.open = true` |
+| Option         | Short  | Value                  | Becomes                 |
+| -------------- | ------ | ---------------------- | ----------------------- |
+| `--grayscale`  | `-g`   |                        | `{"grayscale", 0}`      |
+| `--sepia`      | `-s`   |                        | `{"sepia", 0}`          |
+| `--invert`     | `-i`   |                        | `{"invert", 0}`         |
+| `--brighten N` | `-b N` | integer in [-255, 255] | `{"brighten", N}`       |
+| `--contrast N` | `-c N` | integer in [-255, 255] | `{"contrast", N}`       |
+| `--gamma X`    | `-y X` | number in [0.1, 10]    | `{"gamma", X}`          |
+| `--open`       |        |                        | sets `args.open = true` |
 
 > Gamma is `-y` because γ looks like a y, and `-g` was taken.
 
@@ -313,17 +313,17 @@ Why not `bool grayscale` and `int brighten` members? Options can repeat with dif
 
 On any error, call `fail(message)` (provided). It prints a red `Error:` line and the usage, then exits with status 1. Your messages don't have to match these word for word, but each must say **what** went wrong and **which** argument caused it:
 
-| Situation | Example message |
-| --- | --- |
-| no arguments | `input and output files are required` |
-| only one argument | `output file is required` |
-| not an image name | `output must be an image file (.png, .jpg, .jpeg, .bmp): 'out.txt'` |
-| unknown option | `unknown option '--sepai'` |
-| value missing | `'--brighten' requires a value` |
-| next token is an option, not a value | `'--brighten' expected a value but got option '--sepia'` |
-| not an integer (`twenty`, `20abc`, `2.5`) | `invalid integer for '--brighten': 'twenty'` |
-| not a number (`2.2x`) | `invalid number for '--gamma': '2.2x'` |
-| out of range | `'--contrast' must be in [-255, 255]` |
+| Situation                                 | Example message                                                     |
+| ----------------------------------------- | ------------------------------------------------------------------- |
+| no arguments                              | `input and output files are required`                               |
+| only one argument                         | `output file is required`                                           |
+| not an image name                         | `output must be an image file (.png, .jpg, .jpeg, .bmp): 'out.txt'` |
+| unknown option                            | `unknown option '--sepai'`                                          |
+| value missing                             | `'--brighten' requires a value`                                     |
+| next token is an option, not a value      | `'--brighten' expected a value but got option '--sepia'`            |
+| not an integer (`twenty`, `20abc`, `2.5`) | `invalid integer for '--brighten': 'twenty'`                        |
+| not a number (`2.2x`)                     | `invalid number for '--gamma': '2.2x'`                              |
+| out of range                              | `'--contrast' must be in [-255, 255]`                               |
 
 **`toInt` and `toDouble`:** use `std::stoi(text, &used)` / `std::stod(text, &used)`. They throw on `"twenty"`, but **not** on `"20abc"`: `stoi` reads 20 and stops. So also check that `used == text.size()`. Catch the exception and call `fail`. No CLI libraries (`getopt`, `cxxopts`, Boost): the point is to write it.
 
@@ -404,27 +404,27 @@ Print it from GitHub's rendered view (or any Markdown preview), not as raw text.
 
 > _The program must build. If it doesn't, it's graded as a failure._
 
-| Category | Points | Details |
-| --- | --- | --- |
-| **Builds clean** | 5 | No errors, no warnings |
-| **Color** | 20 | Every operator and factory; invariant never broken; throws where specified |
-| **Image basics** | 10 | Constructor validation, bounds-checked `index`/`at`, `operator<<`, copies are independent |
-| **Image::load (RAII)** | 10 | `unique_ptr` with `stbi_image_free`; throws on failure; pixels correct |
-| **Image::save** | 5 | PNG/JPG/BMP by extension; throws on failure |
-| **Adjustments** | 15 | All six formulas; every unit and golden-image test passes |
-| **Args** | 15 | All options and forms, negative values, repeats; every error case; `print` format |
-| **Your tests** | 5 | At least 8, covering the list above |
-| **README** | 10 | Printed in class and pushed; instructions, examples, test output, thoughtful discussion |
-| **Code quality** | 5 | Helpers in the unnamed namespace, `const` where it belongs, no dead code, consistent style |
-| **Total** | **100** | |
+| Category               | Points  | Details                                                                                    |
+| ---------------------- | ------- | ------------------------------------------------------------------------------------------ |
+| **Builds clean**       | 5       | No errors, no warnings                                                                     |
+| **Color**              | 20      | Every operator and factory; invariant never broken; throws where specified                 |
+| **Image basics**       | 10      | Constructor validation, bounds-checked `index`/`at`, `operator<<`, copies are independent  |
+| **Image::load (RAII)** | 10      | `unique_ptr` with `stbi_image_free`; throws on failure; pixels correct                     |
+| **Image::save**        | 5       | PNG/JPG/BMP by extension; throws on failure                                                |
+| **Adjustments**        | 15      | All six formulas; every unit and golden-image test passes                                  |
+| **Args**               | 15      | All options and forms, negative values, repeats; every error case; `print` format          |
+| **Your tests**         | 5       | At least 8, covering the list above                                                        |
+| **README**             | 10      | Printed in class and pushed; instructions, examples, test output, thoughtful discussion    |
+| **Code quality**       | 5       | Helpers in the unnamed namespace, `const` where it belongs, no dead code, consistent style |
+| **Total**              | **100** |                                                                                            |
 
 ### Deductions
 
-| Issue | Penalty |
-| --- | --- |
-| `Image` prints errors or calls `exit` instead of throwing | −10 |
-| Manual `stbi_image_free` instead of RAII | −10 |
-| Truncating instead of rounding in an adjustment | −5 |
-| `argv[3]`-style indexing without a bounds check | −10 |
-| CLI library used | −20 |
-| Does not build on the grader's machine | up to −50 |
+| Issue                                                     | Penalty   |
+| --------------------------------------------------------- | --------- |
+| `Image` prints errors or calls `exit` instead of throwing | −10       |
+| Manual `stbi_image_free` instead of RAII                  | −10       |
+| Truncating instead of rounding in an adjustment           | −5        |
+| `argv[3]`-style indexing without a bounds check           | −10       |
+| CLI library used                                          | −20       |
+| Does not build on the grader's machine                    | up to −50 |

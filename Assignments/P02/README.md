@@ -2,19 +2,19 @@
 <summary>⚙️ Metadata (auto-managed by <code>readmees</code> — edit values, not structure)</summary>
 
 ```yaml
-is_due: false
+is_due: true
 id: P02
 name: P02
 title: Party Battle — Heroes, Monsters, and Polymorphism
 description: A four-level character hierarchy (abstract bases, virtual and pure virtual
-  functions, overriding that extends the base), teams that own their members, and a
-  Battle class graded by seeded, reproducible battle logs
+  functions, overriding that extends the base), teams that own their members, and
+  a Battle class graded by seeded, reproducible battle logs
 category: Assignments
 date_due:
-  month: '04'
-  day: '15'
+  month: 4
+  day: 15
   year: 2027
-  hour: 23
+  hour: 2359
 ```
 
 </details>
@@ -116,16 +116,16 @@ The first `cmake -S . -B build` downloads **FTXUI**, a small terminal-graphics l
 
 ### All the ways to run it
 
-| Command | What happens |
-| --- | --- |
-| `./build/battle teams/demo.txt` | AI vs. AI, as a log, with a random seed (printed on the first line) |
-| `./build/battle teams/demo.txt --seed 7` | the same battle every time, on every computer |
-| `./build/battle teams/demo.txt --rounds 5` | stop after 5 rounds (a draw if both teams are standing; default 20) |
-| `./build/battle teams/demo.txt --animate` | watch it in the arena view (below) |
-| `./build/battle teams/demo.txt --animate --speed 300` | faster: 300 ms per frame (default 800) |
-| `./build/battle teams/demo.txt --play` | **you** choose the first team's actions; the AI runs the monsters |
-| `./build/battle teams/demo.txt --play --hotseat` | two players, one keyboard: each controls a team |
-| `./build/battle --test` | the unit tests |
+| Command                                               | What happens                                                        |
+| ----------------------------------------------------- | ------------------------------------------------------------------- |
+| `./build/battle teams/demo.txt`                       | AI vs. AI, as a log, with a random seed (printed on the first line) |
+| `./build/battle teams/demo.txt --seed 7`              | the same battle every time, on every computer                       |
+| `./build/battle teams/demo.txt --rounds 5`            | stop after 5 rounds (a draw if both teams are standing; default 20) |
+| `./build/battle teams/demo.txt --animate`             | watch it in the arena view (below)                                  |
+| `./build/battle teams/demo.txt --animate --speed 300` | faster: 300 ms per frame (default 800)                              |
+| `./build/battle teams/demo.txt --play`                | **you** choose the first team's actions; the AI runs the monsters   |
+| `./build/battle teams/demo.txt --play --hotseat`      | two players, one keyboard: each controls a team                     |
+| `./build/battle --test`                               | the unit tests                                                      |
 
 ### The arena view
 
@@ -161,12 +161,12 @@ You don't write any FTXUI code. `ArenaView.cpp` is short and commented if you're
 
 ### Suggested schedule
 
-| By | Have done |
-| --- | --- |
-| Tue Apr 6 | Parts 1 and 2: the formula, damage, healing, attack, and hit point tests pass |
-| Thu Apr 8 | Parts 3 and 4: every class's tests pass; `Team` tests pass |
-| Tue Apr 13 | Part 5: `Battle`; **every seeded log matches** |
-| Thu Apr 15 | Part 6 (your class), your tests, your README printed and pushed |
+| By         | Have done                                                                     |
+| ---------- | ----------------------------------------------------------------------------- |
+| Tue Apr 6  | Parts 1 and 2: the formula, damage, healing, attack, and hit point tests pass |
+| Thu Apr 8  | Parts 3 and 4: every class's tests pass; `Team` tests pass                    |
+| Tue Apr 13 | Part 5: `Battle`; **every seeded log matches**                                |
+| Thu Apr 15 | Part 6 (your class), your tests, your README printed and pushed               |
 
 Two weeks is enough, because most functions are a few lines, but not if you start on Apr 12.
 
@@ -176,17 +176,17 @@ Two weeks is enough, because most functions are a few lines, but not if you star
 
 Every character has six **ability scores** (STR, DEX, CON, INT, WIS, CHA), usually 8 to 19. Most rules use the score's **modifier**: 10 or 11 is +0, each 2 points above is +1, each 2 below is −1.
 
-| Rule | Formula | Example |
-| --- | --- | --- |
-| Ability modifier | ⌊(score − 10) / 2⌋ | 16 → +3 · 9 → **−1** · 8 → −1 |
-| Proficiency bonus (heroes) | 2 + (level − 1) / 4 | levels 1–4: +2 · level 5: +3 |
-| Hero hit points | level 1: hit die + CON mod; each level after: hit die / 2 + 1 + CON mod | Fighter (d10, CON +2), level 3: 12 + 8 + 8 = **28** |
-| Attack | d20 + attack bonus ≥ target's armor class (AC) → hit | 13 + 5 = 18 vs AC 15: hit |
-| Natural 20 | **critical hit**: always hits, and **double the damage dice** (not the bonus) | 1d8 + 3 becomes 2d8 + 3 |
-| Natural 1 | always misses | |
-| Saving throw | the target rolls d20 + its modifier ≥ the DC → saved | DEX save 7 vs DC 13: failed |
-| Spell save DC | 8 + proficiency + casting modifier | Wizard 3 (INT 16): 8 + 2 + 3 = **13** |
-| Initiative | d20 + DEX mod, rolled once per battle; highest goes first | |
+| Rule                       | Formula                                                                       | Example                                             |
+| -------------------------- | ----------------------------------------------------------------------------- | --------------------------------------------------- |
+| Ability modifier           | ⌊(score − 10) / 2⌋                                                            | 16 → +3 · 9 → **−1** · 8 → −1                       |
+| Proficiency bonus (heroes) | 2 + (level − 1) / 4                                                           | levels 1–4: +2 · level 5: +3                        |
+| Hero hit points            | level 1: hit die + CON mod; each level after: hit die / 2 + 1 + CON mod       | Fighter (d10, CON +2), level 3: 12 + 8 + 8 = **28** |
+| Attack                     | d20 + attack bonus ≥ target's armor class (AC) → hit                          | 13 + 5 = 18 vs AC 15: hit                           |
+| Natural 20                 | **critical hit**: always hits, and **double the damage dice** (not the bonus) | 1d8 + 3 becomes 2d8 + 3                             |
+| Natural 1                  | always misses                                                                 |                                                     |
+| Saving throw               | the target rolls d20 + its modifier ≥ the DC → saved                          | DEX save 7 vs DC 13: failed                         |
+| Spell save DC              | 8 + proficiency + casting modifier                                            | Wizard 3 (INT 16): 8 + 2 + 3 = **13**               |
+| Initiative                 | d20 + DEX mod, rolled once per battle; highest goes first                     |                                                     |
 
 Damage has a **type**: slashing, piercing, and bludgeoning are *physical*; fire and radiant aren't. Some characters take half from a type (resistance) or double (vulnerability).
 
@@ -243,12 +243,12 @@ Read `Character.h` from top to bottom first. Then:
 
 These four classes are **abstract**: none provides `kind()` or `portrait()`. Each adds what all of its children share.
 
-| Class | Adds | You write |
-| --- | --- | --- |
-| `Hero` | a level (1–5), a hit die, proficiency | `proficiency()`; the constructor checks the level (throw `std::invalid_argument`) and sets hp with the formula |
-| `Martial` | a `Weapon` (composition: **has a**) | `attackBonus()`, `damageBonus()`, `weaponAttack()`, `actions()`: one attack per living enemy |
-| `Caster` | a casting ability and spell slots | slots start at level + 1, `useSlot()`, `spellSaveDC()`, `spellAttackBonus()` |
-| `Monster` | a stat block: AC, weapon, to-hit, damage bonus | `armorClass()`, `weaponAttack()`, `actions()` |
+| Class     | Adds                                           | You write                                                                                                      |
+| --------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `Hero`    | a level (1–5), a hit die, proficiency          | `proficiency()`; the constructor checks the level (throw `std::invalid_argument`) and sets hp with the formula |
+| `Martial` | a `Weapon` (composition: **has a**)            | `attackBonus()`, `damageBonus()`, `weaponAttack()`, `actions()`: one attack per living enemy                   |
+| `Caster`  | a casting ability and spell slots              | slots start at level + 1, `useSlot()`, `spellSaveDC()`, `spellAttackBonus()`                                   |
+| `Monster` | a stat block: AC, weapon, to-hit, damage bonus | `armorClass()`, `weaponAttack()`, `actions()`                                                                  |
 
 `Martial::damageBonus()` and `extraD6()` are **virtual hooks**. `weaponAttack` calls them, so a derived class changes the damage by overriding a hook, not by rewriting the attack. Barbarian overrides `damageBonus`; Rogue overrides `extraD6`.
 
@@ -267,17 +267,17 @@ std::vector<Action> Fighter::actions(Battle& battle) {
 
 Each header lists the class's stat block and its **ADDED COMPONENTS**. In short:
 
-| Class | Base | What's special | Overrides |
-| --- | --- | --- | --- |
-| Fighter *(provided)* | Martial | Second Wind: heal 1d10 + level, once, when at half hp or below | `actions` (extends) |
-| Barbarian | Martial | Rage: +2 damage, half damage from physical types | `armorClass`, `damageBonus`, `takeDamage` (extends), `actions` (extends) |
-| Rogue | Martial | Sneak Attack: extra d6s while an ally stands | `armorClass`, `extraD6` |
-| Wizard | Caster | Fire Bolt (spell attack); Burning Hands (up to 3 targets, DEX save) | `armorClass`, `actions` |
-| Cleric | Caster | Mace; Sacred Flame (DEX save or nothing); Cure Wounds (heal an ally) | `armorClass`, `actions` |
-| Goblin *(provided)* | Monster | nothing beyond its stat block | only what it must |
-| Skeleton | Monster | double damage from bludgeoning | `takeDamage` (extends) |
-| Ogre | Monster | Brutal: critical hits on 19 or 20 | `critRange` |
-| Wyrmling | Monster | Fire Breath: every enemy, recharges on a d6 roll of 5–6 | `startTurn`, `actions` (extends) |
+| Class                | Base    | What's special                                                       | Overrides                                                                |
+| -------------------- | ------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Fighter *(provided)* | Martial | Second Wind: heal 1d10 + level, once, when at half hp or below       | `actions` (extends)                                                      |
+| Barbarian            | Martial | Rage: +2 damage, half damage from physical types                     | `armorClass`, `damageBonus`, `takeDamage` (extends), `actions` (extends) |
+| Rogue                | Martial | Sneak Attack: extra d6s while an ally stands                         | `armorClass`, `extraD6`                                                  |
+| Wizard               | Caster  | Fire Bolt (spell attack); Burning Hands (up to 3 targets, DEX save)  | `armorClass`, `actions`                                                  |
+| Cleric               | Caster  | Mace; Sacred Flame (DEX save or nothing); Cure Wounds (heal an ally) | `armorClass`, `actions`                                                  |
+| Goblin *(provided)*  | Monster | nothing beyond its stat block                                        | only what it must                                                        |
+| Skeleton             | Monster | double damage from bludgeoning                                       | `takeDamage` (extends)                                                   |
+| Ogre                 | Monster | Brutal: critical hits on 19 or 20                                    | `critRange`                                                              |
+| Wyrmling             | Monster | Fire Breath: every enemy, recharges on a d6 roll of 5–6              | `startTurn`, `actions` (extends)                                         |
 
 **Overriding `takeDamage`: extend, don't replace.** Barbarian and Skeleton change the *amount*, then call `Character::takeDamage(amount, type)` to do the actual subtracting. They can't set `hp_` themselves: it's `private` to `Character`. That's on purpose. Only one function is allowed to change hit points, so the "never below 0" rule lives in one place.
 
@@ -378,30 +378,30 @@ Print it from GitHub's rendered view (or any Markdown preview), not as raw text.
 
 > _The program must build. If it doesn't, it's graded as a failure._
 
-| Category | Points | Details |
-| --- | --- | --- |
-| **Builds clean** | 5 | No errors, no warnings |
-| **Character** | 15 | Modifier (negative scores too), damage, healing, `attack` and `saveAttack` with the right events and roll order |
-| **Hero, Martial, Caster, Monster** | 10 | Level check, hp formula, bonuses, slots, `actions` |
-| **The seven classes** | 15 | Every rule and priority in the headers; overrides that extend call the base version |
-| **Team** | 5 | Ownership, `living`, `isDefeated`, `contains`, `operator<<` |
-| **Battle** | 15 | Initiative (ties!), turns, stopping mid-round, Victory and Draw; **seeded logs match, including the grader's hidden seeds** |
-| **Your class** | 15 | All seven requirements in Part 6; a design that uses the hierarchy well |
-| **Your tests** | 5 | At least 8, 3 for your class, covering the list above |
-| **README** | 10 | Printed in class and pushed; instructions, your class, test output, thoughtful discussion |
-| **Code quality** | 5 | `override` on every override, `const` where it belongs, no dead code, consistent style |
-| **Total** | **100** | |
+| Category                           | Points  | Details                                                                                                                     |
+| ---------------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------- |
+| **Builds clean**                   | 5       | No errors, no warnings                                                                                                      |
+| **Character**                      | 15      | Modifier (negative scores too), damage, healing, `attack` and `saveAttack` with the right events and roll order             |
+| **Hero, Martial, Caster, Monster** | 10      | Level check, hp formula, bonuses, slots, `actions`                                                                          |
+| **The seven classes**              | 15      | Every rule and priority in the headers; overrides that extend call the base version                                         |
+| **Team**                           | 5       | Ownership, `living`, `isDefeated`, `contains`, `operator<<`                                                                 |
+| **Battle**                         | 15      | Initiative (ties!), turns, stopping mid-round, Victory and Draw; **seeded logs match, including the grader's hidden seeds** |
+| **Your class**                     | 15      | All seven requirements in Part 6; a design that uses the hierarchy well                                                     |
+| **Your tests**                     | 5       | At least 8, 3 for your class, covering the list above                                                                       |
+| **README**                         | 10      | Printed in class and pushed; instructions, your class, test output, thoughtful discussion                                   |
+| **Code quality**                   | 5       | `override` on every override, `const` where it belongs, no dead code, consistent style                                      |
+| **Total**                          | **100** |                                                                                                                             |
 
 ### Deductions
 
-| Issue | Penalty |
-| --- | --- |
-| Checking a character's type (`kind() == "..."`, `dynamic_cast`) in `Battle` or `Team` | −10 |
-| An override of `takeDamage` that changes hp without calling the base version | −5 |
-| A missing `override` keyword | −2 each, up to −10 |
-| Printing from character code instead of reporting events | −5 |
-| Changing a provided file you were told not to modify, or the log format | −10 |
-| Does not build on the grader's machine | up to −50 |
+| Issue                                                                                 | Penalty            |
+| ------------------------------------------------------------------------------------- | ------------------ |
+| Checking a character's type (`kind() == "..."`, `dynamic_cast`) in `Battle` or `Team` | −10                |
+| An override of `takeDamage` that changes hp without calling the base version          | −5                 |
+| A missing `override` keyword                                                          | −2 each, up to −10 |
+| Printing from character code instead of reporting events                              | −5                 |
+| Changing a provided file you were told not to modify, or the log format               | −10                |
+| Does not build on the grader's machine                                                | up to −50          |
 
 ---
 

@@ -2,7 +2,7 @@
 <summary>⚙️ Metadata (auto-managed by <code>readmees</code> — edit values, not structure)</summary>
 
 ```yaml
-is_due: false
+is_due: true
 id: P03
 name: P03
 title: Image Tool, Part 2 — Filters, Templates, and Kernels
@@ -11,10 +11,10 @@ description: Filter class hierarchy and polymorphic pipeline, a Matrix<T> class 
   Composite, and Factory patterns; unit tests
 category: Assignments
 date_due:
-  month: '05'
-  day: '06'
+  month: 5
+  day: 6
   year: 2027
-  hour: 23
+  hour: 2359
 ```
 
 </details>
@@ -29,12 +29,12 @@ date_due:
 
 In P01, every adjustment was a member function of `Image`, and `main` picked one with an `if`/`else` chain. To add one more operation you had to edit **three** places: `Args`, `Image`, and `main`. P03 fixes that design, then uses it to add the image-processing operations that real photo software is built on:
 
-| Original | `-p sketch` (your Sobel edge detector + 2 filters) |
-| :---: | :---: |
-| ![](docs/images/jeep.jpg) | ![](docs/images/jeep_sketch.jpg) |
+|         Original          | `-p sketch` (your Sobel edge detector + 2 filters) |
+| :-----------------------: | :------------------------------------------------: |
+| ![](docs/images/jeep.jpg) |          ![](docs/images/jeep_sketch.jpg)          |
 
-| Original | `-p vintage` | `-m` emboss | `-r 90 -h` |
-| :---: | :---: | :---: | :---: |
+|           Original            |         `-p vintage`         |         `-m` emboss         |        `-r 90 -h`        |
+| :---------------------------: | :--------------------------: | :-------------------------: | :----------------------: |
 | ![](docs/images/original.jpg) | ![](docs/images/vintage.jpg) | ![](docs/images/emboss.jpg) | ![](docs/images/rot.jpg) |
 
 Every operation becomes a **class**, and a `Pipeline` runs them in order:
@@ -62,13 +62,13 @@ Matrix<T>:      Matrix<Color> is the image;  Matrix<double> is a kernel or one c
 
 ## What Carried Over From P01
 
-| P01 | P03 |
-| --- | --- |
-| `Color` | Provided (the P01 solution), unchanged |
+| P01                                                       | P03                                                                                                |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `Color`                                                   | Provided (the P01 solution), unchanged                                                             |
 | `Image` with a `vector<Color>` and six adjustment members | Provided, now built on **your** `Matrix<Color>`; the six adjustments moved out into filter classes |
-| `Args` | Provided with every new option. You add one: `--sobel` |
-| `applyOperation`'s `if`/`else` chain in `main` | **Gone.** `main` asks the factory for each filter |
-| `Console`, `Platform`, `Test.h`, `stb_impl.cpp` | Provided, unchanged |
+| `Args`                                                    | Provided with every new option. You add one: `--sobel`                                             |
+| `applyOperation`'s `if`/`else` chain in `main`            | **Gone.** `main` asks the factory for each filter                                                  |
+| `Console`, `Platform`, `Test.h`, `stb_impl.cpp`           | Provided, unchanged                                                                                |
 
 ### The Open/Closed Principle
 
@@ -128,14 +128,14 @@ The starter builds, and `--test` runs with most tests failing: that's your check
 
 ### Suggested schedule
 
-| By | Have done |
-| --- | --- |
-| Tue Apr 20 | Part 1 (`Matrix`) and Part 2 (pixel filters): those tests pass |
-| Thu Apr 22 | Part 3 (geometry) and Part 4 (kernels) |
+| By         | Have done                                                              |
+| ---------- | ---------------------------------------------------------------------- |
+| Tue Apr 20 | Part 1 (`Matrix`) and Part 2 (pixel filters): those tests pass         |
+| Thu Apr 22 | Part 3 (geometry) and Part 4 (kernels)                                 |
 | Tue Apr 27 | Part 5 (`Pipeline`) and Part 6 (factory). The command line works again |
-| Thu Apr 29 | *Exam 3* |
-| Tue May 4 | Part 7 (Sobel); every provided test passes, golden images included |
-| Thu May 6 | Your tests and your README: printed for class, pushed by 11:59 p.m. |
+| Thu Apr 29 | *Exam 3*                                                               |
+| Tue May 4  | Part 7 (Sobel); every provided test passes, golden images included     |
+| Thu May 6  | Your tests and your README: printed for class, pushed by 11:59 p.m.    |
 
 ---
 
@@ -220,13 +220,13 @@ Each adjustment class overrides only `transform()`. A base class that fixes the 
 
 **Read `Brighten` first** (complete in `Adjust.cpp`). Then port your P01 formulas, with the same rounding rule:
 
-| Class | `transform(c)` | Constructor |
-| --- | --- | --- |
-| `Grayscale` | `Color::gray(c.luminance())` | |
-| `Sepia` | the sepia matrix | |
-| `Invert` | `255 − c` | |
-| `Contrast` | `F(c − 128) + 128` | throw `std::invalid_argument` unless the amount is in [-255, 255]; compute `factor_` **once** |
-| `Gamma` | `table_[channel]` | throw `std::invalid_argument` if γ ≤ 0; fill the 256-entry lookup table **once**: `table_[v] = round(255 · (v/255)^(1/γ))` |
+| Class       | `transform(c)`               | Constructor                                                                                                                |
+| ----------- | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `Grayscale` | `Color::gray(c.luminance())` |                                                                                                                            |
+| `Sepia`     | the sepia matrix             |                                                                                                                            |
+| `Invert`    | `255 − c`                    |                                                                                                                            |
+| `Contrast`  | `F(c − 128) + 128`           | throw `std::invalid_argument` unless the amount is in [-255, 255]; compute `factor_` **once**                              |
+| `Gamma`     | `table_[channel]`            | throw `std::invalid_argument` if γ ≤ 0; fill the 256-entry lookup table **once**: `table_[v] = round(255 · (v/255)^(1/γ))` |
 
 Notice what moved where: the work that's the same for every pixel (the contrast factor, the gamma table) happens once, in the **constructor**, and is stored in a data member. `transform()` runs hundreds of thousands of times, so it stays cheap. The `name()` functions are provided.
 
@@ -240,12 +240,12 @@ These filters *move* pixels instead of changing their colors, so they derive fro
 
 **Rotate:** clockwise. The constructor throws `std::invalid_argument` unless the degrees are 0, 90, 180, or 270. (`Args` already checks, but a class should protect its own rules.)
 
-| Degrees | Result size | Mapping (`old` is `pixels`, `H` rows × `W` cols) |
-| --- | --- | --- |
-| 0 | unchanged | nothing to do |
-| 90 | **W rows × H cols** | `result(c, H−1−r) = old(r, c)` |
-| 180 | unchanged | `result(H−1−r, W−1−c) = old(r, c)` |
-| 270 | **W rows × H cols** | `result(W−1−c, r) = old(r, c)` |
+| Degrees | Result size         | Mapping (`old` is `pixels`, `H` rows × `W` cols) |
+| ------- | ------------------- | ------------------------------------------------ |
+| 0       | unchanged           | nothing to do                                    |
+| 90      | **W rows × H cols** | `result(c, H−1−r) = old(r, c)`                   |
+| 180     | unchanged           | `result(H−1−r, W−1−c) = old(r, c)`               |
+| 270     | **W rows × H cols** | `result(W−1−c, r) = old(r, c)`                   |
 
 Build `Grid result(rows, cols);`, fill it, then `pixels = std::move(result);`. After a 90° turn the image's width and height swap, and `Image::width()` follows automatically, because it asks the matrix instead of storing its own copy.
 
@@ -283,15 +283,15 @@ In words: center the kernel on `(r, c)`, multiply each of the 9 weights by the v
 - **`operator<<`:** one line, reusing `Matrix`'s `operator<<`.
 - **The named kernels** (`identity` is done):
 
-| Kernel | Weights (row by row) | Sum | Effect |
-| --- | --- | --- | --- |
-| `identity` | `0 0 0 / 0 1 0 / 0 0 0` | 1 | no change |
-| `boxBlur` | all `1/9` | 1 | average of the 9 neighbors |
-| `gaussianBlur` | `1 2 1 / 2 4 2 / 1 2 1`, ÷ 16 | 1 | smoother blur: near neighbors count more |
-| `sharpen` | `0 −1 0 / −1 5 −1 / 0 −1 0` | 1 | exaggerates differences from neighbors |
-| `emboss` | `−2 −1 0 / −1 1 1 / 0 1 2` | 1 | raised-relief look, lit from one corner |
-| `sobelX` | `−1 0 1 / −2 0 2 / −1 0 1` | 0 | how fast brightness changes left → right |
-| `sobelY` | `−1 −2 −1 / 0 0 0 / 1 2 1` | 0 | how fast brightness changes top → bottom |
+| Kernel         | Weights (row by row)          | Sum | Effect                                   |
+| -------------- | ----------------------------- | --- | ---------------------------------------- |
+| `identity`     | `0 0 0 / 0 1 0 / 0 0 0`       | 1   | no change                                |
+| `boxBlur`      | all `1/9`                     | 1   | average of the 9 neighbors               |
+| `gaussianBlur` | `1 2 1 / 2 4 2 / 1 2 1`, ÷ 16 | 1   | smoother blur: near neighbors count more |
+| `sharpen`      | `0 −1 0 / −1 5 −1 / 0 −1 0`   | 1   | exaggerates differences from neighbors   |
+| `emboss`       | `−2 −1 0 / −1 1 1 / 0 1 2`    | 1   | raised-relief look, lit from one corner  |
+| `sobelX`       | `−1 0 1 / −2 0 2 / −1 0 1`    | 0   | how fast brightness changes left → right |
+| `sobelY`       | `−1 −2 −1 / 0 0 0 / 1 2 1`    | 0   | how fast brightness changes top → bottom |
 
 A sum of 1 keeps the overall brightness. A sum of 0 turns flat areas black, because only *changes* survive. The Gaussian weights are the binomial approximation of a Gaussian (bell-curve) blur, the standard 3 × 3 version. For `gaussianBlur`, build the integer grid, then `forEach` to divide each weight by 16.
 
@@ -376,11 +376,11 @@ static const std::map<std::string, Creator> table = {
 
 A preset is a named pipeline: `--preset vintage`. Write the `preset(label, steps)` helper. It returns a **Creator** that builds a `Pipeline` named `label` and adds `FilterFactory::create(step)` for each step. The lambda must capture `label` and `steps` **by value**: it runs long after `preset()` has returned and its parameters are gone. Capturing by reference would leave it pointing at destroyed objects.
 
-| Preset | Steps | Provided? |
-| --- | --- | --- |
-| `sketch` | grayscale → sobel → invert | registered (needs your Sobel) |
-| `vintage` | sepia → contrast(−30) → gamma(1.3) | registered |
-| *yours* | at least 3 steps, your design | **YOU**: describe it in your README |
+| Preset    | Steps                              | Provided?                           |
+| --------- | ---------------------------------- | ----------------------------------- |
+| `sketch`  | grayscale → sobel → invert         | registered (needs your Sobel)       |
+| `vintage` | sepia → contrast(−30) → gamma(1.3) | registered                          |
+| *yours*   | at least 3 steps, your design      | **YOU**: describe it in your README |
 
 An unknown preset (`--preset nope`) must print `Error: no filter named 'nope'`. Your `create()` already handles that.
 
@@ -473,35 +473,35 @@ Replace this file with **your own** README, following [`docs/README_TEMPLATE.md`
 
 > _The program must build. If it doesn't, it's graded as a failure._
 
-| Category | Points | Details |
-| --- | --- | --- |
-| **Builds clean** | 5 | No errors, no warnings |
-| **`Matrix<T>`** | 15 | Every member; out-of-class template syntax; `forEach` member template; `operator<<` function template |
-| **Pixel filters** | 10 | All five ported; setup done once in `Contrast` and `Gamma` constructors; validation |
-| **Geometry** | 10 | `FlipH` and `Rotate`: all four angles, shape swaps, odd sizes, identities hold |
-| **Kernels** | 15 | Validation, `sum`, `convolve` with clamp-to-edge, all named kernels, `operator<<` |
-| **Pipeline** | 10 | Ownership by move; ignores null; order; `steps` and nested `name` |
-| **Sobel (from scratch)** | 10 | Own `.h`/`.cpp`; correct gradient magnitude; wired through `Args` and the factory **only** |
-| **Factory and presets** | 10 | Every filter registered; `create` throws on unknown names; `preset()` captures by value; your preset |
-| **Your tests** | 5 | At least 10, covering the list above |
-| **README** | 10 | Printed in class and pushed; instructions, examples, test output, thoughtful discussion |
-| **Total** | **100** | |
+| Category                 | Points  | Details                                                                                               |
+| ------------------------ | ------- | ----------------------------------------------------------------------------------------------------- |
+| **Builds clean**         | 5       | No errors, no warnings                                                                                |
+| **`Matrix<T>`**          | 15      | Every member; out-of-class template syntax; `forEach` member template; `operator<<` function template |
+| **Pixel filters**        | 10      | All five ported; setup done once in `Contrast` and `Gamma` constructors; validation                   |
+| **Geometry**             | 10      | `FlipH` and `Rotate`: all four angles, shape swaps, odd sizes, identities hold                        |
+| **Kernels**              | 15      | Validation, `sum`, `convolve` with clamp-to-edge, all named kernels, `operator<<`                     |
+| **Pipeline**             | 10      | Ownership by move; ignores null; order; `steps` and nested `name`                                     |
+| **Sobel (from scratch)** | 10      | Own `.h`/`.cpp`; correct gradient magnitude; wired through `Args` and the factory **only**            |
+| **Factory and presets**  | 10      | Every filter registered; `create` throws on unknown names; `preset()` captures by value; your preset  |
+| **Your tests**           | 5       | At least 10, covering the list above                                                                  |
+| **README**               | 10      | Printed in class and pushed; instructions, examples, test output, thoughtful discussion               |
+| **Total**                | **100** |                                                                                                       |
 
 ### Extra Credit (up to +15)
 
-| Option | Points |
-| --- | --- |
-| `--scale P` (percent, 10–400) as a new `Filter` using **bilinear interpolation**: each new pixel is a weighted average of the 4 nearest old pixels. Explain the formula in your README and show a before/after | +10 |
-| `--list` prints every name from `FilterFactory::names()`, one per line (needs an `Args` flag and a small `main` change: explain why that change is acceptable) | +5 |
-| A 5 × 5 Gaussian kernel (`1 4 6 4 1` binomial weights, ÷ 256) registered as `gaussian5`, with a test proving `convolve` handles any odd size | +5 |
+| Option                                                                                                                                                                                                         | Points |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| `--scale P` (percent, 10–400) as a new `Filter` using **bilinear interpolation**: each new pixel is a weighted average of the 4 nearest old pixels. Explain the formula in your README and show a before/after | +10    |
+| `--list` prints every name from `FilterFactory::names()`, one per line (needs an `Args` flag and a small `main` change: explain why that change is acceptable)                                                 | +5     |
+| A 5 × 5 Gaussian kernel (`1 4 6 4 1` binomial weights, ÷ 256) registered as `gaussian5`, with a test proving `convolve` handles any odd size                                                                   | +5     |
 
 ### Deductions
 
-| Issue | Penalty |
-| --- | --- |
-| Raw `new` / `delete` anywhere | −10 |
-| Modified `main.cpp`, `Filter.h`, `PixelFilter.h`, `Pipeline.h`, or `Image.*` (outside the extra credit) | −10 per file |
-| An `if`/`else` chain of filter names anywhere but `Args` | −10 |
-| Clamping inside a convolution sum, or writing into the input while convolving | −5 |
-| Off-by-one at an image edge (flip, rotate, or convolve) | −5 per filter |
-| Does not build on the grader's machine | up to −50 |
+| Issue                                                                                                   | Penalty       |
+| ------------------------------------------------------------------------------------------------------- | ------------- |
+| Raw `new` / `delete` anywhere                                                                           | −10           |
+| Modified `main.cpp`, `Filter.h`, `PixelFilter.h`, `Pipeline.h`, or `Image.*` (outside the extra credit) | −10 per file  |
+| An `if`/`else` chain of filter names anywhere but `Args`                                                | −10           |
+| Clamping inside a convolution sum, or writing into the input while convolving                           | −5            |
+| Off-by-one at an image edge (flip, rotate, or convolve)                                                 | −5 per filter |
+| Does not build on the grader's machine                                                                  | up to −50     |
