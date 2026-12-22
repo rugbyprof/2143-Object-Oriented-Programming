@@ -1,0 +1,352 @@
+<title>Quiz 1 &mdash; Answer Key</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --paper: #f5f6f2;
+    --paper-line: #dfe3da;
+    --ink: #1c211d;
+    --ink-soft: #55605a;
+    --rule: #c7cec4;
+    --accent: #2f6f5e;
+    --accent-soft: #e4ede9;
+    --amber: #9c5a1f;
+    --amber-soft: #f3e6d6;
+    --code-bg: #eceee7;
+    --code-border: #d3d8cd;
+    --shadow: rgba(20, 30, 24, 0.18);
+    --wrap-bg: #e4e6de;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #14181a;
+      --paper-line: #23282a;
+      --ink: #e9ece6;
+      --ink-soft: #a9b3aa;
+      --rule: #3a413b;
+      --accent: #6fc2a8;
+      --accent-soft: #1c2f29;
+      --amber: #e0a25f;
+      --amber-soft: #332417;
+      --code-bg: #1c211f;
+      --code-border: #333b34;
+      --shadow: rgba(0, 0, 0, 0.5);
+      --wrap-bg: #0c0f0d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #14181a;
+    --paper-line: #23282a;
+    --ink: #e9ece6;
+    --ink-soft: #a9b3aa;
+    --rule: #3a413b;
+    --accent: #6fc2a8;
+    --accent-soft: #1c2f29;
+    --amber: #e0a25f;
+    --amber-soft: #332417;
+    --code-bg: #1c211f;
+    --code-border: #333b34;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --wrap-bg: #0c0f0d;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--wrap-bg);
+    color: var(--ink);
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    margin: 0;
+    padding: 2.5rem 1rem 4rem;
+  }
+
+  .wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.25rem;
+  }
+
+  .sheet {
+    width: 8.5in;
+    min-height: 11in;
+    flex: 0 0 auto;
+    background:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px),
+      var(--paper);
+    background-size: 0.25in 0.25in, 0.25in 0.25in, auto;
+    background-position: -1px -1px;
+    box-shadow: 0 12px 32px var(--shadow);
+    padding: 0.4in 0.62in;
+    position: relative;
+  }
+
+  .band {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--amber);
+    padding-bottom: 0.16in;
+    margin-bottom: 0.14in;
+  }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  h1 {
+    font-family: "Archivo", sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: -0.01em;
+    margin: 0.05em 0 0;
+    text-wrap: balance;
+  }
+  .tagline {
+    font-size: 0.84rem;
+    color: var(--ink-soft);
+    margin-top: 0.08in;
+  }
+  .stamp {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--amber);
+    border: 1px solid var(--amber);
+    border-radius: 3px;
+    padding: 0.05in 0.14in;
+    white-space: nowrap;
+    align-self: flex-start;
+  }
+
+  .part-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0.1in 0 0.05in;
+  }
+  .part-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    font-size: 0.78rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 0.03em 0.48em;
+  }
+  .part-title {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+  }
+  .part-note {
+    font-size: 0.74rem;
+    color: var(--ink-soft);
+    margin-left: auto;
+  }
+
+  code.k {
+    font-family: "JetBrains Mono", monospace;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 3px;
+    padding: 0.02em 0.32em;
+    font-size: 0.85em;
+  }
+  pre {
+    margin: 0 0 0.06in;
+    overflow-x: auto;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0.06in 0.1in;
+  }
+  pre, pre code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.58rem;
+    line-height: 1.2;
+    color: var(--ink);
+    white-space: pre;
+  }
+
+  .blankgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.06in 0.4in;
+    margin: 0 0 0.06in;
+    padding: 0;
+    list-style: none;
+  }
+  .blankgrid li {
+    font-size: 0.79rem;
+    line-height: 1.4;
+    display: flex;
+    gap: 0.4em;
+  }
+  .blankgrid .n {
+    font-family: "JetBrains Mono", monospace;
+    color: var(--ink-soft);
+    flex: 0 0 auto;
+  }
+  .blankgrid .a {
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .case {
+    display: grid;
+    grid-template-columns: 3.9em 1fr;
+    gap: 0.04in 0.2in;
+    font-size: 0.78rem;
+    line-height: 1.38;
+    border-left: 3px solid var(--amber);
+    background: var(--amber-soft);
+    border-radius: 0 5px 5px 0;
+    padding: 0.06in 0.12in;
+    margin-bottom: 0.05in;
+  }
+  .case .label {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    color: var(--amber);
+  }
+
+  table.trace, table.cheat {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.72rem;
+    margin: 0 0 0.07in;
+  }
+  table.trace th, table.trace td,
+  table.cheat th, table.cheat td {
+    border: 1px solid var(--rule);
+    padding: 0.05in 0.08in;
+    text-align: left;
+  }
+  table.trace th, table.cheat th {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .a { color: var(--accent); font-weight: 600; }
+
+  ol.matchans {
+    margin: 0 0 0.08in;
+    padding-left: 1.2em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.04in;
+  }
+  ol.matchans li { font-size: 0.78rem; line-height: 1.3; }
+
+  .footer-rule {
+    position: absolute;
+    bottom: 0.28in;
+    left: 0.62in;
+    right: 0.62in;
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.66rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--rule);
+    padding-top: 0.06in;
+  }
+
+  @page { size: letter; margin: 0; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .wrap { gap: 0; align-items: stretch; }
+    .sheet {
+      box-shadow: none;
+      width: 8.5in;
+      min-height: 11in;
+      page-break-after: always;
+    }
+  }
+  @media (max-width: 9in) {
+    .sheet { width: 100%; min-width: 8.5in; }
+  }
+  table.compact td, table.compact th { padding: 0.025in 0.08in; }
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 0.14in; margin: 0 0 0.06in; }
+  pre, code, .diagram { font-variant-ligatures: none; }   /* show >= and != as typed */
+  pre, code, .diagram { font-variant-ligatures: none; }   /* show >= and != as typed */
+  .twocol { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }   /* long code lines must not squeeze the other column */
+</style>
+
+
+<div class="wrap">
+
+  <!-- KEY PAGE -->
+  <section class="sheet">
+    <div class="band">
+      <div>
+        <div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div>
+        <h1>Answer Key &mdash; Quiz 1</h1>
+        <div class="tagline">Instructor reference for Quiz 1 (from Worksheet 01) &mdash; page 1 of 1</div>
+      </div>
+      <span class="stamp">Not for students</span>
+    </div>
+
+    <div class="part-head"><span class="part-tag">Q1</span><span class="part-title">Fill in the Blank &mdash; 4 points, 1 per item</span></div>
+    <ul class="blankgrid">
+      <li><span class="n">1.</span><span><span class="a">public</span> &middot; <span class="a">private</span> (both needed for the point)</span></li>
+      <li><span class="n">2.</span><span><span class="a">linker</span></span></li>
+      <li><span class="n">3.</span><span><code class="k a">#pragma once</code> (also accept <code class="k">#ifndef</code> / <code class="k">#define</code> include guards)</span></li>
+      <li><span class="n">4.</span><span><code class="k a">git commit</code> (with or without <code class="k">-m "..."</code>)</span></li>
+    </ul>
+
+    <div class="part-head" style="margin-top:0.1in;"><span class="part-tag">Q2</span><span class="part-title">Does It Compile? &mdash; 6 points, 2 per case (1 for Y/N, 1 for the reason) &mdash; all tested</span></div>
+    <table class="trace compact">
+      <tr><th style="width:0.5in;">Case</th><th style="width:0.4in;">Y/N</th><th>Reason</th><th style="width:1.6in;">W01 source</th></tr>
+      <tr><td>A</td><td class="a">N</td><td><code class="k">c.count_ = 0;</code> uses a private member from <code class="k">main</code>. A <code class="k">struct</code> can have a <code class="k">private:</code> section, and the keyword only changes the <em>default</em>. clang: <code class="k">'count_' is a private member of 'Counter'</code>.</td><td>Case A (<code class="k">Point</code>)</td></tr>
+      <tr><td>B</td><td class="a">N</td><td>Missing <code class="k">Queue::</code>. Without it, this defines a free function <code class="k">isEmpty()</code> that has no <code class="k">count_</code>. clang: <code class="k">use of undeclared identifier 'count_'</code>. Fix: <code class="k">bool Queue::isEmpty()</code>.</td><td>Case B (<code class="k">Stack::isEmpty</code>)</td></tr>
+      <tr><td>C</td><td class="a">Y</td><td>Access control is <span class="a">per class, not per object</span>. A <code class="k">Queue</code> member function may read another <code class="k">Queue</code>'s private <code class="k">count_</code>. A bare &ldquo;it's inside the class&rdquo; earns the point only if it mentions that <code class="k">other</code> is also a <code class="k">Queue</code>.</td><td>Case C (<code class="k">sameSize</code>)</td></tr>
+    </table>
+
+    <div class="part-head"><span class="part-tag">Q3</span><span class="part-title">Trace the Stack &mdash; 5 points (tested)</span></div>
+    <table class="trace compact">
+      <tr><th>#</th><th>Call</th><th>Returns</th><th><code>top_</code></th><th>Contents</th></tr>
+      <tr><td>2</td><td><code class="k">push(2)</code></td><td class="a">true</td><td class="a">1</td><td class="a">[5 2]</td></tr>
+      <tr><td>3</td><td><code class="k">pop(v)</code></td><td class="a">true, v = 2</td><td class="a">0</td><td class="a">[5]</td></tr>
+      <tr><td>4</td><td><code class="k">push(7)</code></td><td class="a">true</td><td class="a">1</td><td class="a">[5 7]</td></tr>
+      <tr><td>5</td><td><code class="k">push(1)</code></td><td class="a">true</td><td class="a">2</td><td class="a">[5 7 1]</td></tr>
+      <tr><td>6</td><td><code class="k">push(9)</code></td><td class="a">true</td><td class="a">3</td><td class="a">[5 7 1 9]</td></tr>
+      <tr><td>7</td><td><code class="k">push(4)</code></td><td class="a">false (full)</td><td class="a">3</td><td class="a">[5 7 1 9]</td></tr>
+    </table>
+    <p style="font-size:0.79rem;margin:0 0 0.06in;"><strong>Grading:</strong> take 1 point off per wrong row, minimum 0. If an early mistake is carried through the later rows correctly, count only the row where it first happened. The two rows to watch are row 3 (<code class="k">top_</code> goes <em>down</em> to 0, and <code class="k">v</code> is 2) and row 7. With capacity 4, the stack is full at <code class="k">top_ == 3</code>, so <code class="k">push(4)</code> returns <code class="k">false</code> and nothing changes. A student who writes <code class="k">[5 7 1 9 4]</code> or <code class="k">top_ = 4</code> has used W01's capacity of 5.</p>
+
+    <div class="part-head"><span class="part-tag">Q4</span><span class="part-title">Write It &mdash; 5 points (tested)</span></div>
+    <div class="twocol">
+      <pre style="margin:0;"><code>bool Stack::peek(int&amp; value) {
+    if (isEmpty()) {
+        return false;
+    }
+    value = data_[top_];
+    return true;
+}</code></pre>
+      <table class="trace compact" style="margin:0;">
+        <tr><th>Rubric</th><th style="width:0.4in;">Pts</th></tr>
+        <tr><td>Signature with <code class="k">Stack::</code> and <code class="k">int&amp;</code></td><td class="a">1</td></tr>
+        <tr><td>Checks for empty <em>before</em> reading <code class="k">data_</code> (<code class="k">isEmpty()</code> or <code class="k">top_ == -1</code>)</td><td class="a">1</td></tr>
+        <tr><td>Empty: returns <code class="k">false</code> and doesn't touch <code class="k">value</code></td><td class="a">1</td></tr>
+        <tr><td>Copies <code class="k">data_[top_]</code> into <code class="k">value</code></td><td class="a">1</td></tr>
+        <tr><td><code class="k">top_</code> unchanged (no <code class="k">top_--</code>), returns <code class="k">true</code></td><td class="a">1</td></tr>
+      </table>
+    </div>
+    <p style="font-size:0.79rem;margin:0.06in 0 0;"><strong>Common mistakes:</strong> <code class="k">value = data_[top_--]</code> (that's <code class="k">pop</code>); <code class="k">return data_[top_];</code> (it returns a <code class="k">bool</code>, not the value); writing <code class="k">s.top_</code> or <code class="k">this.top_</code>. No credit for the signature point if <code class="k">Stack::</code> is missing, since that was W01 Case B and Q2 Case B on this quiz.</p>
+
+    <div class="footer-rule"><span>2143 &middot; Quiz 1 &middot; Thu Jan 28</span><span>instructor copy 1/1</span></div>
+  </section>
+
+</div>
