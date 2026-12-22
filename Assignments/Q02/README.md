@@ -19,17 +19,16 @@ date_due:
 
 ## Quiz 02 — Constructors, `const`, and `static`
 
-Given in class on **Thursday, February 4**, in the last 10–15 minutes. It's one page, worth 20 points, and closed book. Every question is a variant of a question from [Worksheet 02](../../Worksheets/W02/), which was due Tuesday, February 2.
+Given in class on **Thursday, February 4**, in the last 10–15 minutes. It's one page, worth 20 points, and closed book. Every question is a variant of a question from [Worksheet 02](../W02/README.md), which was due Tuesday, February 2.
 
-The quiz uses a new class, `Battery`, in place of W02's `Time`. The charge is clamped to 0–100, the default constructor delegates, `drain` returns `*this`, and there's a static count.
+### What to study from Worksheet 02
 
-| Question | Points | What it asks | From W02 |
-| :-- | :-: | :-- | :-- |
-| Q1 Which constructor? | 5 | overload choice, clamping, the `Battery d();` function declaration, an array of defaults, and the static count with delegation | Q1, Q2, Q3, Q6 |
-| Q2 What's wrong? | 6 | a parameter hiding a member (`name = name`), a `const` member set in the body, and a non-`const` getter called through `const&` | Cases A, B, F |
-| Q3 Short answer | 4 | chaining through `Battery&` with a clamp, why a static function can't use `percent_`, `enum class` to `int` | Q4, Q6, Q8 |
-| Q4 Write it | 5 | delegating constructor, initializer list with `clamp`, count once, and `drain` that keeps the invariant and returns `*this` | Q3, Q7, Q9 |
+- **Q1, Q2, Q3, Q6:** which constructor runs, default and delegating constructors, and `static` members
+- **Cases A, B, F:** spotting what's wrong with constructor and `const` code
+- **Q4, Q6, Q8:** chaining with `*this`, `static` member functions, and `enum class`
+- **Q3, Q7, Q9:** writing constructors with an initializer list that keep the class's invariant
 
-Every snippet and the model answer were compiled and run (Apple clang 21, `-std=c++20`). The compiler messages quoted in the key are the actual clang output.
+Names and numbers on the quiz differ from the worksheet, so understand the answers rather than memorizing them.
 
-Blank quiz: [Q02.pdf](./Q02.pdf) (from [Q02.html](./Q02.html)) &middot; Key with grading rubric: [Q02-Key.pdf](./Q02-Key.pdf) (from [Q02-Key.html](./Q02-Key.html))
+>[!TIP]
+>The blank quiz and key are posted after the quiz is given.

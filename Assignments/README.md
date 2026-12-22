@@ -13,4 +13,4 @@
 | Yes | [P02](./P02/) | Party Battle — Heroes, Monsters, and Polymorphism | A four-level character hierarchy (abstract bases, virtual and pure virtual functions, overriding that extends the base), teams that own their members, and a Battle class graded by seeded, reproducible battle logs | Apr 15th @ 11:59 PM | 115 |
 | Yes | [P03](./P03/) | Image Tool, Part 2 — Filters, Templates, and Kernels | Filter class hierarchy and polymorphic pipeline, a Matrix<T> class template, convolution kernels and Sobel edge detection; Strategy, Template Method, Adapter, Composite, and Factory patterns; unit tests | May 6th @ 11:59 PM | 136 |
 
-<sup>Last Updated: 2026-12-21 (Mon @ 18:26)</sup>
+<sup>Last Updated: 2026-12-21 (Mon @ 18:38)</sup>

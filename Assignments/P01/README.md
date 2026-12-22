@@ -402,7 +402,10 @@ Print it from GitHub's rendered view (or any Markdown preview), not as raw text.
 
 ## Rubric
 
+> [!IMPORTANT]
 > _The program must build. If it doesn't, it's graded as a failure._
+> 
+> Your code should be uploaded to your course repo placed in a **Programs** folder. Example: **`your_repository/Programs/P01`**
 
 | Category               | Points  | Details                                                                                    |
 | ---------------------- | ------- | ------------------------------------------------------------------------------------------ |
