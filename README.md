@@ -595,7 +595,7 @@ Tutoring is offered in Bolin 123 and at the Moffett Library Computer Lab.
 
 ### Students Requiring Accommodations
 
-I will always accommodate students in a way that benefits them. This doesn't always include the Disability Support Center. However, if that is the solution best for you, it is located in Clark Student Center Room 168, and their number is (940) 397-4140.
+I will always accommodate students in a way that benefits them. This doesn't always include the Disability Support Center. However, if that is the solution best for you, it is located in the Student Wellness Center, and their number is (940) 397-4140.
 
 <!-- CHECK: the department's Fall 2026 CMPS 1044 syllabus says "Disability Support Services, located in the Student Wellness Center, (940) 397-4140". Confirm the office's current name and location before publishing. -->
 
