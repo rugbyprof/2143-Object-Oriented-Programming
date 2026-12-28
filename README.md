@@ -16,8 +16,8 @@
   - __Spring Break__ Monday March 15<sup>th</sup> - Friday March 19<sup>th</sup>
   - __Good Friday__ Friday March 26<sup>th</sup>
 - [__Last Day for “W”:__](https://msutexas.edu/registrar/calendars) Wednesday April 28<sup>th</sup>
-- [__Last Day of Class:__](https://msutexas.edu/registrar/calendars) Wednesday April 28<sup>th</sup>
-- [__Final Exam:__](https://msutexas.edu/registrar/schedule/finalexamschedule.php) Thursday May 13<sup>th</sup> 10:00 a.m. - 12:30 p.m.
+- [__Last Day of Class:__](https://msutexas.edu/registrar/calendars) Friday May 7<sup>th</sup>
+- [__Final Exam:__](https://msutexas.edu/registrar/schedule/finalexamschedule.php) Thursday May 13<sup>th</sup> 10:30 a.m. - 12:30 p.m.
 
 ### Instructor and Contact
 
@@ -307,14 +307,14 @@ Tentative; exam dates are confirmed in class. Holidays, the last day for a "W" a
 |  13   | Apr 20 – Apr 22 | Design principles and testing; **Python begins**                        | Q10                    |
 |  14   | Apr 27 – Apr 29 | Python: encapsulation, properties, dataclasses                          | **Exam 3** (Thu Apr 29) |
 |  15   | May 4 – May 6   | Python: protocols, inheritance, ABCs; final review                      | P03 due                |
-|   —   | Thu May 13      | **Final Exam**, 10:00 a.m. – 12:30 p.m.                                 |                        |
+|   —   | Thu May 13      | **Final Exam**, 10:30 a.m. – 12:30 p.m.                                 |                        |
 
 ### Key Dates
 
 - **Exam 1:** Thursday, February 11 (week 4), covering weeks 1 – 3
 - **Exam 2:** Thursday, March 25 (week 9), covering weeks 5 – 8
 - **Exam 3:** Thursday, April 29 (week 14), covering weeks 10 – 13 (C++)
-- **Final Exam:** Thursday, May 13, 10:00 a.m. – 12:30 p.m., comprehensive, including Python
+- **Final Exam:** Thursday, May 13, 10:30 a.m. – 12:30 p.m., comprehensive, including Python
 - **Spring Break:** March 15 – 19
 - **Quizzes:** when given, the last 10–15 minutes of class on Thursdays, in weeks without an exam
 - **Due dates:** always a class day; uploads are due in your repo by **11:59 p.m.** Worksheets are due the Tuesday after the week they cover (see [SCHEDULE.md](SCHEDULE.md))

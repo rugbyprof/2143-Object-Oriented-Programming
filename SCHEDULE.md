@@ -4,7 +4,7 @@
 - **Spring Break:** March 15 – 19 (no class Tue 3/16 or Thu 3/18)
 - **Meets:** Tuesday & Thursday, 12:30 p.m. – 1:50 p.m., BO 103
 - **Exams:** Thu Feb 11 (week 4), Thu Mar 25 (week 9), Thu Apr 29 (week 14)
-- **Final Exam:** Thursday, May 13, 10:00 a.m. – 12:30 p.m. (comprehensive, includes Python)
+- **Final Exam:** Thursday, May 13, 10:30 a.m. – 12:30 p.m. (comprehensive, includes Python)
 
 >[!IMPORTANT]
 > **Due-date rule:** everything is due on a **class day**, uploaded to your course repo by **11:59 p.m.** A week's worksheet is due the **following Tuesday**.
@@ -63,7 +63,7 @@
 |     | Thu Apr 29  | **Exam 3 (weeks 10 – 13, C++)**                                                                                                              |                                                        |                                                                         |
 | 15  | Tue May 4   | **Python 3:** protocols and dunder methods (Python's operator overloading) · inheritance, `super()`, duck typing                             | Lessons 4 and 2                                        | **PY01**                                                                |
 |     | Thu May 6   | **Python 4:** composition, ABCs and Protocols · modules and packages · C++ vs. Python OOP · final review                                     | Lessons 8 and 7                                        | **P03** (printed README in class)                                       |
-| —   | Thu May 13  | **Final Exam**, 10:00 a.m. – 12:30 p.m.                                                                                                      |                                                        |                                                                         |
+| —   | Thu May 13  | **Final Exam**, 10:30 a.m. – 12:30 p.m.                                                                                                      |                                                        |                                                                         |
 
 ---
 
