@@ -15,8 +15,10 @@
 | Yes | [Q05](./Q05/) | Move Semantics | Fifth quiz, from Worksheet 05 | Mar 4th @ 1:50 PM | 66 |
 | Yes | [W06](./W06/) | RAII, Smart Pointers & Exceptions | Tying resources to objects, smart pointers and who owns what, and code that stays correct when something throws | Mar 9th @ 11:59 PM | 71 |
 | Yes | [Q06](./Q06/) | RAII, Smart Pointers & Exceptions | Sixth quiz, from Worksheet 06 | Mar 11th @ 1:50 PM | 73 |
+| Yes | [W07](./W07/) | Object Relationships & UML | Association, aggregation, and composition, delegation, and reading and drawing class diagrams | Mar 23rd @ 11:59 PM | 85 |
 | Yes | [P01](./P01/) | Image Tool, Part 1 — Colors, Images, and Real Formulas | Color class with operator overloading, an RAII Image class (static factory, exceptions), a command-line parser, and six published image-adjustment formulas | Mar 30th @ 11:59 PM | 92 |
+| Yes | [Q07](./Q07/) | Object Relationships & UML | Seventh quiz, from Worksheet 07 | Apr 1st @ 1:50 PM | 94 |
 | Yes | [P02](./P02/) | Party Battle — Heroes, Monsters, and Polymorphism | A four-level character hierarchy (abstract bases, virtual and pure virtual functions, overriding that extends the base), teams that own their members, and a Battle class graded by seeded, reproducible battle logs | Apr 15th @ 11:59 PM | 108 |
 | Yes | [P03](./P03/) | Image Tool, Part 2 — Filters, Templates, and Kernels | Filter class hierarchy and polymorphic pipeline, a Matrix<T> class template, convolution kernels and Sobel edge detection; Strategy, Template Method, Adapter, Composite, and Factory patterns; unit tests | May 6th @ 11:59 PM | 129 |
 
-<sup>Last Updated: 2026-12-28 (Mon @ 14:13)</sup>
+<sup>Last Updated: 2026-12-28 (Mon @ 14:27)</sup>

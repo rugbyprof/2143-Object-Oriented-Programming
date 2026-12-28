@@ -1,0 +1,564 @@
+<title>Object Relationships &amp; UML</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --paper: #f5f6f2;
+    --paper-line: #dfe3da;
+    --ink: #1c211d;
+    --ink-soft: #55605a;
+    --rule: #c7cec4;
+    --accent: #2f6f5e;
+    --accent-soft: #e4ede9;
+    --amber: #9c5a1f;
+    --amber-soft: #f3e6d6;
+    --code-bg: #eceee7;
+    --code-border: #d3d8cd;
+    --shadow: rgba(20, 30, 24, 0.18);
+    --wrap-bg: #e4e6de;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #14181a;
+      --paper-line: #23282a;
+      --ink: #e9ece6;
+      --ink-soft: #a9b3aa;
+      --rule: #3a413b;
+      --accent: #6fc2a8;
+      --accent-soft: #1c2f29;
+      --amber: #e0a25f;
+      --amber-soft: #332417;
+      --code-bg: #1c211f;
+      --code-border: #333b34;
+      --shadow: rgba(0, 0, 0, 0.5);
+      --wrap-bg: #0c0f0d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #14181a;
+    --paper-line: #23282a;
+    --ink: #e9ece6;
+    --ink-soft: #a9b3aa;
+    --rule: #3a413b;
+    --accent: #6fc2a8;
+    --accent-soft: #1c2f29;
+    --amber: #e0a25f;
+    --amber-soft: #332417;
+    --code-bg: #1c211f;
+    --code-border: #333b34;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --wrap-bg: #0c0f0d;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--wrap-bg);
+    color: var(--ink);
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    margin: 0;
+    padding: 2.5rem 1rem 4rem;
+  }
+
+  .wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.25rem;
+  }
+
+  .sheet {
+    width: 8.5in;
+    min-height: 11in;
+    flex: 0 0 auto;
+    background:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px),
+      var(--paper);
+    background-size: 0.25in 0.25in, 0.25in 0.25in, auto;
+    background-position: -1px -1px;
+    box-shadow: 0 12px 32px var(--shadow);
+    padding: 0.42in 0.62in;
+    position: relative;
+  }
+
+  .band {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.1in;
+    margin-bottom: 0.08in;
+  }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    font-family: "Archivo", sans-serif;
+    font-weight: 800;
+    font-size: 1.55rem;
+    letter-spacing: -0.01em;
+    margin: 0.05em 0 0;
+    text-wrap: balance;
+  }
+  .tagline {
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    margin-top: 0.08in;
+  }
+
+  .idbar {
+    display: flex;
+    gap: 1.4em;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.74rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.12in;
+    flex-wrap: wrap;
+  }
+  .idbar span { white-space: nowrap; }
+  .fill {
+    display: inline-block;
+    border-bottom: 1px solid var(--ink-soft);
+    min-width: 1.6in;
+    height: 1.05em;
+  }
+
+  .part-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0.1in 0 0.06in;
+  }
+  .part-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 0.04em 0.5em;
+  }
+  .part-title {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+  }
+  .part-note {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin-left: auto;
+  }
+
+  .copy {
+    font-size: 0.79rem;
+    line-height: 1.42;
+    margin: 0 0 0.08in;
+  }
+
+  ol.blanks {
+    margin: 0;
+    padding-left: 1.3em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.075in;
+  }
+  ol.blanks li {
+    font-size: 0.8rem;
+    line-height: 1.32;
+  }
+  .blank {
+    display: inline-block;
+    border-bottom: 1.3px solid var(--ink);
+    min-width: 1.15in;
+    height: 1em;
+    vertical-align: -0.15em;
+  }
+  code.k {
+    font-family: "JetBrains Mono", monospace;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 3px;
+    padding: 0.02em 0.32em;
+    font-size: 0.85em;
+  }
+
+  .wordbank {
+    margin-top: 0.08in;
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+    padding: 0.06in 0.14in;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.08in 0.3in;
+  }
+  .wordbank strong {
+    color: var(--ink);
+    font-family: "Source Sans 3", sans-serif;
+    font-weight: 600;
+    margin-right: 0.1in;
+  }
+
+  .snippet {
+    border-left: 3px solid var(--amber);
+    background: var(--amber-soft);
+    border-radius: 0 5px 5px 0;
+    padding: 0.06in 0.11in;
+    margin-bottom: 0.045in;
+  }
+  .snippet-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.04in;
+  }
+  pre {
+    margin: 0 0 0.06in;
+    overflow-x: auto;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0.06in 0.1in;
+  }
+  pre, pre code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.6rem;
+    line-height: 1.2;
+    color: var(--ink);
+    white-space: pre;
+  }
+  .prompt {
+    font-size: 0.73rem;
+    line-height: 1.26;
+  }
+  .answer-rule {
+    display: block;
+    border-bottom: 1px solid var(--ink-soft);
+    height: 0.17in;
+    margin-top: 0.03in;
+  }
+
+  .twocol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in;
+  }
+  .twocol .span2 { grid-column: 1 / -1; }
+
+  ol.saq {
+    margin: 0;
+    padding-left: 1.25em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05in;
+  }
+  ol.saq li {
+    font-size: 0.75rem;
+    line-height: 1.22;
+  }
+  ol.saq .answer-rule { margin-top: 0.02in; height: 0.11in; }
+  ol.saq .answer-rule + .answer-rule { margin-top: 0.03in; }
+
+  .diagram {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.62rem;
+    line-height: 1.3;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0.08in 0.14in;
+    margin: 0 0 0.08in;
+    white-space: pre;
+  }
+
+  .matchlist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05in;
+  }
+  .matchlist li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.3in;
+    font-size: 0.78rem;
+  }
+  .matchlist code.k { font-size: 0.82em; }
+  .verdict-blank {
+    display: inline-block;
+    border-bottom: 1.3px solid var(--ink);
+    min-width: 1.3in;
+    height: 1em;
+    flex: 0 0 auto;
+  }
+
+  .taskbox {
+    border: 1px dashed var(--rule);
+    border-radius: 5px;
+    background: var(--code-bg);
+    min-height: 1.9in;
+    padding: 0.08in 0.12in;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.62rem;
+    color: var(--ink-soft);
+    margin: 0 0 0.08in;
+  }
+  .taskbox .hint { font-style: italic; }
+
+  table.trace, table.cheat {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.74rem;
+    margin: 0 0 0.08in;
+  }
+  table.trace th, table.trace td,
+  table.cheat th, table.cheat td {
+    border: 1px solid var(--rule);
+    padding: 0.06in 0.09in;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.trace th, table.cheat th {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .predictgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in;
+    font-size: 0.75rem;
+  }
+  .predictgrid .obj { font-family: "JetBrains Mono", monospace; color: var(--accent); margin-bottom: 0.02in; }
+  .predictgrid dl { margin: 0; }
+  .predictgrid dt { display: inline-block; min-width: 0.6in; color: var(--ink-soft); }
+
+  .footer-rule {
+    position: absolute;
+    bottom: 0.3in;
+    left: 0.62in;
+    right: 0.62in;
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--rule);
+    padding-top: 0.06in;
+  }
+
+  @page { size: letter; margin: 0; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .wrap { gap: 0; align-items: stretch; }
+    .sheet {
+      box-shadow: none;
+      width: 8.5in;
+      min-height: 11in;
+      page-break-after: always;
+    }
+  }
+  @media (max-width: 9in) {
+    .sheet { width: 100%; min-width: 8.5in; }
+  }
+  pre, code, .diagram { font-variant-ligatures: none; }   /* show >= and != as typed */
+  .twocol { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }   /* long code lines must not squeeze the other column */
+  .compact table.cheat { font-size: 0.71rem; }   /* cheat-sheet page: tighter tables */
+  .compact table.cheat th, .compact table.cheat td { padding: 0.04in 0.08in; }
+</style>
+
+
+<div class="wrap">
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Object Relationships &amp; UML</h1><div class="tagline">Review worksheet &mdash; association, aggregation and composition, who owns what, delegation, reading and drawing UML class diagrams, and planning a small system</div></div></div>
+    <div class="idbar"><span>Name <span class="fill"></span></span><span>Date <span class="fill" style="min-width:1in;"></span></span><span>GitHub user <span class="fill" style="min-width:1.3in;"></span></span></div><p class="copy">Answer on this sheet <strong>or</strong> in the Markdown template <code class="k">W07-Answers.md</code>. Either way, the template goes into your course repo by <strong>11:59 p.m. Tuesday, March 23</strong>. This sheet covers week 8 (Tuesday, March 9 and Thursday, March 11). It's the last one before <strong>Exam 2 (Thursday, March 25)</strong>, and <strong>Quiz 7 (Thursday, April 1)</strong> is drawn from it.</p><div class="part-head"><span class="part-tag">part 1</span><span class="part-title">Three Relationships</span><span class="part-note">who owns what?</span></div><p class="copy">Programs are made of objects that work together. When you connect two classes, decide which of these you mean:</p><table class="trace"><tr><th style="width:1.2in">Relationship</th><th>Meaning</th><th style="width:2.1in">If the first object is destroyed&hellip;</th></tr><tr><td><strong>Association</strong></td><td>One object knows about another, or uses it. Neither is part of the other.</td><td>the other isn't affected</td></tr><tr><td><strong>Aggregation</strong></td><td>A whole has parts, but doesn't own them. The parts can exist without it, or belong to several wholes.</td><td>the parts live on</td></tr><tr><td><strong>Composition</strong></td><td>A whole owns its parts. They belong to it alone.</td><td>the parts are destroyed too</td></tr></table><div class="snippet" style="margin-top:0.1in;"><div class="snippet-head"><span>Question 1</span><span>name the relationship</span></div><div class="prompt" style="margin-bottom:0.05in;">Write <strong>association</strong>, <strong>aggregation</strong>, or <strong>composition</strong>.</div><ul class="matchlist"><li><span>A house and its rooms.</span> <span class="verdict-blank" style="min-width:1.3in;"></span></li><li><span>A team and its players. Players change teams.</span> <span class="verdict-blank" style="min-width:1.3in;"></span></li><li><span>A doctor looks up a patient's chart.</span> <span class="verdict-blank" style="min-width:1.3in;"></span></li><li><span>An order and the lines on it (2 pencils, 1 stapler).</span> <span class="verdict-blank" style="min-width:1.3in;"></span></li><li><span>A playlist and its songs. A song can be on many playlists.</span> <span class="verdict-blank" style="min-width:1.3in;"></span></li><li><span>A person rents a car for the day.</span> <span class="verdict-blank" style="min-width:1.3in;"></span></li></ul><ol class="blanks"><li>What one question separates aggregation from composition? <span class="answer-rule"></span></li><li>A university has departments, and a department has professors. Which one is composition, and why isn't the other? <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div>
+    <div class="footer-rule"><span>2143 &middot; Week 8 &middot; due Tue Mar 23</span><span>page 1 of 9</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Object Relationships &amp; UML</h1><div class="tagline">Review worksheet &mdash; association, aggregation and composition, who owns what, delegation, reading and drawing UML class diagrams, and planning a small system</div></div></div>
+    <div class="snippet"><div class="snippet-head"><span>Question 2</span><span>read it from the code</span></div><div class="twocol"><pre style="margin:0;"><code>class Restaurant {
+public:
+    void serve(const Customer&amp; customer);
+    // ...
+private:
+    Kitchen kitchen_;
+    std::vector&lt;Table&gt; tables_;
+    std::unique_ptr&lt;Menu&gt; menu_;
+    std::vector&lt;Waiter*&gt; waiters_;
+    const Inspector* inspector_;  // may be nullptr
+};</code></pre><div><div class="prompt" style="margin-bottom:0.05in;">What's the relationship between <code class="k">Restaurant</code> and each class?</div><ul class="matchlist"><li><span><code class="k">Customer</code></span> <span class="verdict-blank" style="min-width:1.4in;"></span></li><li><span><code class="k">Kitchen</code></span> <span class="verdict-blank" style="min-width:1.4in;"></span></li><li><span><code class="k">Table</code></span> <span class="verdict-blank" style="min-width:1.4in;"></span></li><li><span><code class="k">Menu</code></span> <span class="verdict-blank" style="min-width:1.4in;"></span></li><li><span><code class="k">Waiter</code></span> <span class="verdict-blank" style="min-width:1.4in;"></span></li><li><span><code class="k">Inspector</code></span> <span class="verdict-blank" style="min-width:1.4in;"></span></li></ul></div></div><ol class="blanks"><li><code class="k">menu_</code> and <code class="k">inspector_</code> are both pointers. What about their types tells you who does the deleting? <span class="answer-rule"></span></li><li>How many of the Rule of Five functions does <code class="k">Restaurant</code> need? Why? (See W05 and W06.) <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 3</span><span>trace the lifetimes</span></div><div class="twocol"><pre style="margin:0;"><code>class Car {
+public:
+    explicit Car(const Tracer* driver)
+        : engine_("engine"),
+          radio_("radio"),
+          driver_(driver) {
+        cout &lt;&lt; "car ";
+    }
+    ~Car() { cout &lt;&lt; "~car "; }
+private:
+    Tracer engine_;
+    Tracer radio_;
+    const Tracer* driver_;
+};</code></pre><div><pre style="margin:0;"><code>int main() {
+    Tracer sam("sam");
+    {
+        Car c(&amp;sam);
+        cout &lt;&lt; "drive ";
+    }
+    cout &lt;&lt; "end ";
+}</code></pre><div class="prompt" style="margin-top:0.06in;"><code class="k">Tracer</code> is from W04: it prints <code class="k">+name</code> when it's built and <code class="k">-name</code> when it's destroyed. Write everything this prints.</div><span class="answer-rule"></span><span class="answer-rule"></span></div></div><ol class="blanks"><li>Which part of the output shows composition? Which part shows that <code class="k">Car</code> doesn't own its driver? <span class="answer-rule"></span><span class="answer-rule"></span></li><li>Why does <code class="k">car</code> print after <code class="k">+engine</code> and <code class="k">+radio</code>, but <code class="k">~car</code> prints before <code class="k">-radio</code> and <code class="k">-engine</code>? <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div>
+    <div class="footer-rule"><span>2143 &middot; Week 8 &middot; due Tue Mar 23</span><span>page 2 of 9</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Object Relationships &amp; UML</h1><div class="tagline">Review worksheet &mdash; association, aggregation and composition, who owns what, delegation, reading and drawing UML class diagrams, and planning a small system</div></div></div>
+    <p class="copy">For the rest of Part 1, <code class="k">Course</code> is a class that knows its students but doesn't own them:</p><pre style="margin:0.04in 0 0.08in;"><code>struct Student { std::string name; };
+
+class Course {
+public:
+    explicit Course(const std::string&amp; title);
+    void enroll(const Student* student);     // students_.push_back(student);
+    int size() const;
+    void print() const;                      // prints each student's name and a space
+private:
+    std::string title_;
+    std::vector&lt;const Student*&gt; students_;
+};</code></pre><div class="snippet"><div class="snippet-head"><span>Question 4</span><span>copying the whole</span></div><div class="twocol"><pre style="margin:0;"><code>Student ann{"Ann"}, bob{"Bob"};
+Course a("2143");
+a.enroll(&amp;ann);
+a.enroll(&amp;bob);
+Course b = a;
+b.enroll(&amp;ann);
+ann.name = "Anna";
+cout &lt;&lt; a.size() &lt;&lt; " " &lt;&lt; b.size() &lt;&lt; " ";
+a.print();
+b.print();</code></pre><div><div class="prompt">What does it print?</div><span class="answer-rule"></span><span class="answer-rule"></span><div class="prompt" style="margin-top:0.08in;">How many <code class="k">Student</code> objects are there? <span class="blank" style="min-width:0.6in;"></span> Which did <code class="k">Course b = a;</code> copy: the students, or something else?</div><span class="answer-rule"></span><span class="answer-rule"></span></div></div><ol class="blanks"><li><code class="k">Restaurant r2 = r1;</code> won't compile. Which member stops it? If you removed that member, what would happen to the tables? To the waiters? <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div><div class="twocol" style="margin-top:0.08in;"><div class="snippet"><div class="snippet-head"><span>Case A</span><span>aggregation gone wrong</span></div><pre style=""><code>void addGuest(Course&amp; course) {
+    Student guest{"Kim"};
+    course.enroll(&amp;guest);
+}
+
+addGuest(course);
+course.print();</code></pre><div class="prompt">What does <code class="k">course</code> hold after <code class="k">addGuest</code> returns? Who should own the guest?</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div><div class="snippet"><div class="snippet-head"><span>Case B</span><span>a vector that moves</span></div><pre style=""><code>std::vector&lt;Student&gt; roster;
+roster.push_back({"Ann"});
+Course c("2143");
+c.enroll(&amp;roster[0]);
+roster.push_back({"Bob"});
+c.print();</code></pre><div class="prompt">AddressSanitizer: <code class="k">heap-use-after-free</code>. What did the second <code class="k">push_back</code> do to Ann? (See W04's <code class="k">grow()</code>.) Give one way to fix it.</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div>
+    <div class="footer-rule"><span>2143 &middot; Week 8 &middot; due Tue Mar 23</span><span>page 3 of 9</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Object Relationships &amp; UML</h1><div class="tagline">Review worksheet &mdash; association, aggregation and composition, who owns what, delegation, reading and drawing UML class diagrams, and planning a small system</div></div></div>
+    <div class="part-head"><span class="part-tag">part 2</span><span class="part-title">Card, Deck, Hand</span><span class="part-note">a small system</span></div><p class="copy">This is the example from class. A <code class="k">Deck</code> starts with 52 cards, in order: clubs, diamonds, hearts, spades, each from 1 to 13. The top of the deck is the <em>back</em> of the vector.</p><div class="twocol"><pre style="margin:0;"><code>struct Card {
+    int rank;     // 1 to 13
+    char suit;    // 'C' 'D' 'H' 'S'
+};
+
+class Deck {
+public:
+    Deck();       // 52 cards, in order
+    int size() const;
+    Card deal();
+private:
+    std::vector&lt;Card&gt; cards_;
+};</code></pre><pre style="margin:0;"><code>Card Deck::deal() {
+    if (cards_.empty()) {
+        throw std::out_of_range(
+            "the deck is empty");
+    }
+    Card top = cards_.back();
+    cards_.pop_back();
+    return top;
+}</code></pre></div><div class="snippet" style="margin-top:0.1in;"><div class="snippet-head"><span>Question 5</span><span>who owns the cards?</span></div><ol class="blanks"><li><code class="k">Deck</code> and <code class="k">Card</code>: which relationship? <span class="blank" style="min-width:1.2in;"></span> A player is dealt the first 3 cards of a new deck. Their ranks add up to <span class="blank" style="min-width:0.6in;"></span>, and the deck's size is <span class="blank" style="min-width:0.6in;"></span>. </li><li><code class="k">Deck a;</code> <code class="k">a.deal();</code> <code class="k">Deck b = a;</code> <code class="k">b.deal();</code> <code class="k">b.deal();</code> Now <code class="k">a.size()</code> is <span class="blank" style="min-width:0.6in;"></span> and <code class="k">b.size()</code> is <span class="blank" style="min-width:0.6in;"></span>. Why doesn't dealing from <code class="k">b</code> change <code class="k">a</code>? <span class="answer-rule"></span></li><li><code class="k">deal</code> returns a <code class="k">Card</code> by value. Who owns that card before the call, and who owns it after? <span class="answer-rule"></span></li><li>Real cards are never in two places at once. Which line of <code class="k">deal</code> keeps that true here? <span class="answer-rule"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Case C</span><span>saving a few bytes</span></div><div class="twocol"><pre style="margin:0;"><code>class Hand {
+    // ...
+    std::vector&lt;const Card*&gt; cards_;
+};
+
+// in Deck: return a pointer, not a copy
+const Card* Deck::deal() {
+    const Card* top = &amp;cards_.back();
+    cards_.pop_back();
+    return top;
+}</code></pre><div><div class="prompt">A classmate has each <code class="k">Hand</code> point at the deck's cards. What does the pointer refer to when <code class="k">deal</code> returns? Which relationship did they build, and which did the game need?</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div></div>
+    <div class="footer-rule"><span>2143 &middot; Week 8 &middot; due Tue Mar 23</span><span>page 4 of 9</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Object Relationships &amp; UML</h1><div class="tagline">Review worksheet &mdash; association, aggregation and composition, who owns what, delegation, reading and drawing UML class diagrams, and planning a small system</div></div></div>
+    <div class="part-head"><span class="part-tag">part 3</span><span class="part-title">Delegation</span><span class="part-note">let the part do its own job</span></div><p class="copy"><strong>Delegation</strong> means that an object does a job by asking one of its parts to do it. <code class="k">Hand</code> can ask its <code class="k">vector</code> how many cards there are, and <code class="k">Player</code> can ask its <code class="k">Hand</code>. Each class keeps its own rules, and nobody else needs to know how it works inside.</p><div class="snippet"><div class="snippet-head"><span>Question 6 &mdash; Write It</span><span>Hand and Player</span></div><div class="prompt" style="margin-bottom:0.04in;">Write both classes, with the function bodies inside. A <code class="k">Hand</code> has <code class="k">add</code> (at most 5 cards; if it's full, throw a <code class="k">std::length_error</code>), <code class="k">size</code>, and <code class="k">total</code> (the ranks added up). A <code class="k">Player</code> has a name and a hand, with <code class="k">take(const Card&amp;)</code>, <code class="k">size</code>, and <code class="k">total</code>. <code class="k">Player</code> must not loop over cards or check the limit itself.</div><div class="taskbox" style="min-height:4.7in;"></div><ol class="blanks"><li>Which functions of <code class="k">Player</code> delegate? <span class="blank" style="min-width:1.8in;"></span> Which function of <code class="k">Hand</code> does? <span class="blank" style="min-width:1in;"></span> </li><li>The limit changes from 5 cards to 7. Which classes do you have to change? <span class="blank" style="min-width:1.4in;"></span> Why only there? <span class="answer-rule"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 7</span><span>who should do it?</span></div><div class="prompt" style="margin-bottom:0.05in;">Pick the class that should have each function: <code class="k">Card</code>, <code class="k">Deck</code>, <code class="k">Hand</code>, <code class="k">Player</code>, or <code class="k">Game</code>. A <code class="k">Game</code> has one deck and some players.</div><ul class="matchlist"><li><span><code class="k">shuffle()</code></span> <span class="verdict-blank" style="min-width:1.2in;"></span></li><li><span><code class="k">isRed()</code></span> <span class="verdict-blank" style="min-width:1.2in;"></span></li><li><span><code class="k">dealRound()</code>: give every player one card</span> <span class="verdict-blank" style="min-width:1.2in;"></span></li><li><span><code class="k">hasPair()</code>: are two of the cards the same rank?</span> <span class="verdict-blank" style="min-width:1.2in;"></span></li></ul><ol class="blanks"><li>What information did you use to decide? <span class="answer-rule"></span></li></ol></div>
+    <div class="footer-rule"><span>2143 &middot; Week 8 &middot; due Tue Mar 23</span><span>page 5 of 9</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Object Relationships &amp; UML</h1><div class="tagline">Review worksheet &mdash; association, aggregation and composition, who owns what, delegation, reading and drawing UML class diagrams, and planning a small system</div></div></div>
+    <div class="snippet"><div class="snippet-head"><span>Case D</span><span>the back door</span></div><div class="twocol"><pre style="margin:0;"><code>// added to Hand:
+std::vector&lt;Card&gt;&amp; cards() { return cards_; }
+
+// and to Player:
+Hand&amp; hand() { return hand_; }
+
+// so main can do this, with a full hand:
+ann.hand().cards().push_back(card);</code></pre><div><div class="prompt">We tried it, and the hand had 6 cards with no exception. How did the card get past the limit? What should <code class="k">main</code> call instead? If a caller only needs to <em>look</em> at the cards, what should <code class="k">cards()</code> return?</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div></div><div class="twocol" style="margin-top:0.08in;"><div class="snippet"><div class="snippet-head"><span>Case E</span><span>doesn't compile</span></div><pre style=""><code>class Person {
+    std::string name_;
+    Person partner_;
+};</code></pre><div class="prompt">clang: <code class="k">field has incomplete type 'Person'</code>. Why can't a <code class="k">Person</code> be a member of itself? Which relationship did they really want? Fix the line.</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div><div class="snippet"><div class="snippet-head"><span>Case F</span><span>doesn't compile</span></div><pre style=""><code>class Player {
+    Team* team_ = nullptr;
+};
+class Team {
+    std::vector&lt;Player&gt; players_;
+};</code></pre><div class="prompt">clang: <code class="k">unknown type name 'Team'</code>. Swapping the two classes only moves the problem. What one line at the top fixes it, and why is that enough for a pointer?</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div><div class="part-head" style="margin-top:0.12in;"><span class="part-tag">part 4</span><span class="part-title">Design a Small System</span><span class="part-note">before you write any code</span></div><div class="snippet"><div class="snippet-head"><span>Question 8</span><span>the parking garage</span></div><div class="prompt" style="margin-bottom:0.05in;"><em>A parking garage has several levels, and each level has many spots. A spot holds one car or is empty. When a car comes in, the garage finds a free spot and makes a ticket with the time on it. When the car leaves, the garage uses the ticket to work out the fee.</em></div><ol class="blanks"><li>The nouns are your first list of classes. Which nouns should <strong>not</strong> be classes, and what should they be instead? <span class="answer-rule"></span></li></ol><div class="prompt" style="margin:0.06in 0 0.03in;">Fill in the relationships, with a number for the second class.</div><table class="trace"><tr><th style="width:1.6in">Classes</th><th style="width:1.4in">Relationship</th><th style="width:0.9in">How many?</th><th>Your reason</th></tr><tr><td><code class="k">Garage</code> and <code class="k">Level</code></td><td></td><td></td><td></td></tr><tr><td><code class="k">Level</code> and <code class="k">Spot</code></td><td></td><td></td><td></td></tr><tr><td><code class="k">Spot</code> and <code class="k">Car</code></td><td></td><td></td><td></td></tr></table><ol class="blanks" start="2"><li>The garage needs a free spot. Write what <code class="k">Garage::findSpot</code> asks, and what the class it asks does next. <span class="answer-rule"></span><span class="answer-rule"></span></li><li>A classmate puts everything in one <code class="k">Garage</code> class: the spots, the times, the fees, and the printing. Give two problems with that. <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div>
+    <div class="footer-rule"><span>2143 &middot; Week 8 &middot; due Tue Mar 23</span><span>page 6 of 9</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Object Relationships &amp; UML</h1><div class="tagline">Review worksheet &mdash; association, aggregation and composition, who owns what, delegation, reading and drawing UML class diagrams, and planning a small system</div></div></div>
+    <div class="part-head"><span class="part-tag">part 5</span><span class="part-title">UML Class Diagrams</span><span class="part-note">a picture of the design</span></div><p class="copy">A class is a box with three parts: its name, its data, and its functions. <code class="k">-</code> means private and <code class="k">+</code> means public. The type comes <em>after</em> the name: <code class="k">size(): int</code>. The lines show relationships, and the diamond touches the <strong>whole</strong>.</p><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.08in;margin:0.04in 0;font-size:0.72rem;text-align:center;"><div><svg viewBox="0 0 110 18" style="display:block;margin:0.04in auto;width:1.15in;height:auto;margin:0;"><line x1="4" y1="9" x2="106" y2="9" stroke="#1c211d" stroke-width="1.3"/><polygon points="4,9 12,14 20,9 12,4" fill="#1c211d" stroke="#1c211d" stroke-width="1.2"/></svg><strong>composition</strong><br>filled diamond</div><div><svg viewBox="0 0 110 18" style="display:block;margin:0.04in auto;width:1.15in;height:auto;margin:0;"><line x1="4" y1="9" x2="106" y2="9" stroke="#1c211d" stroke-width="1.3"/><polygon points="4,9 12,14 20,9 12,4" fill="#fff" stroke="#1c211d" stroke-width="1.2"/></svg><strong>aggregation</strong><br>hollow diamond</div><div><svg viewBox="0 0 110 18" style="display:block;margin:0.04in auto;width:1.15in;height:auto;margin:0;"><line x1="4" y1="9" x2="106" y2="9" stroke="#1c211d" stroke-width="1.3"/><polyline points="97,14 106,9 97,4" fill="none" stroke="#1c211d" stroke-width="1.3"/></svg><strong>association</strong><br>keeps a pointer to it</div><div><svg viewBox="0 0 110 18" style="display:block;margin:0.04in auto;width:1.15in;height:auto;margin:0;"><line x1="4" y1="9" x2="106" y2="9" stroke="#1c211d" stroke-width="1.3" stroke-dasharray="5 4"/><polyline points="97,14 106,9 97,4" fill="none" stroke="#1c211d" stroke-width="1.3"/></svg><strong>association</strong><br>only uses it, as a parameter</div></div><p class="copy">A number at the end of a line says how many objects are at that end: <code class="k">1</code>, <code class="k">0..1</code> (one or none), <code class="k">*</code> (any number), or <code class="k">1..*</code> (at least one).</p><div class="snippet"><div class="snippet-head"><span>Question 9</span><span>read a diagram</span></div><svg viewBox="0 0 650 160" style="display:block;margin:0.04in auto;width:6.77in;height:auto;"><rect x="5" y="28" width="135" height="43" fill="#fff" stroke="#1c211d" stroke-width="1.3"/><text x="72.5" y="43.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">Student</text><line x1="5" y1="50" x2="140" y2="50" stroke="#1c211d" stroke-width="1"/><text x="11" y="63.5" font-size="9.5" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">- name: string</text><rect x="235" y="3" width="185" height="77" fill="#fff" stroke="#1c211d" stroke-width="1.3"/><text x="327.5" y="18.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">Course</text><line x1="235" y1="25" x2="420" y2="25" stroke="#1c211d" stroke-width="1"/><text x="241" y="38.5" font-size="9.5" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">- title: string</text><line x1="235" y1="46" x2="420" y2="46" stroke="#1c211d" stroke-width="1"/><text x="241" y="59.5" font-size="9.5" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">+ enroll(s: Student): bool</text><text x="241" y="72.5" font-size="9.5" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">+ size(): int</text><rect x="510" y="28" width="135" height="43" fill="#fff" stroke="#1c211d" stroke-width="1.3"/><text x="577.5" y="43.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">Assignment</text><line x1="510" y1="50" x2="645" y2="50" stroke="#1c211d" stroke-width="1"/><text x="516" y="63.5" font-size="9.5" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">- points: int</text><rect x="5" y="130" width="135" height="22" fill="#fff" stroke="#1c211d" stroke-width="1.3"/><text x="72.5" y="145.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">Advisor</text><rect x="510" y="130" width="135" height="22" fill="#fff" stroke="#1c211d" stroke-width="1.3"/><text x="577.5" y="145.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">Printer</text><line x1="235" y1="50" x2="140" y2="50" stroke="#1c211d" stroke-width="1.3"/><polygon points="235,50 227,45 219,50 227,55" fill="#fff" stroke="#1c211d" stroke-width="1.2"/><text x="146" y="45" font-size="10" text-anchor="start" fill="#9c5a1f" font-family="'JetBrains Mono',Menlo,monospace">0..30</text><line x1="420" y1="50" x2="510" y2="50" stroke="#1c211d" stroke-width="1.3"/><polygon points="420,50 428,55 436,50 428,45" fill="#1c211d" stroke="#1c211d" stroke-width="1.2"/><text x="504" y="45" font-size="10" text-anchor="end" fill="#9c5a1f" font-family="'JetBrains Mono',Menlo,monospace">1..*</text><line x1="72" y1="71" x2="72" y2="130" stroke="#1c211d" stroke-width="1.3"/><polyline points="67,121 72,130 77,121" fill="none" stroke="#1c211d" stroke-width="1.3"/><text x="79" y="125" font-size="10" text-anchor="start" fill="#9c5a1f" font-family="'JetBrains Mono',Menlo,monospace">0..1</text><line x1="577" y1="130" x2="577" y2="71" stroke="#1c211d" stroke-width="1.3" stroke-dasharray="5 4"/><polyline points="582,80 577,71 572,80" fill="none" stroke="#1c211d" stroke-width="1.3"/></svg><ol class="blanks"><li>Which objects are destroyed along with a <code class="k">Course</code>? <span class="blank" style="min-width:1.1in;"></span> Which live on? <span class="blank" style="min-width:1.1in;"></span> </li><li>Can a course have no students? <span class="blank" style="min-width:0.4in;"></span> No assignments? <span class="blank" style="min-width:0.4in;"></span> Can a student have two advisors? <span class="blank" style="min-width:0.4in;"></span> Can anything outside <code class="k">Course</code> change <code class="k">title</code> directly? <span class="blank" style="min-width:0.4in;"></span> </li><li>How is the <code class="k">Printer</code> line different from the <code class="k">Advisor</code> line? What would you see in the code for each? <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 10 &mdash; Write It</span><span>from diagram to code</span></div><div class="prompt" style="margin-bottom:0.04in;">Write the <strong>declaration</strong> of <code class="k">Course</code> from the diagram: no function bodies. Include a constructor.</div><div class="taskbox" style="min-height:2.1in;"></div><ol class="blanks"><li>Which part of the diagram can't be seen in your declaration, and which function has to enforce it? <span class="answer-rule"></span></li></ol></div>
+    <div class="footer-rule"><span>2143 &middot; Week 8 &middot; due Tue Mar 23</span><span>page 7 of 9</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Object Relationships &amp; UML</h1><div class="tagline">Review worksheet &mdash; association, aggregation and composition, who owns what, delegation, reading and drawing UML class diagrams, and planning a small system</div></div></div>
+    <div class="snippet"><div class="snippet-head"><span>Question 11</span><span>from code to diagram</span></div><div class="prompt" style="margin-bottom:0.04in;">Draw the UML diagram for a card game. <code class="k">Game</code> has one <code class="k">Deck</code> and one or more <code class="k">Player</code>s, and owns them all. Use <code class="k">Deck</code> from Part 2, and your <code class="k">Hand</code> and <code class="k">Player</code> from Question 6. Show the data and functions for <code class="k">Deck</code> only. For the other classes, a box with a name is enough. Put a number on the part end of every line.</div><div class="taskbox" style="min-height:4.3in;"></div><ol class="blanks"><li>Your diagram should have no hollow diamonds. Why? <span class="answer-rule"></span></li><li>In a new rule, a player can be on a <code class="k">Team</code>, and players can switch teams during the game. The <code class="k">Game</code> still owns the players. Describe the new line: which diamond, which end it touches, and the numbers. <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Case G</span><span>what's wrong with this picture?</span></div><div class="twocol" style="align-items:center;"><div><svg viewBox="0 0 300 48" style="display:block;margin:0.04in auto;width:3.12in;height:auto;"><rect x="5" y="10" width="90" height="22" fill="#fff" stroke="#1c211d" stroke-width="1.3"/><text x="50" y="25.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">Engine</text><rect x="205" y="10" width="90" height="22" fill="#fff" stroke="#1c211d" stroke-width="1.3"/><text x="250" y="25.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">Car</text><line x1="95" y1="21" x2="205" y2="21" stroke="#1c211d" stroke-width="1.3"/><polygon points="95,21 103,26 111,21 103,16" fill="#1c211d" stroke="#1c211d" stroke-width="1.2"/><text x="199" y="16" font-size="10" text-anchor="end" fill="#9c5a1f" font-family="'JetBrains Mono',Menlo,monospace">1</text></svg></div><div><div class="prompt">This is meant to say that a car owns its engine. What does it really say? Fix it.</div><span class="answer-rule"></span><span class="answer-rule"></span></div></div></div>
+    <div class="footer-rule"><span>2143 &middot; Week 8 &middot; due Tue Mar 23</span><span>page 8 of 9</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet compact">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Object Relationships &amp; UML</h1><div class="tagline">Review worksheet &mdash; association, aggregation and composition, who owns what, delegation, reading and drawing UML class diagrams, and planning a small system</div></div></div>
+    <div class="part-head"><span class="part-tag">part 6</span><span class="part-title">Short Answer</span><span class="part-note">your own words</span></div><ol class="saq" style="gap:0.1in;"><li>Explain composition and aggregation to a classmate, using one example that isn't on this sheet. <span class="answer-rule"></span><span class="answer-rule"></span></li><li>When is a raw pointer as a member the right choice? What do you have to be sure of? <span class="answer-rule"></span><span class="answer-rule"></span></li><li>Why is <code class="k">player.total()</code> better than having <code class="k">main</code> loop over the player's cards? <span class="answer-rule"></span><span class="answer-rule"></span></li></ol><div class="part-head" style="margin-top:0.14in;"><span class="part-tag">cheat sheet</span><span class="part-title">Relationships and UML</span></div><table class="cheat"><tr><th style="width:1.6in">What</th><th style="width:3.2in">In code</th><th>In UML</th></tr><tr><td>association, kept</td><td><code class="k">const Advisor* advisor_;</code></td><td>plain line with an arrow</td></tr><tr><td>association, just used</td><td><code class="k">void print(const Assignment&amp; a);</code></td><td>dashed line with an arrow</td></tr><tr><td>aggregation</td><td><code class="k">std::vector&lt;Student*&gt; students_;</code> (doesn't delete them)</td><td>hollow diamond at the whole</td></tr><tr><td>composition</td><td><code class="k">Engine engine_;</code> &nbsp;<code class="k">std::vector&lt;Card&gt; cards_;</code> &nbsp;<code class="k">std::unique_ptr&lt;Menu&gt; menu_;</code></td><td>filled diamond at the whole</td></tr><tr><td>one or none</td><td>a pointer that may be <code class="k">nullptr</code>, or <code class="k">std::optional</code></td><td><code class="k">0..1</code></td></tr><tr><td>exactly one</td><td>a plain member</td><td><code class="k">1</code></td></tr><tr><td>any number / at least one</td><td><code class="k">std::vector</code>, plus a check for &ldquo;at least one&rdquo;</td><td><code class="k">*</code> / <code class="k">1..*</code></td></tr><tr><td>private / public</td><td><code class="k">private:</code> / <code class="k">public:</code></td><td><code class="k">-</code> / <code class="k">+</code></td></tr><tr><td>a function</td><td><code class="k">int size() const;</code></td><td><code class="k">+ size(): int</code></td></tr><tr><td>delegation</td><td><code class="k">int total() const { return hand_.total(); }</code></td><td>not shown</td></tr><tr><td>two classes that know each other</td><td><code class="k">class Team;</code> before the first one</td><td>a line with no arrows, or one at each end</td></tr><tr><td>copying the whole</td><td>owned parts are copied; pointers still point at the same objects</td><td>not shown</td></tr></table>
+    <div class="footer-rule"><span>2143 &middot; Week 8 &middot; due Tue Mar 23</span><span>page 9 of 9</span></div>
+  </section>
+
+</div>
