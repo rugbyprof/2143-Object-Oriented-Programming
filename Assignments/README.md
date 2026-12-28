@@ -2,17 +2,19 @@
 
 | Is Due | Folder | Title | Description | Date Due | Days Left |
 | :-----: | :-----: | :---- | :---------- | :------- | :-------: |
-| Yes | [A01](./A01/) | GitHub Assignment | Register with GitHub and create a course repository | Jan 21st @ 11:59 PM | 25 |
-| Yes | [W01](./W01/) | Classes and Access Control | From struct to class, tools, and an array-based Stack | Jan 26th @ 11:59 PM | 30 |
-| Yes | [Q01](./Q01/) | Classes and Access Control | First quiz, from Worksheet 01 | Jan 28th @ 1:50 PM | 32 |
-| Yes | [W02](./W02/) | Constructors, const, and static | Building valid objects | Feb 2nd @ 11:59 PM | 37 |
-| Yes | [Q02](./Q02/) | Constructors, const, and static | Second quiz, from Worksheet 02 | Feb 4th @ 1:50 PM | 39 |
-| Yes | [W03](./W03/) | Operator Overloading and Streams | Natural interfaces for value types | Feb 9th @ 11:59 PM | 44 |
-| Yes | [Q03](./Q03/) | Operator Overloading | Third quiz, from Worksheet 03 | Feb 18th @ 1:50 PM | 53 |
-| Yes | [W04](./W04/) | Lifetime and Copy Semantics | Who owns the memory? Destructors, deep copies, and the Rule of Three | Feb 23rd @ 11:59 PM | 58 |
-| Yes | [Q04](./Q04/) | Lifetime and Copy Semantics | Fourth quiz, from Worksheet 04 | Feb 25th @ 1:50 PM | 60 |
-| Yes | [P01](./P01/) | Image Tool, Part 1 — Colors, Images, and Real Formulas | Color class with operator overloading, an RAII Image class (static factory, exceptions), a command-line parser, and six published image-adjustment formulas | Mar 30th @ 11:59 PM | 93 |
-| Yes | [P02](./P02/) | Party Battle — Heroes, Monsters, and Polymorphism | A four-level character hierarchy (abstract bases, virtual and pure virtual functions, overriding that extends the base), teams that own their members, and a Battle class graded by seeded, reproducible battle logs | Apr 15th @ 11:59 PM | 109 |
-| Yes | [P03](./P03/) | Image Tool, Part 2 — Filters, Templates, and Kernels | Filter class hierarchy and polymorphic pipeline, a Matrix<T> class template, convolution kernels and Sobel edge detection; Strategy, Template Method, Adapter, Composite, and Factory patterns; unit tests | May 6th @ 11:59 PM | 130 |
+| Yes | [A01](./A01/) | GitHub Assignment | Register with GitHub and create a course repository | Jan 21st @ 11:59 PM | 24 |
+| Yes | [W01](./W01/) | Classes and Access Control | From struct to class, tools, and an array-based Stack | Jan 26th @ 11:59 PM | 29 |
+| Yes | [Q01](./Q01/) | Classes and Access Control | First quiz, from Worksheet 01 | Jan 28th @ 1:50 PM | 31 |
+| Yes | [W02](./W02/) | Constructors, const, and static | Building valid objects | Feb 2nd @ 11:59 PM | 36 |
+| Yes | [Q02](./Q02/) | Constructors, const, and static | Second quiz, from Worksheet 02 | Feb 4th @ 1:50 PM | 38 |
+| Yes | [W03](./W03/) | Operator Overloading and Streams | Natural interfaces for value types | Feb 9th @ 11:59 PM | 43 |
+| Yes | [Q03](./Q03/) | Operator Overloading | Third quiz, from Worksheet 03 | Feb 18th @ 1:50 PM | 52 |
+| Yes | [W04](./W04/) | Lifetime and Copy Semantics | Who owns the memory? Destructors, deep copies, and the Rule of Three | Feb 23rd @ 11:59 PM | 57 |
+| Yes | [Q04](./Q04/) | Lifetime and Copy Semantics | Fourth quiz, from Worksheet 04 | Feb 25th @ 1:50 PM | 59 |
+| Yes | [W05](./W05/) | Move Semantics | Stealing instead of copying with rvalues, move functions, and the Rules of Five and Zero | Mar 2nd @ 11:59 PM | 64 |
+| Yes | [Q05](./Q05/) | Move Semantics | Fifth quiz, from Worksheet 05 | Mar 4th @ 1:50 PM | 66 |
+| Yes | [P01](./P01/) | Image Tool, Part 1 — Colors, Images, and Real Formulas | Color class with operator overloading, an RAII Image class (static factory, exceptions), a command-line parser, and six published image-adjustment formulas | Mar 30th @ 11:59 PM | 92 |
+| Yes | [P02](./P02/) | Party Battle — Heroes, Monsters, and Polymorphism | A four-level character hierarchy (abstract bases, virtual and pure virtual functions, overriding that extends the base), teams that own their members, and a Battle class graded by seeded, reproducible battle logs | Apr 15th @ 11:59 PM | 108 |
+| Yes | [P03](./P03/) | Image Tool, Part 2 — Filters, Templates, and Kernels | Filter class hierarchy and polymorphic pipeline, a Matrix<T> class template, convolution kernels and Sobel edge detection; Strategy, Template Method, Adapter, Composite, and Factory patterns; unit tests | May 6th @ 11:59 PM | 129 |
 
-<sup>Last Updated: 2026-12-27 (Sun @ 19:34)</sup>
+<sup>Last Updated: 2026-12-28 (Mon @ 13:45)</sup>
