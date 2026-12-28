@@ -1,0 +1,509 @@
+<title>Templates &amp; the Standard Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --paper: #f5f6f2;
+    --paper-line: #dfe3da;
+    --ink: #1c211d;
+    --ink-soft: #55605a;
+    --rule: #c7cec4;
+    --accent: #2f6f5e;
+    --accent-soft: #e4ede9;
+    --amber: #9c5a1f;
+    --amber-soft: #f3e6d6;
+    --code-bg: #eceee7;
+    --code-border: #d3d8cd;
+    --shadow: rgba(20, 30, 24, 0.18);
+    --wrap-bg: #e4e6de;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #14181a;
+      --paper-line: #23282a;
+      --ink: #e9ece6;
+      --ink-soft: #a9b3aa;
+      --rule: #3a413b;
+      --accent: #6fc2a8;
+      --accent-soft: #1c2f29;
+      --amber: #e0a25f;
+      --amber-soft: #332417;
+      --code-bg: #1c211f;
+      --code-border: #333b34;
+      --shadow: rgba(0, 0, 0, 0.5);
+      --wrap-bg: #0c0f0d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #14181a;
+    --paper-line: #23282a;
+    --ink: #e9ece6;
+    --ink-soft: #a9b3aa;
+    --rule: #3a413b;
+    --accent: #6fc2a8;
+    --accent-soft: #1c2f29;
+    --amber: #e0a25f;
+    --amber-soft: #332417;
+    --code-bg: #1c211f;
+    --code-border: #333b34;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --wrap-bg: #0c0f0d;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--wrap-bg);
+    color: var(--ink);
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    margin: 0;
+    padding: 2.5rem 1rem 4rem;
+  }
+
+  .wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.25rem;
+  }
+
+  .sheet {
+    width: 8.5in;
+    min-height: 11in;
+    flex: 0 0 auto;
+    background:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px),
+      var(--paper);
+    background-size: 0.25in 0.25in, 0.25in 0.25in, auto;
+    background-position: -1px -1px;
+    box-shadow: 0 12px 32px var(--shadow);
+    padding: 0.42in 0.62in;
+    position: relative;
+  }
+
+  .band {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.1in;
+    margin-bottom: 0.08in;
+  }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    font-family: "Archivo", sans-serif;
+    font-weight: 800;
+    font-size: 1.55rem;
+    letter-spacing: -0.01em;
+    margin: 0.05em 0 0;
+    text-wrap: balance;
+  }
+  .tagline {
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    margin-top: 0.08in;
+  }
+
+  .idbar {
+    display: flex;
+    gap: 1.4em;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.74rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.12in;
+    flex-wrap: wrap;
+  }
+  .idbar span { white-space: nowrap; }
+  .fill {
+    display: inline-block;
+    border-bottom: 1px solid var(--ink-soft);
+    min-width: 1.6in;
+    height: 1.05em;
+  }
+
+  .part-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0.1in 0 0.06in;
+  }
+  .part-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 0.04em 0.5em;
+  }
+  .part-title {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+  }
+  .part-note {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin-left: auto;
+  }
+
+  .copy {
+    font-size: 0.79rem;
+    line-height: 1.42;
+    margin: 0 0 0.08in;
+  }
+
+  ol.blanks {
+    margin: 0;
+    padding-left: 1.3em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.075in;
+  }
+  ol.blanks li {
+    font-size: 0.8rem;
+    line-height: 1.32;
+  }
+  .blank {
+    display: inline-block;
+    border-bottom: 1.3px solid var(--ink);
+    min-width: 1.15in;
+    height: 1em;
+    vertical-align: -0.15em;
+  }
+  code.k {
+    font-family: "JetBrains Mono", monospace;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 3px;
+    padding: 0.02em 0.32em;
+    font-size: 0.85em;
+  }
+
+  .wordbank {
+    margin-top: 0.08in;
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+    padding: 0.06in 0.14in;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.08in 0.3in;
+  }
+  .wordbank strong {
+    color: var(--ink);
+    font-family: "Source Sans 3", sans-serif;
+    font-weight: 600;
+    margin-right: 0.1in;
+  }
+
+  .snippet {
+    border-left: 3px solid var(--amber);
+    background: var(--amber-soft);
+    border-radius: 0 5px 5px 0;
+    padding: 0.06in 0.11in;
+    margin-bottom: 0.045in;
+  }
+  .snippet-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.04in;
+  }
+  pre {
+    margin: 0 0 0.06in;
+    overflow-x: auto;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0.06in 0.1in;
+  }
+  pre, pre code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.6rem;
+    line-height: 1.2;
+    color: var(--ink);
+    white-space: pre;
+  }
+  .prompt {
+    font-size: 0.73rem;
+    line-height: 1.26;
+  }
+  .answer-rule {
+    display: block;
+    border-bottom: 1px solid var(--ink-soft);
+    height: 0.17in;
+    margin-top: 0.03in;
+  }
+
+  .twocol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in;
+  }
+  .twocol .span2 { grid-column: 1 / -1; }
+
+  ol.saq {
+    margin: 0;
+    padding-left: 1.25em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05in;
+  }
+  ol.saq li {
+    font-size: 0.75rem;
+    line-height: 1.22;
+  }
+  ol.saq .answer-rule { margin-top: 0.02in; height: 0.11in; }
+  ol.saq .answer-rule + .answer-rule { margin-top: 0.03in; }
+
+  .diagram {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.62rem;
+    line-height: 1.3;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0.08in 0.14in;
+    margin: 0 0 0.08in;
+    white-space: pre;
+  }
+
+  .matchlist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05in;
+  }
+  .matchlist li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.3in;
+    font-size: 0.78rem;
+  }
+  .matchlist code.k { font-size: 0.82em; }
+  .verdict-blank {
+    display: inline-block;
+    border-bottom: 1.3px solid var(--ink);
+    min-width: 1.3in;
+    height: 1em;
+    flex: 0 0 auto;
+  }
+
+  .taskbox {
+    border: 1px dashed var(--rule);
+    border-radius: 5px;
+    background: var(--code-bg);
+    min-height: 1.9in;
+    padding: 0.08in 0.12in;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.62rem;
+    color: var(--ink-soft);
+    margin: 0 0 0.08in;
+  }
+  .taskbox .hint { font-style: italic; }
+
+  table.trace, table.cheat {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.74rem;
+    margin: 0 0 0.08in;
+  }
+  table.trace th, table.trace td,
+  table.cheat th, table.cheat td {
+    border: 1px solid var(--rule);
+    padding: 0.06in 0.09in;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.trace th, table.cheat th {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .predictgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in;
+    font-size: 0.75rem;
+  }
+  .predictgrid .obj { font-family: "JetBrains Mono", monospace; color: var(--accent); margin-bottom: 0.02in; }
+  .predictgrid dl { margin: 0; }
+  .predictgrid dt { display: inline-block; min-width: 0.6in; color: var(--ink-soft); }
+
+  .footer-rule {
+    position: absolute;
+    bottom: 0.3in;
+    left: 0.62in;
+    right: 0.62in;
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--rule);
+    padding-top: 0.06in;
+  }
+
+  @page { size: letter; margin: 0; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .wrap { gap: 0; align-items: stretch; }
+    .sheet {
+      box-shadow: none;
+      width: 8.5in;
+      min-height: 11in;
+      page-break-after: always;
+    }
+  }
+  @media (max-width: 9in) {
+    .sheet { width: 100%; min-width: 8.5in; }
+  }
+  pre, code, .diagram { font-variant-ligatures: none; }   /* show >= and != as typed */
+  .twocol { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }   /* long code lines must not squeeze the other column */
+  .compact table.cheat { font-size: 0.71rem; }   /* cheat-sheet page: tighter tables */
+  .compact table.cheat th, .compact table.cheat td { padding: 0.04in 0.08in; }
+</style>
+
+
+<div class="wrap">
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Templates &amp; the Standard Library</h1><div class="tagline">Review worksheet &mdash; function and class templates, compile time and run time, containers, iterators, algorithms, lambdas, and your own types in containers</div></div></div>
+    <div class="idbar"><span>Name <span class="fill"></span></span><span>Date <span class="fill" style="min-width:1in;"></span></span><span>GitHub user <span class="fill" style="min-width:1.3in;"></span></span></div><p class="copy">Answer on this sheet <strong>or</strong> in the Markdown template <code class="k">W10-Answers.md</code>. Either way, the template goes into your course repo by <strong>11:59 p.m. Tuesday, April 20</strong>. This sheet covers week 12 (Tuesday, April 13 and Thursday, April 15), and <strong>Quiz 10 (Thursday, April 22)</strong> is drawn from it. P03 uses all of this, so it's good practice.</p><div class="part-head"><span class="part-tag">part 1</span><span class="part-title">Function Templates</span><span class="part-note">write it once, for many types</span></div><p class="copy">A <strong>template</strong> isn't a function. It's a pattern for one. When you call it, the compiler works out what <code class="k">T</code> is, and writes the real function for that type.</p><div class="twocol" style="align-items:center;"><pre style="margin:0;"><code>template &lt;typename T&gt;
+T larger(T a, T b) {
+    return b &gt; a ? b : a;
+}</code></pre><div><div class="prompt">For <code class="k">larger(3, 7)</code>, the compiler sees two <code class="k">int</code>s. So <code class="k">T</code> is <code class="k">int</code>, and it writes <code class="k">int larger(int a, int b)</code>. Then it compiles that.</div></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 1</span><span>what is T?</span></div><div class="prompt" style="margin-bottom:0.04in;">Fill in the type and the result. If the call doesn't compile, write &ldquo;error&rdquo; for the result.</div><table class="trace"><tr><th style="width:3.6in">Call</th><th style="width:1.5in">T</th><th>Result</th></tr><tr><td><code class="k">larger(3, 7)</code></td><td><code class="k">int</code></td><td><code class="k">7</code></td></tr><tr><td><code class="k">larger(2.5, 1.5)</code></td><td></td><td></td></tr><tr><td><code class="k">larger(3, 2.5)</code></td><td></td><td></td></tr><tr><td><code class="k">larger&lt;double&gt;(3, 2.5)</code></td><td></td><td></td></tr><tr><td><code class="k">larger(std::string("fig"), std::string("apple"))</code></td><td></td><td></td></tr><tr><td><code class="k">larger('a', 'B')</code></td><td></td><td></td></tr></table><div style="height:0.08in;"></div><ol class="blanks"><li>Why does one of these fail? What did the compiler find when it tried to work out <code class="k">T</code>? <span class="answer-rule"></span></li><li>How many different <code class="k">larger</code> functions does the compiler write for the calls that work? <span class="blank" style="min-width:0.4in;"></span> </li><li>You could write a separate <code class="k">larger</code> for each type instead. Give one reason why the template is better. <span class="answer-rule"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 2 &mdash; Write It</span><span>countMatches</span></div><div class="prompt" style="margin-bottom:0.04in;">Write a function template, <code class="k">countMatches</code>. It takes a <code class="k">const std::vector&lt;T&gt;&amp;</code> and a <code class="k">const T&amp;</code>, and returns how many of the values in the vector are equal to the second one. Use a loop.</div><div class="taskbox" style="min-height:1.15in;"></div><ol class="blanks"><li>Which operator does <code class="k">T</code> need, so that this works? <span class="blank" style="min-width:0.5in;"></span> For <code class="k">{3, 7, 3, 1, 3}</code> and <code class="k">3</code>, it returns <span class="blank" style="min-width:0.4in;"></span>. </li><li><code class="k">words</code> is a <code class="k">std::vector&lt;std::string&gt;</code>. Why doesn't <code class="k">countMatches(words, "fig")</code> compile? Give a call that does. <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div>
+    <div class="footer-rule"><span>2143 &middot; Week 12 &middot; due Tue Apr 20</span><span>page 1 of 8</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Templates &amp; the Standard Library</h1><div class="tagline">Review worksheet &mdash; function and class templates, compile time and run time, containers, iterators, algorithms, lambdas, and your own types in containers</div></div></div>
+    <div class="snippet"><div class="snippet-head"><span>Case A</span><span>it compiles</span></div><div class="twocol"><pre style="margin:0;"><code>cout &lt;&lt; larger("fig", "apple");
+// On one computer, this prints apple.</code></pre><div><div class="prompt">As strings, fig is larger than apple. What's <code class="k">T</code> here, and what does <code class="k">b &gt; a</code> really compare? Fix the call.</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Case B</span><span>whose mistake is it?</span></div><div class="twocol"><pre style="margin:0;"><code>struct Money {
+    int cents;
+};
+
+Money m = larger(Money{5}, Money{9});</code></pre><div><div class="prompt">clang: <code class="k">invalid operands to binary expression ('Money' and 'Money')</code>. The error points at a line inside <code class="k">larger</code>. What's really missing, and where does it go? Write it.</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 3</span><span>when is it checked?</span></div><ol class="blanks"><li>A program has the <code class="k">larger</code> template, but never calls it with a <code class="k">Money</code>. Does Case B's mistake matter? Why or why not? <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div><div class="part-head" style="margin-top:0.12in;"><span class="part-tag">part 2</span><span class="part-title">Class Templates</span><span class="part-note">one class, many types</span></div><div class="twocol"><pre style="margin:0;"><code>template &lt;typename T&gt;
+class Stack {
+public:
+    void push(const T&amp; value) {
+        data_.push_back(value);
+    }
+    T pop();
+    const T&amp; top() const;
+    bool empty() const { return data_.empty(); }
+    int size() const { return data_.size(); }
+private:
+    std::vector&lt;T&gt; data_;
+};</code></pre><div><p class="copy">In week 1, a <code class="k">Stack</code> held <code class="k">int</code>s, and nothing else. This one holds any type. <code class="k">Stack</code> by itself isn't a type. <code class="k">Stack&lt;int&gt;</code> and <code class="k">Stack&lt;std::string&gt;</code> are, and they're two <strong>different</strong> classes.</p></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 4</span><span>does it compile?</span></div><div class="prompt" style="margin-bottom:0.05in;"><code class="k">a</code> is a <code class="k">Stack&lt;int&gt;</code>. Write y or n.</div><div class="twocol"><ul class="matchlist"><li><span><code class="k">Stack s;</code></span> <span class="verdict-blank" style="min-width:0.6in;"></span></li><li><span><code class="k">Stack&lt;std::string&gt; c;</code></span> <span class="verdict-blank" style="min-width:0.6in;"></span></li><li><span><code class="k">a.push("hi");</code></span> <span class="verdict-blank" style="min-width:0.6in;"></span></li></ul><ul class="matchlist"><li><span><code class="k">a = c;</code></span> <span class="verdict-blank" style="min-width:0.6in;"></span></li><li><span><code class="k">Stack&lt;Stack&lt;int&gt;&gt; d;</code></span> <span class="verdict-blank" style="min-width:0.6in;"></span></li><li><span><code class="k">std::vector&lt;Stack&gt; v;</code></span> <span class="verdict-blank" style="min-width:0.6in;"></span></li></ul></div><div style="height:0.08in;"></div><ol class="blanks"><li><code class="k">a.push(2.7);</code> compiles, with a warning. What does <code class="k">a.top()</code> return then? <span class="blank" style="min-width:0.5in;"></span> </li><li>Can one vector hold both a <code class="k">Stack&lt;int&gt;</code> and a <code class="k">Stack&lt;std::string&gt;</code>? Why or why not? <span class="answer-rule"></span></li></ol></div>
+    <div class="footer-rule"><span>2143 &middot; Week 12 &middot; due Tue Apr 20</span><span>page 2 of 8</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Templates &amp; the Standard Library</h1><div class="tagline">Review worksheet &mdash; function and class templates, compile time and run time, containers, iterators, algorithms, lambdas, and your own types in containers</div></div></div>
+    <div class="snippet"><div class="snippet-head"><span>Question 5 &mdash; Write It</span><span>pop and top</span></div><div class="prompt" style="margin-bottom:0.04in;">Write both functions <strong>outside</strong> the class, in the same header. <code class="k">pop</code> removes the top value and returns it. <code class="k">top</code> only looks. Both throw a <code class="k">std::out_of_range</code> if the stack is empty.</div><div class="taskbox" style="min-height:3.1in;"></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 6</span><span>predict</span></div><div class="twocol"><pre style="margin:0;"><code>Stack&lt;int&gt; s;
+s.push(4);
+s.push(8);
+s.push(15);
+cout &lt;&lt; s.pop() &lt;&lt; " ";
+cout &lt;&lt; s.top() &lt;&lt; " " &lt;&lt; s.size();</code></pre><div><div class="prompt">What does it print?</div><span class="answer-rule"></span><div class="prompt" style="margin-top:0.08in;">Suppose that <code class="k">pop</code> returned a <code class="k">const T&amp;</code>, as <code class="k">top</code> does. What would go wrong?</div><span class="answer-rule"></span><span class="answer-rule"></span></div></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Case C</span><span>it worked for every other class</span></div><div class="twocol"><pre style="margin:0;"><code>// Stack.h has the class template.
+// Stack.cpp has push, pop, and top.
+// main.cpp includes Stack.h,
+// and uses a Stack&lt;int&gt;.
+
+clang++ main.cpp Stack.cpp</code></pre><div><div class="prompt">Both files compile. Then the linker says that <code class="k">Stack&lt;int&gt;::push(int const&amp;)</code> is undefined. What does the compiler need to see to write <code class="k">Stack&lt;int&gt;</code>, and which file is missing it? How do you fix it?</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 7</span><span>you've been using them all along</span></div><ol class="blanks"><li><code class="k">std::vector</code> is a class template. So what kind of thing is <code class="k">std::vector&lt;int&gt;</code>? And in <code class="k">std::make_unique&lt;Square&gt;(3)</code>, what is <code class="k">make_unique</code>? <span class="answer-rule"></span></li></ol></div>
+    <div class="footer-rule"><span>2143 &middot; Week 12 &middot; due Tue Apr 20</span><span>page 3 of 8</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Templates &amp; the Standard Library</h1><div class="tagline">Review worksheet &mdash; function and class templates, compile time and run time, containers, iterators, algorithms, lambdas, and your own types in containers</div></div></div>
+    <div class="snippet"><div class="snippet-head"><span>Question 8</span><span>template or virtual?</span></div><p class="copy" style="margin:0 0 0.05in;">Both let one piece of code work with many types. A <strong>template</strong> is settled at <strong>compile time</strong>: the compiler writes a version for each type. A <strong>virtual</strong> function is settled at <strong>run time</strong>: the object decides.</p><div class="prompt" style="margin-bottom:0.05in;">Write <strong>template</strong> or <strong>virtual</strong>.</div><ul class="matchlist"><li><span>A <code class="k">Pair</code> that holds any two values of the same type.</span> <span class="verdict-blank" style="min-width:1.1in;"></span></li><li><span>One vector that holds circles, squares, and triangles, and draws them all.</span> <span class="verdict-blank" style="min-width:1.1in;"></span></li><li><span>A <code class="k">swapValues</code> function for two <code class="k">int</code>s, or two <code class="k">string</code>s, or two of anything.</span> <span class="verdict-blank" style="min-width:1.1in;"></span></li><li><span>The user picks a price rule from a menu while the program runs.</span> <span class="verdict-blank" style="min-width:1.1in;"></span></li></ul><div style="height:0.08in;"></div><ol class="blanks"><li><code class="k">larger</code> works with <code class="k">int</code>, <code class="k">std::string</code>, and <code class="k">char</code>. Do those types need to have a base class in common? <span class="blank" style="min-width:0.4in;"></span> What do they need instead? <span class="answer-rule"></span></li><li>W09's <code class="k">Shape::print</code> works with a class that's written later, without being compiled again. Can a template do that? Why or why not? <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div><div class="part-head" style="margin-top:0.12in;"><span class="part-tag">part 3</span><span class="part-title">Containers and Iterators</span><span class="part-note">pick the right one, and know where you are</span></div><div class="snippet"><div class="snippet-head"><span>Question 9</span><span>which container?</span></div><div class="prompt" style="margin-bottom:0.05in;">Write <code class="k">vector</code>, <code class="k">map</code>, or <code class="k">set</code>. Use each one at least once.</div><ul class="matchlist"><li><span>The lines of a text file, in order.</span> <span class="verdict-blank" style="min-width:1.1in;"></span></li><li><span>A price for each product name.</span> <span class="verdict-blank" style="min-width:1.1in;"></span></li><li><span>Every <strong>different</strong> word in a book, in alphabetical order.</span> <span class="verdict-blank" style="min-width:1.1in;"></span></li><li><span>The scores from one game. You add to the end, and then sort.</span> <span class="verdict-blank" style="min-width:1.1in;"></span></li><li><span>How many times each word appears in a book.</span> <span class="verdict-blank" style="min-width:1.1in;"></span></li></ul><div style="height:0.08in;"></div><ol class="blanks"><li>A <code class="k">std::unordered_map</code> finds a key faster than a <code class="k">std::map</code>, on average. What do you give up? <span class="answer-rule"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 10</span><span>count the words</span></div><div class="twocol" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);"><pre style="margin:0;"><code>std::vector&lt;std::string&gt; words = {"plum", "fig",
+    "plum", "apple", "fig", "plum"};
+std::map&lt;std::string, int&gt; counts;
+for (const auto&amp; w : words) {
+    counts[w]++;
+}
+for (const auto&amp; [word, n] : counts) {
+    cout &lt;&lt; word &lt;&lt; " " &lt;&lt; n &lt;&lt; " ";
+}</code></pre><div><div class="prompt">What does it print?</div><span class="answer-rule"></span><span class="answer-rule"></span><div class="prompt" style="margin-top:0.08in;">The first time it sees &ldquo;fig&rdquo;, there's no entry for it. Why does <code class="k">counts[w]++</code> still work?</div><span class="answer-rule"></span><span class="answer-rule"></span></div></div><ol class="blanks"><li>Then someone asks <code class="k">if (counts["kiwi"] == 0)</code>. How big is the map before? <span class="blank" style="min-width:0.4in;"></span> And after? <span class="blank" style="min-width:0.4in;"></span> What should they write instead? <span class="answer-rule"></span></li></ol></div>
+    <div class="footer-rule"><span>2143 &middot; Week 12 &middot; due Tue Apr 20</span><span>page 4 of 8</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Templates &amp; the Standard Library</h1><div class="tagline">Review worksheet &mdash; function and class templates, compile time and run time, containers, iterators, algorithms, lambdas, and your own types in containers</div></div></div>
+    <div class="snippet"><div class="snippet-head"><span>Question 11</span><span>where does it point?</span></div><div class="prompt" style="margin-bottom:0.04in;"><code class="k">std::vector&lt;int&gt; v = {4, 8, 15, 16, 23};</code> An <strong>iterator</strong> is a position in a container. <code class="k">*it</code> is the value there. <code class="k">v.end()</code> is one position <strong>past</strong> the last value.</div><table class="trace"><tr><th style="width:1.4in">Expression</th><th style="width:0.8in">Value</th><th>Expression</th><th style="width:0.8in">Value</th></tr><tr><td><code class="k">*v.begin()</code></td><td></td><td><code class="k">v.end() - v.begin()</code></td><td></td></tr><tr><td><code class="k">*(v.begin() + 2)</code></td><td></td><td><code class="k">std::find(v.begin(), v.end(), 16) - v.begin()</code></td><td></td></tr><tr><td><code class="k">*(v.end() - 1)</code></td><td></td><td><code class="k">std::find(v.begin(), v.end(), 99) == v.end()</code></td><td></td></tr></table></div><div class="twocol" style="margin-top:0.08in;"><div class="snippet"><div class="snippet-head"><span>Case D</span><span>it isn't there</span></div><pre style=""><code>auto it = std::find(v.begin(),
+                    v.end(), 99);
+cout &lt;&lt; *it;</code></pre><div class="prompt"><code class="k">v</code> is from Question 11. AddressSanitizer: <code class="k">heap-buffer-overflow</code>. Why? Write the check that's missing.</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div><div class="snippet"><div class="snippet-head"><span>Case E</span><span>it was there</span></div><pre style=""><code>auto it = v.begin();
+v.push_back(42);
+cout &lt;&lt; *it;</code></pre><div class="prompt">AddressSanitizer: <code class="k">heap-use-after-free</code>. What might <code class="k">push_back</code> do to the old array? Fix it.</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div><div class="part-head" style="margin-top:0.12in;"><span class="part-tag">part 4</span><span class="part-title">Algorithms and Lambdas</span><span class="part-note">say what you want, not how to loop</span></div><p class="copy">Most algorithms take two iterators: where to start, and where to stop. A <strong>lambda</strong> is a small function that you write right where you need it: <code class="k">[captures](parameters) { body }</code>.</p><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 12</span><span>one line at a time</span></div><div class="prompt" style="margin-bottom:0.04in;">Start with <code class="k">std::vector&lt;int&gt; v = {5, 2, 9, 4, 7};</code> and run these lines in order. What's the value, or what's in the vector afterward?</div><table class="trace"><tr><th style="width:4.6in">Line</th><th>Result</th></tr><tr><td><code class="k">std::sort(v.begin(), v.end());</code></td><td></td></tr><tr><td><code class="k">std::count_if(v.begin(), v.end(), [](int x) { return x &gt; 4; })</code></td><td></td></tr><tr><td><code class="k">*std::find_if(v.begin(), v.end(), [](int x) { return x &gt; 5; })</code></td><td></td></tr><tr><td><code class="k">std::accumulate(v.begin(), v.end(), 0)</code></td><td></td></tr><tr><td><code class="k">std::sort(v.begin(), v.end(), [](int a, int b) { return a &gt; b; });</code></td><td></td></tr></table></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Case F</span><span>it skips one</span></div><div class="twocol"><pre style="margin:0;"><code>std::vector&lt;int&gt; v = {2, 4, 5, 6};
+for (int i = 0; i &lt; v.size(); i++) {
+    if (v[i] % 2 == 0) {
+        v.erase(v.begin() + i);
+    }
+}</code></pre><div><div class="prompt">This should remove all of the even numbers. What's left? Why? Write one line that does it right, with <code class="k">std::erase_if</code> (C++20).</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div></div>
+    <div class="footer-rule"><span>2143 &middot; Week 12 &middot; due Tue Apr 20</span><span>page 5 of 8</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Templates &amp; the Standard Library</h1><div class="tagline">Review worksheet &mdash; function and class templates, compile time and run time, containers, iterators, algorithms, lambdas, and your own types in containers</div></div></div>
+    <div class="snippet"><div class="snippet-head"><span>Question 13</span><span>what goes in the brackets?</span></div><div class="twocol" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);"><pre style="margin:0;"><code>int limit = 4;
+auto byValue = [limit](int x) { return x &gt; limit; };
+auto byRef = [&amp;limit](int x) { return x &gt; limit; };
+limit = 8;
+cout &lt;&lt; byValue(6) &lt;&lt; " " &lt;&lt; byRef(6);</code></pre><div><div class="prompt">What does it print? (<code class="k">true</code> prints as 1.)</div><span class="answer-rule"></span><div class="prompt" style="margin-top:0.08in;">Why are they different?</div><span class="answer-rule"></span><span class="answer-rule"></span></div></div><ol class="blanks"><li>Write <code class="k">[]</code> instead, and it doesn't compile. Why not? <span class="answer-rule"></span></li><li>A function returns a lambda that uses one of the function's local variables. Which kind of capture is safe, and why? <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div><div class="part-head" style="margin-top:0.12in;"><span class="part-tag">part 5</span><span class="part-title">Your Own Types in Containers</span><span class="part-note">tell the library how to compare</span></div><pre style="margin:0;"><code>struct Book {
+    std::string title;
+    int pages;
+    int year;
+};</code></pre><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 14 &mdash; Write It</span><span>sort, count, find</span></div><div class="prompt" style="margin-bottom:0.05in;">Write all three. Use <code class="k">std::sort</code>, <code class="k">std::count_if</code>, and <code class="k">std::find_if</code>, each with a lambda. Don't write any loops.</div><ul style="font-size:0.8rem;margin:0 0 0.05in;padding-left:0.2in;"><li><code class="k">sortByPages</code>: the longest book goes first. If two books have the same number of pages, they go in alphabetical order by title.</li><li><code class="k">countLong</code>: how many books have at least <code class="k">minPages</code> pages?</li><li><code class="k">findBook</code>: returns a pointer to the book with that title, or <code class="k">nullptr</code>. The vector still owns the book.</li></ul><pre style="margin:0;"><code>void sortByPages(std::vector&lt;Book&gt;&amp; books);
+int countLong(const std::vector&lt;Book&gt;&amp; books, int minPages);
+const Book* findBook(const std::vector&lt;Book&gt;&amp; books, const std::string&amp; title);</code></pre><div class="taskbox" style="margin-top:0.06in;min-height:2.85in;"></div></div>
+    <div class="footer-rule"><span>2143 &middot; Week 12 &middot; due Tue Apr 20</span><span>page 6 of 8</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Templates &amp; the Standard Library</h1><div class="tagline">Review worksheet &mdash; function and class templates, compile time and run time, containers, iterators, algorithms, lambdas, and your own types in containers</div></div></div>
+    <div class="snippet"><div class="snippet-head"><span>Question 15</span><span>check your lambda</span></div><div class="prompt" style="margin-bottom:0.04in;">Use your functions on Dune (412 pages), Emma (474), Holes (233), Ulysses (730), and Atlas (412).</div><ol class="blanks"><li>After <code class="k">sortByPages</code>, the titles are, in order: <span class="blank" style="min-width:3.6in;"></span> </li><li><code class="k">countLong(books, 412)</code> returns <span class="blank" style="min-width:0.4in;"></span> . </li><li><code class="k">std::sort</code> calls your lambda to ask &ldquo;does <code class="k">a</code> have to go before <code class="k">b</code>?&rdquo; What should it return when the two books are exactly the same? <span class="blank" style="min-width:0.6in;"></span> So why is <code class="k">&lt;=</code> a mistake? <span class="answer-rule"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Case G</span><span>a set of books</span></div><div class="twocol"><pre style="margin:0;"><code>std::set&lt;Book&gt; shelf;
+shelf.insert(Book{"Dune", 412, 1965});</code></pre><div><div class="prompt">It doesn't compile. A <code class="k">vector</code> of books was fine. What does a <code class="k">set</code> have to do that a <code class="k">vector</code> doesn't? Write what's missing, so that the books are in order by title.</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div></div><div class="part-head" style="margin-top:0.12in;"><span class="part-tag">part 6</span><span class="part-title">Short Answer</span><span class="part-note">your own words</span></div><ol class="saq" style="gap:0.14in;"><li>What does the compiler do with a template? What does it do differently for <code class="k">Stack&lt;int&gt;</code> and <code class="k">Stack&lt;double&gt;</code>? <span class="answer-rule" style="height:0.22in;"></span><span class="answer-rule" style="height:0.22in;"></span></li><li>Compare templates with virtual functions. When is each one decided, and what does each one need from the types? <span class="answer-rule" style="height:0.22in;"></span><span class="answer-rule" style="height:0.22in;"></span><span class="answer-rule" style="height:0.22in;"></span></li><li>The same <code class="k">std::sort</code> works on a vector of <code class="k">int</code>s and on an array of <code class="k">Book</code>s. How do iterators make that possible? <span class="answer-rule" style="height:0.22in;"></span><span class="answer-rule" style="height:0.22in;"></span></li><li>Why is <code class="k">std::count_if</code> often better than a loop that you write yourself? <span class="answer-rule" style="height:0.22in;"></span></li></ol>
+    <div class="footer-rule"><span>2143 &middot; Week 12 &middot; due Tue Apr 20</span><span>page 7 of 8</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Templates &amp; the Standard Library</h1><div class="tagline">Review worksheet &mdash; function and class templates, compile time and run time, containers, iterators, algorithms, lambdas, and your own types in containers</div></div></div>
+    <div class="part-head"><span class="part-tag">cheat sheet</span><span class="part-title">Templates &amp; the Standard Library</span></div><table class="cheat"><tr><th style="width:1.45in">What</th><th style="width:3.35in">In code</th><th>Remember</th></tr><tr><td>function template</td><td><code class="k">template &lt;typename T&gt; T larger(T a, T b)</code></td><td>the compiler works out <code class="k">T</code> from the arguments</td></tr><tr><td>say <code class="k">T</code> yourself</td><td><code class="k">larger&lt;double&gt;(3, 2.5)</code></td><td>for when the arguments don't agree</td></tr><tr><td>class template</td><td><code class="k">template &lt;typename T&gt; class Stack { ... };</code></td><td>use it as <code class="k">Stack&lt;int&gt;</code></td></tr><tr><td>function outside the class</td><td><code class="k">template &lt;typename T&gt;</code><br><code class="k">T Stack&lt;T&gt;::pop() { ... }</code></td><td>repeat the <code class="k">template</code> line, and keep it in the header</td></tr><tr><td>vector</td><td><code class="k">v.push_back(x);</code>  <code class="k">v[i]</code></td><td>the one to try first</td></tr><tr><td>map</td><td><code class="k">counts[word]++;</code></td><td>sorted by key; <code class="k">[ ]</code> adds a missing key</td></tr><tr><td>is the key there?</td><td><code class="k">counts.count("kiwi")</code>  <code class="k">counts.contains("kiwi")</code></td><td>doesn't add anything (<code class="k">contains</code> is C++20)</td></tr><tr><td>set</td><td><code class="k">s.insert(x);</code></td><td>sorted, with no repeats; needs <code class="k">&lt;</code></td></tr><tr><td>unordered_map</td><td>the same as <code class="k">map</code></td><td>faster on average, but in no order</td></tr><tr><td>loop over a map</td><td><code class="k">for (const auto&amp; [key, value] : counts)</code></td><td>goes in key order</td></tr><tr><td>iterator</td><td><code class="k">auto it = v.begin();</code>  <code class="k">*it</code>  <code class="k">++it</code></td><td><code class="k">end()</code> is past the last value</td></tr><tr><td>find</td><td><code class="k">auto it = std::find(v.begin(), v.end(), x);</code></td><td>check <code class="k">it != v.end()</code> before <code class="k">*it</code></td></tr><tr><td>lambda</td><td><code class="k">[limit](int x) { return x &gt; limit; }</code></td><td><code class="k">[limit]</code> copies, and <code class="k">[&amp;limit]</code> refers</td></tr><tr><td>sort your way</td><td><code class="k">std::sort(b, e, [](const Book&amp; a, const Book&amp; b)</code><br><code class="k">{ return a.year &lt; b.year; });</code></td><td><code class="k">&lt;</code> and never <code class="k">&lt;=</code></td></tr><tr><td>count, find by a rule</td><td><code class="k">std::count_if(b, e, rule)</code>  <code class="k">std::find_if(b, e, rule)</code></td><td>the rule returns a <code class="k">bool</code></td></tr><tr><td>remove by a rule</td><td><code class="k">std::erase_if(v, rule);</code></td><td>C++20; don't erase inside an index loop</td></tr><tr><td>headers</td><td><code class="k">&lt;algorithm&gt;</code>  <code class="k">&lt;numeric&gt;</code>  <code class="k">&lt;map&gt;</code>  <code class="k">&lt;set&gt;</code></td><td><code class="k">accumulate</code> is in <code class="k">&lt;numeric&gt;</code></td></tr></table>
+    <div class="footer-rule"><span>2143 &middot; Week 12 &middot; due Tue Apr 20</span><span>page 8 of 8</span></div>
+  </section>
+
+</div>
