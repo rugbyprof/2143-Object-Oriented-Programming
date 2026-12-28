@@ -1,0 +1,593 @@
+<title>Designing with Objects</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --paper: #f5f6f2;
+    --paper-line: #dfe3da;
+    --ink: #1c211d;
+    --ink-soft: #55605a;
+    --rule: #c7cec4;
+    --accent: #2f6f5e;
+    --accent-soft: #e4ede9;
+    --amber: #9c5a1f;
+    --amber-soft: #f3e6d6;
+    --code-bg: #eceee7;
+    --code-border: #d3d8cd;
+    --shadow: rgba(20, 30, 24, 0.18);
+    --wrap-bg: #e4e6de;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #14181a;
+      --paper-line: #23282a;
+      --ink: #e9ece6;
+      --ink-soft: #a9b3aa;
+      --rule: #3a413b;
+      --accent: #6fc2a8;
+      --accent-soft: #1c2f29;
+      --amber: #e0a25f;
+      --amber-soft: #332417;
+      --code-bg: #1c211f;
+      --code-border: #333b34;
+      --shadow: rgba(0, 0, 0, 0.5);
+      --wrap-bg: #0c0f0d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #14181a;
+    --paper-line: #23282a;
+    --ink: #e9ece6;
+    --ink-soft: #a9b3aa;
+    --rule: #3a413b;
+    --accent: #6fc2a8;
+    --accent-soft: #1c2f29;
+    --amber: #e0a25f;
+    --amber-soft: #332417;
+    --code-bg: #1c211f;
+    --code-border: #333b34;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --wrap-bg: #0c0f0d;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--wrap-bg);
+    color: var(--ink);
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    margin: 0;
+    padding: 2.5rem 1rem 4rem;
+  }
+
+  .wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.25rem;
+  }
+
+  .sheet {
+    width: 8.5in;
+    min-height: 11in;
+    flex: 0 0 auto;
+    background:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px),
+      var(--paper);
+    background-size: 0.25in 0.25in, 0.25in 0.25in, auto;
+    background-position: -1px -1px;
+    box-shadow: 0 12px 32px var(--shadow);
+    padding: 0.42in 0.62in;
+    position: relative;
+  }
+
+  .band {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.1in;
+    margin-bottom: 0.08in;
+  }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    font-family: "Archivo", sans-serif;
+    font-weight: 800;
+    font-size: 1.55rem;
+    letter-spacing: -0.01em;
+    margin: 0.05em 0 0;
+    text-wrap: balance;
+  }
+  .tagline {
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    margin-top: 0.08in;
+  }
+
+  .idbar {
+    display: flex;
+    gap: 1.4em;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.74rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.12in;
+    flex-wrap: wrap;
+  }
+  .idbar span { white-space: nowrap; }
+  .fill {
+    display: inline-block;
+    border-bottom: 1px solid var(--ink-soft);
+    min-width: 1.6in;
+    height: 1.05em;
+  }
+
+  .part-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0.1in 0 0.06in;
+  }
+  .part-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 0.04em 0.5em;
+  }
+  .part-title {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+  }
+  .part-note {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin-left: auto;
+  }
+
+  .copy {
+    font-size: 0.79rem;
+    line-height: 1.42;
+    margin: 0 0 0.08in;
+  }
+
+  ol.blanks {
+    margin: 0;
+    padding-left: 1.3em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.075in;
+  }
+  ol.blanks li {
+    font-size: 0.8rem;
+    line-height: 1.32;
+  }
+  .blank {
+    display: inline-block;
+    border-bottom: 1.3px solid var(--ink);
+    min-width: 1.15in;
+    height: 1em;
+    vertical-align: -0.15em;
+  }
+  code.k {
+    font-family: "JetBrains Mono", monospace;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 3px;
+    padding: 0.02em 0.32em;
+    font-size: 0.85em;
+  }
+
+  .wordbank {
+    margin-top: 0.08in;
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+    padding: 0.06in 0.14in;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.08in 0.3in;
+  }
+  .wordbank strong {
+    color: var(--ink);
+    font-family: "Source Sans 3", sans-serif;
+    font-weight: 600;
+    margin-right: 0.1in;
+  }
+
+  .snippet {
+    border-left: 3px solid var(--amber);
+    background: var(--amber-soft);
+    border-radius: 0 5px 5px 0;
+    padding: 0.06in 0.11in;
+    margin-bottom: 0.045in;
+  }
+  .snippet-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.04in;
+  }
+  pre {
+    margin: 0 0 0.06in;
+    overflow-x: auto;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0.06in 0.1in;
+  }
+  pre, pre code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.6rem;
+    line-height: 1.2;
+    color: var(--ink);
+    white-space: pre;
+  }
+  .prompt {
+    font-size: 0.73rem;
+    line-height: 1.26;
+  }
+  .answer-rule {
+    display: block;
+    border-bottom: 1px solid var(--ink-soft);
+    height: 0.17in;
+    margin-top: 0.03in;
+  }
+
+  .twocol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in;
+  }
+  .twocol .span2 { grid-column: 1 / -1; }
+
+  ol.saq {
+    margin: 0;
+    padding-left: 1.25em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05in;
+  }
+  ol.saq li {
+    font-size: 0.75rem;
+    line-height: 1.22;
+  }
+  ol.saq .answer-rule { margin-top: 0.02in; height: 0.11in; }
+  ol.saq .answer-rule + .answer-rule { margin-top: 0.03in; }
+
+  .diagram {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.62rem;
+    line-height: 1.3;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0.08in 0.14in;
+    margin: 0 0 0.08in;
+    white-space: pre;
+  }
+
+  .matchlist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05in;
+  }
+  .matchlist li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.3in;
+    font-size: 0.78rem;
+  }
+  .matchlist code.k { font-size: 0.82em; }
+  .verdict-blank {
+    display: inline-block;
+    border-bottom: 1.3px solid var(--ink);
+    min-width: 1.3in;
+    height: 1em;
+    flex: 0 0 auto;
+  }
+
+  .taskbox {
+    border: 1px dashed var(--rule);
+    border-radius: 5px;
+    background: var(--code-bg);
+    min-height: 1.9in;
+    padding: 0.08in 0.12in;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.62rem;
+    color: var(--ink-soft);
+    margin: 0 0 0.08in;
+  }
+  .taskbox .hint { font-style: italic; }
+
+  table.trace, table.cheat {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.74rem;
+    margin: 0 0 0.08in;
+  }
+  table.trace th, table.trace td,
+  table.cheat th, table.cheat td {
+    border: 1px solid var(--rule);
+    padding: 0.06in 0.09in;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.trace th, table.cheat th {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .predictgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in;
+    font-size: 0.75rem;
+  }
+  .predictgrid .obj { font-family: "JetBrains Mono", monospace; color: var(--accent); margin-bottom: 0.02in; }
+  .predictgrid dl { margin: 0; }
+  .predictgrid dt { display: inline-block; min-width: 0.6in; color: var(--ink-soft); }
+
+  .footer-rule {
+    position: absolute;
+    bottom: 0.3in;
+    left: 0.62in;
+    right: 0.62in;
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--rule);
+    padding-top: 0.06in;
+  }
+
+  @page { size: letter; margin: 0; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .wrap { gap: 0; align-items: stretch; }
+    .sheet {
+      box-shadow: none;
+      width: 8.5in;
+      min-height: 11in;
+      page-break-after: always;
+    }
+  }
+  @media (max-width: 9in) {
+    .sheet { width: 100%; min-width: 8.5in; }
+  }
+  pre, code, .diagram { font-variant-ligatures: none; }   /* show >= and != as typed */
+  .twocol { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }   /* long code lines must not squeeze the other column */
+  .compact table.cheat { font-size: 0.71rem; }   /* cheat-sheet page: tighter tables */
+  .compact table.cheat th, .compact table.cheat td { padding: 0.04in 0.08in; }
+</style>
+
+
+<div class="wrap">
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Designing with Objects</h1><div class="tagline">Review worksheet &mdash; cohesion and coupling, three SOLID principles, the Adapter, Composite, and Observer patterns, and unit testing</div></div></div>
+    <div class="idbar"><span>Name <span class="fill"></span></span><span>Date <span class="fill" style="min-width:1in;"></span></span><span>GitHub user <span class="fill" style="min-width:1.3in;"></span></span></div><p class="copy">Answer on this sheet <strong>or</strong> in the Markdown template <code class="k">W11-Answers.md</code>. Either way, the template goes into your course repo by <strong>11:59 p.m. Tuesday, April 27</strong>. This sheet covers Tuesday, April 20. There's no quiz on it, but it's part of <strong>Exam 3 (Thursday, April 29)</strong>.</p><div class="part-head"><span class="part-tag">part 1</span><span class="part-title">Cohesion and Coupling</span><span class="part-note">one job each, and few strings attached</span></div><p class="copy"><strong>Cohesion</strong> is how well the parts of one class belong together. You want it <strong>high</strong>: a class with one job. <strong>Coupling</strong> is how much one class depends on the details of another. You want it <strong>low</strong>: a change in one class shouldn't break the others.</p><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 1</span><span>too many jobs</span></div><div class="twocol" style="grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);"><pre style="margin:0;"><code>class GradeBook {
+public:
+    void loadFromFile(const std::string&amp; path);
+    void addScore(const std::string&amp; name, double score);
+    double average() const;
+    std::string toHtml() const;
+    void emailTo(const std::string&amp; address) const;
+private:
+    std::map&lt;std::string, std::vector&lt;double&gt;&gt; scores_;
+    std::string mailServer_;
+};</code></pre><div><div class="prompt">A good test for cohesion: how many different <strong>reasons</strong> could someone have to change this class? List as many as you can.</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div><div style="height:0.08in;"></div><div class="prompt" style="margin-bottom:0.04in;">Split it into smaller classes. Give each one a name, one job, and the functions that move there.</div><table class="trace"><tr><th style="width:1.5in">Class</th><th style="width:2.4in">Its one job</th><th>Functions</th></tr><tr><td style="height:0.3in;"></td><td style="height:0.3in;"></td><td style="height:0.3in;"></td></tr><tr><td style="height:0.3in;"></td><td style="height:0.3in;"></td><td style="height:0.3in;"></td></tr><tr><td style="height:0.3in;"></td><td style="height:0.3in;"></td><td style="height:0.3in;"></td></tr><tr><td style="height:0.3in;"></td><td style="height:0.3in;"></td><td style="height:0.3in;"></td></tr></table><div style="height:0.08in;"></div><ol class="blanks"><li>Which of your classes could you test without a file, a mail server, or the internet? <span class="answer-rule"></span></li><li>A classmate calls a class <code class="k">GradeManager</code>, or <code class="k">Utils</code>. Why is a name like that a warning sign? <span class="answer-rule"></span></li></ol></div>
+    <div class="footer-rule"><span>2143 &middot; Week 13 &middot; due Tue Apr 27</span><span>page 1 of 8</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Designing with Objects</h1><div class="tagline">Review worksheet &mdash; cohesion and coupling, three SOLID principles, the Adapter, Composite, and Observer patterns, and unit testing</div></div></div>
+    <div class="snippet"><div class="snippet-head"><span>Question 2</span><span>how tightly are they tied?</span></div><div class="prompt" style="margin-bottom:0.05in;">Each <code class="k">Alarm</code> makes a sound. Put them in order: 1 is the <strong>loosest</strong> coupling, and 3 is the tightest.</div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.1in;"><div><pre style="margin:0;min-height:1.33in;box-sizing:border-box;"><code>class Alarm {
+public:
+  void ring() {
+    bell_.volts_ = 12;
+    bell_.on_ = true;
+  }
+private:
+  Bell bell_;
+};</code></pre><div class="prompt" style="margin-top:0.05in;">Order: <span class="blank" style="min-width:0.5in;"></span></div></div><div><pre style="margin:0;min-height:1.33in;box-sizing:border-box;"><code>class Alarm {
+public:
+  Alarm(Sound&amp; s)
+    : sound_(s) {}
+  void ring() {
+    sound_.play();
+  }
+private:
+  Sound&amp; sound_;
+};</code></pre><div class="prompt" style="margin-top:0.05in;">Order: <span class="blank" style="min-width:0.5in;"></span></div></div><div><pre style="margin:0;min-height:1.33in;box-sizing:border-box;"><code>class Alarm {
+public:
+  void ring() {
+    bell_.play();
+  }
+private:
+  Bell bell_;
+};</code></pre><div class="prompt" style="margin-top:0.05in;">Order: <span class="blank" style="min-width:0.5in;"></span></div></div></div><ol class="blanks"><li><code class="k">Sound</code> is an abstract class, and <code class="k">Bell</code> is derived from it. For which version could a test check that the alarm rang, without making any noise? How? <span class="answer-rule"></span><span class="answer-rule"></span></li><li>In the first version, what has to be true of <code class="k">Bell</code>'s data? <span class="blank" style="min-width:0.8in;"></span> Which idea from week 1 does that break? <span class="answer-rule"></span></li></ol></div><div class="part-head" style="margin-top:0.12in;"><span class="part-tag">part 2</span><span class="part-title">Three SOLID Principles</span><span class="part-note">S, O, and L</span></div><p class="copy"><strong>S</strong>ingle responsibility: a class has one reason to change. <strong>O</strong>pen/closed: you can add a new kind of thing by adding code, without editing code that works. <strong>L</strong>iskov substitution: a derived object works anywhere that the base class is expected.</p><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 3</span><span>open or closed?</span></div><div class="twocol" style="grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);"><pre style="margin:0;"><code>double shipping(const std::string&amp; kind, double lbs) {
+    if (kind == "ground") return 5 + 0.5 * lbs;
+    if (kind == "air")    return 12 + 2 * lbs;
+    if (kind == "pickup") return 0;
+    return -1;
+}</code></pre><div><div class="prompt">The shop adds &ldquo;drone&rdquo;: $20, no matter what it weighs. What has to be edited here? And what does it do today with a kind that it doesn't know?</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div><div class="prompt" style="margin-top:0.08in;">Write an abstract class, <code class="k">Shipping</code>, and derive <code class="k">Ground</code> and <code class="k">Drone</code> from it. Which W09 pattern is this? <span class="blank" style="min-width:1in;"></span></div><div class="taskbox" style="margin-top:0.06in;min-height:1.75in;"></div></div>
+    <div class="footer-rule"><span>2143 &middot; Week 13 &middot; due Tue Apr 27</span><span>page 2 of 8</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Designing with Objects</h1><div class="tagline">Review worksheet &mdash; cohesion and coupling, three SOLID principles, the Adapter, Composite, and Observer patterns, and unit testing</div></div></div>
+    <div class="snippet"><div class="snippet-head"><span>Question 4</span><span>can it take the place of its base class?</span></div><div class="twocol" style="grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);"><pre style="margin:0;"><code>class Playlist {
+public:
+    virtual ~Playlist() = default;
+    // Adds the song to the end.
+    virtual void add(const Song&amp; song);
+    int size() const;
+    ...
+};</code></pre><pre style="margin:0;"><code>class LockedPlaylist : public Playlist {
+public:
+    void add(const Song&amp; song) override {
+        throw std::logic_error("locked");
+    }
+};
+
+void addTwo(Playlist&amp; p, const Song&amp; a, const Song&amp; b) {
+    p.add(a);
+    p.add(b);   // p.size() should be 2 larger now
+}</code></pre></div><ol class="blanks"><li>It compiles, and <code class="k">override</code> is right. So what goes wrong when you call <code class="k">addTwo</code> with a <code class="k">LockedPlaylist</code>? Which principle is broken? <span class="answer-rule"></span><span class="answer-rule"></span></li><li>A classmate says, &ldquo;Then <code class="k">addTwo</code> should check whether the playlist is locked first.&rdquo; Why is that a poor fix? <span class="answer-rule"></span></li><li>Suggest a better design. Hint: which functions does <strong>every</strong> playlist really have? <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 5</span><span>which principle?</span></div><div class="prompt" style="margin-bottom:0.05in;">Which one is broken? Write <strong>S</strong>, <strong>O</strong>, or <strong>L</strong>.</div><ul class="matchlist"><li><span>A <code class="k">Player</code> class moves the player, draws the player, and saves the game to a file.</span> <span class="verdict-blank" style="min-width:0.6in;"></span></li><li><span>Every new monster means another <code class="k">case</code> in four different <code class="k">switch</code> statements.</span> <span class="verdict-blank" style="min-width:0.6in;"></span></li><li><span><code class="k">Penguin</code> is derived from <code class="k">Bird</code>, and its <code class="k">fly()</code> throws an exception.</span> <span class="verdict-blank" style="min-width:0.6in;"></span></li><li><span>To change the color of the invoice, you have to edit the class that computes the tax.</span> <span class="verdict-blank" style="min-width:0.6in;"></span></li><li><span><code class="k">FreeAccount</code> overrides <code class="k">withdraw</code> so that it does nothing, and doesn't tell the caller.</span> <span class="verdict-blank" style="min-width:0.6in;"></span></li></ul></div><div class="part-head" style="margin-top:0.12in;"><span class="part-tag">part 3</span><span class="part-title">Adapter</span><span class="part-note">make it fit</span></div><p class="copy">You have a class that does what you need, but its functions have the wrong names, types, or units, and you can't change it. An <strong>adapter</strong> has the interface that you want. Inside, it calls the class that you have.</p><div class="twocol"><pre style="margin:0;"><code>class Thermometer {          // what your program uses
+public:
+    virtual ~Thermometer() = default;
+    virtual double celsius() const = 0;
+};</code></pre><pre style="margin:0;"><code>class OldSensor {            // from a library
+public:
+    // tenths of a degree F: 725 means 72.5
+    int tenthsF() const;
+    ...
+};</code></pre></div>
+    <div class="footer-rule"><span>2143 &middot; Week 13 &middot; due Tue Apr 27</span><span>page 3 of 8</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Designing with Objects</h1><div class="tagline">Review worksheet &mdash; cohesion and coupling, three SOLID principles, the Adapter, Composite, and Observer patterns, and unit testing</div></div></div>
+    <div class="snippet"><div class="snippet-head"><span>Question 6 &mdash; Write It</span><span>SensorAdapter</span></div><div class="prompt" style="margin-bottom:0.04in;">Write <code class="k">SensorAdapter</code>, so that an <code class="k">OldSensor</code> can be used anywhere that a <code class="k">Thermometer</code> is expected. Celsius is (F &minus; 32) &times; 5 / 9. The adapter doesn't own the sensor. Watch out for integer division.</div><div class="taskbox" style="min-height:2.7in;"></div><ol class="blanks"><li>The sensor's <code class="k">tenthsF()</code> returns 500. What does your <code class="k">celsius()</code> return? <span class="blank" style="min-width:0.5in;"></span> For 320? <span class="blank" style="min-width:0.5in;"></span> </li><li>Which class does the adapter inherit from, and which one does it have? <span class="blank" style="min-width:2.4in;"></span> </li><li>You could just add a <code class="k">celsius</code> function to <code class="k">OldSensor</code>. Give two reasons why you might not be able to, or want to. <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div><div class="part-head" style="margin-top:0.12in;"><span class="part-tag">part 4</span><span class="part-title">Composite</span><span class="part-note">a group that acts like one thing</span></div><p class="copy">A gift can be a toy, or a box. A box holds gifts, and some of those can be boxes too. With the <strong>Composite</strong> pattern, a box <strong>is a</strong> gift, and it <strong>has</strong> gifts. So the rest of the program can treat them the same way.</p><div class="twocol" style="align-items:stretch;"><pre style="margin:0;"><code>class Gift {
+public:
+    virtual ~Gift() = default;
+    virtual double price() const = 0;
+    virtual int count() const = 0;   // how many toys?
+};</code></pre><pre style="margin:0;"><code>class Toy : public Gift {
+public:
+    explicit Toy(double price) : price_(price) {}
+    double price() const override { return price_; }
+    int count() const override { return 1; }
+private:
+    double price_;
+};</code></pre></div>
+    <div class="footer-rule"><span>2143 &middot; Week 13 &middot; due Tue Apr 27</span><span>page 4 of 8</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Designing with Objects</h1><div class="tagline">Review worksheet &mdash; cohesion and coupling, three SOLID principles, the Adapter, Composite, and Observer patterns, and unit testing</div></div></div>
+    <div class="snippet"><div class="snippet-head"><span>Question 7 &mdash; Write It</span><span>Box</span></div><div class="twocol"><pre style="margin:0;"><code>class Box : public Gift {
+public:
+    void add(std::unique_ptr&lt;Gift&gt; gift);
+    double price() const override;
+    int count() const override;
+private:
+    std::vector&lt;std::unique_ptr&lt;Gift&gt;&gt; gifts_;
+};</code></pre><div><div class="prompt">Write <code class="k">price</code> and <code class="k">count</code>. The box itself costs $1, plus the price of everything in it. A box isn't a toy, so it doesn't add to the count. You don't have to write <code class="k">add</code>.</div></div></div><div class="taskbox" style="margin-top:0.06in;min-height:1.7in;"></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 8</span><span>boxes in boxes</span></div><div class="twocol"><pre style="margin:0;"><code>auto small = std::make_unique&lt;Box&gt;();
+small-&gt;add(std::make_unique&lt;Toy&gt;(8));
+small-&gt;add(std::make_unique&lt;Toy&gt;(3));
+
+Box big;
+big.add(std::make_unique&lt;Toy&gt;(5));
+big.add(std::move(small));
+big.add(std::make_unique&lt;Box&gt;());
+cout &lt;&lt; big.price() &lt;&lt; " " &lt;&lt; big.count();</code></pre><div><div class="prompt">Draw the tree of objects. Then write what it prints: <span class="blank" style="min-width:1in;"></span></div><div class="taskbox" style="min-height:1.3in;"></div></div></div><div style="height:0.08in;"></div><ol class="blanks"><li>Does <code class="k">Box::price</code> ever ask whether a gift is a toy or a box? How does it get the right price for each one? <span class="answer-rule"></span></li><li>How many times is <code class="k">Box::price</code> called in all? <span class="blank" style="min-width:0.4in;"></span> What makes the recursion stop? <span class="answer-rule"></span></li><li>Why can't one toy be in two boxes at once? <span class="answer-rule"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 9</span><span>draw it</span></div><div class="prompt" style="margin-bottom:0.04in;">Draw the UML diagram for <code class="k">Gift</code>, <code class="k">Toy</code>, and <code class="k">Box</code>. Write {abstract} after the name of an abstract class. There are <strong>two</strong> lines between <code class="k">Box</code> and <code class="k">Gift</code>.</div><div class="taskbox" style="min-height:1.35in;"></div></div>
+    <div class="footer-rule"><span>2143 &middot; Week 13 &middot; due Tue Apr 27</span><span>page 5 of 8</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Designing with Objects</h1><div class="tagline">Review worksheet &mdash; cohesion and coupling, three SOLID principles, the Adapter, Composite, and Observer patterns, and unit testing</div></div></div>
+    <div class="part-head"><span class="part-tag">part 5</span><span class="part-title">Observer</span><span class="part-note">tell me when it happens</span></div><p class="copy">An auction needs to tell other objects about each new bid. But it shouldn't have to know what they are. With the <strong>Observer</strong> pattern, it keeps a list of listeners, and calls the same function on each one.</p><div class="twocol" style="align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);"><pre style="margin:0;"><code>class BidListener {
+public:
+    virtual ~BidListener() = default;
+    virtual void onBid(int amount) = 0;
+};
+class Screen : public BidListener {
+public:
+    void onBid(int amount) override {
+        cout &lt;&lt; "$" &lt;&lt; amount &lt;&lt; " ";
+    }
+};</code></pre><pre style="margin:0;"><code>class Auction {
+public:
+    void watch(BidListener* l) { listeners_.push_back(l); }
+    void bid(int amount) {
+        if (amount &lt;= high_) return;
+        high_ = amount;
+        for (BidListener* l : listeners_) l-&gt;onBid(amount);
+    }
+private:
+    int high_ = 0;
+    std::vector&lt;BidListener*&gt; listeners_;   // doesn't own them
+};</code></pre></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 10 &mdash; Write It</span><span>BidCounter</span></div><div class="prompt" style="margin-bottom:0.04in;">Write <code class="k">BidCounter</code>, a listener that counts the bids it hears about. It has a function, <code class="k">count</code>, that returns how many.</div><div class="taskbox" style="min-height:1.75in;"></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 11</span><span>predict</span></div><div class="twocol"><pre style="margin:0;"><code>Auction a;
+Screen screen;
+BidCounter counter;
+a.watch(&amp;screen);
+a.bid(10);
+a.watch(&amp;counter);
+a.bid(25);
+a.bid(20);
+a.bid(40);
+cout &lt;&lt; counter.count();</code></pre><div><div class="prompt">What does it print?</div><span class="answer-rule"></span><div class="prompt" style="margin-top:0.08in;">Which bids did the counter miss, and why?</div><span class="answer-rule"></span><span class="answer-rule"></span><div class="prompt" style="margin-top:0.08in;">What would you change in <code class="k">Auction</code> to add a listener that sends a text message?</div><span class="answer-rule"></span></div></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Case A</span><span>it left early</span></div><div class="twocol"><pre style="margin:0;"><code>Auction a;
+{
+    BidCounter counter;
+    a.watch(&amp;counter);
+}
+a.bid(10);</code></pre><div><div class="prompt">AddressSanitizer: <code class="k">stack-use-after-scope</code>. What does the auction still have? What function could you add to <code class="k">Auction</code> so that this can be avoided?</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div></div>
+    <div class="footer-rule"><span>2143 &middot; Week 13 &middot; due Tue Apr 27</span><span>page 6 of 8</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Designing with Objects</h1><div class="tagline">Review worksheet &mdash; cohesion and coupling, three SOLID principles, the Adapter, Composite, and Observer patterns, and unit testing</div></div></div>
+    <div class="part-head"><span class="part-tag">part 6</span><span class="part-title">Unit Testing</span><span class="part-note">small, quick, and automatic</span></div><p class="copy">A <strong>unit test</strong> checks one small piece by itself, with an answer that you worked out by hand. <code class="k">check(what, actual, expected)</code> prints FAIL if the last two are different.</p><div class="snippet"><div class="snippet-head"><span>Question 12</span><span>which tests find it?</span></div><div class="twocol"><pre style="margin:0;"><code>// 90 and up is an A, 80 and up is a B, ...
+char letter(int score) {
+    if (score &gt; 90) return 'A';
+    if (score &gt;= 80) return 'B';
+    if (score &gt;= 70) return 'C';
+    if (score &gt;= 60) return 'D';
+    return 'F';
+}</code></pre><div><div class="prompt">Find the bug: <span class="blank" style="min-width:1.6in;"></span></div><div class="prompt" style="margin-top:0.08in;">Which of these tests would find it? <span class="blank" style="min-width:0.8in;"></span></div><pre style="margin:0;"><code>1. check("95", letter(95), 'A');
+2. check("85", letter(85), 'B');
+3. check("90", letter(90), 'A');
+4. check("0",  letter(0),  'F');</code></pre></div></div><ol class="blanks"><li>Values at the edge of a rule are the best ones to test. Which other scores would you test? Name four. <span class="answer-rule"></span></li><li>All of your tests pass. Does that prove that <code class="k">letter</code> is right? Why or why not? <span class="answer-rule"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 13 &mdash; Write It</span><span>tests for Box</span></div><div class="prompt" style="margin-bottom:0.04in;">Write four <code class="k">check</code> lines for <code class="k">Box</code>. Include an empty box, and a box inside a box. Work out each answer by hand first.</div><div class="taskbox" style="min-height:1.7in;"></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 14</span><span>hard to test</span></div><div class="twocol"><pre style="margin:0;"><code>std::string greeting() {
+    std::time_t now = std::time(nullptr);
+    int hour = std::localtime(&amp;now)-&gt;tm_hour;
+    return hour &lt; 12 ? "Good morning"
+                     : "Good afternoon";
+}</code></pre><div><div class="prompt">Why can't you write a good test for this? Fix it: change <code class="k">greeting</code> so that it takes a <code class="k">const Clock&amp;</code>, and write the abstract class <code class="k">Clock</code> and a <code class="k">FakeClock</code> for the tests. P02 did the same thing with its dice.</div></div></div><div class="taskbox" style="margin-top:0.06in;min-height:2.05in;"></div></div>
+    <div class="footer-rule"><span>2143 &middot; Week 13 &middot; due Tue Apr 27</span><span>page 7 of 8</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Designing with Objects</h1><div class="tagline">Review worksheet &mdash; cohesion and coupling, three SOLID principles, the Adapter, Composite, and Observer patterns, and unit testing</div></div></div>
+    <div class="part-head"><span class="part-tag">part 7</span><span class="part-title">Putting It Together</span><span class="part-note">name the pattern</span></div><div class="snippet"><div class="snippet-head"><span>Question 15</span><span>which pattern?</span></div><div class="prompt" style="margin-bottom:0.05in;">Write <strong>Strategy</strong>, <strong>Factory</strong>, <strong>Adapter</strong>, <strong>Composite</strong>, or <strong>Observer</strong>. Use each one at least once.</div><ul class="matchlist"><li><span>A folder holds files and other folders, and you can ask any of them for its size.</span> <span class="verdict-blank" style="min-width:1.1in;"></span></li><li><span>When the score changes, the scoreboard, the sound, and the save file all have to know.</span> <span class="verdict-blank" style="min-width:1.1in;"></span></li><li><span>A library gives you distances in miles, but your interface needs kilometers.</span> <span class="verdict-blank" style="min-width:1.1in;"></span></li><li><span>The user picks how the computer plays: easy, normal, or hard. They can change it at any time.</span> <span class="verdict-blank" style="min-width:1.1in;"></span></li><li><span>A level file says &ldquo;goblin&rdquo; or &ldquo;dragon,&rdquo; and the game needs the right object.</span> <span class="verdict-blank" style="min-width:1.1in;"></span></li><li><span>A menu item can be a dish, or another menu.</span> <span class="verdict-blank" style="min-width:1.1in;"></span></li></ul><div style="height:0.08in;"></div><ol class="blanks"><li>Adapter and Strategy both have a class that holds another object. What's the difference in <strong>why</strong> they do it? <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div><div class="part-head" style="margin-top:0.12in;"><span class="part-tag">part 8</span><span class="part-title">Short Answer</span><span class="part-note">your own words</span></div><ol class="saq" style="gap:0.12in;"><li>Explain high cohesion and low coupling to a classmate. Why do they make a program easier to change? <span class="answer-rule" style="height:0.21in;"></span><span class="answer-rule" style="height:0.21in;"></span></li><li>How do abstract classes help with the open/closed principle? Use one example from this sheet. <span class="answer-rule" style="height:0.21in;"></span><span class="answer-rule" style="height:0.21in;"></span></li><li>Does every program need these patterns? When would you leave one out? <span class="answer-rule" style="height:0.21in;"></span></li></ol><div class="part-head" style="margin-top:0.14in;"><span class="part-tag">cheat sheet</span><span class="part-title">Designing with Objects</span></div><table class="cheat"><tr><th style="width:1.5in">Idea</th><th style="width:2.75in">In a few words</th><th>Look for</th></tr><tr><td>high cohesion</td><td>one class, one job</td><td>a name like <code class="k">Manager</code> or <code class="k">Utils</code> is a warning</td></tr><tr><td>low coupling</td><td>depend on an interface, and not on details</td><td>can you swap a part, or test it alone?</td></tr><tr><td>single responsibility</td><td>one reason to change</td><td>loads, computes, and prints: that's three</td></tr><tr><td>open/closed</td><td>add a class, and leave the old code alone</td><td>a chain of <code class="k">if</code>s that keeps getting longer</td></tr><tr><td>Liskov substitution</td><td>a derived object keeps the base class's promises</td><td>an override that throws, or does nothing</td></tr><tr><td>Adapter</td><td>is what you want, and has what you have</td><td>converts names, types, or units</td></tr><tr><td>Composite</td><td>is a gift, and has gifts</td><td>a vector of its own base class</td></tr><tr><td>Observer</td><td>keeps a list, and tells everyone on it</td><td>listeners have to live long enough</td></tr><tr><td>unit test</td><td>one small piece, with a known answer</td><td>edges, empty, and one</td></tr><tr><td>inject it</td><td>pass in the clock, the dice, or the screen</td><td>then a test can pass in a fake one</td></tr></table>
+    <div class="footer-rule"><span>2143 &middot; Week 13 &middot; due Tue Apr 27</span><span>page 8 of 8</span></div>
+  </section>
+
+</div>
