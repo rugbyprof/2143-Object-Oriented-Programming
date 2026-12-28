@@ -20,7 +20,9 @@
 | Yes | [Q07](./Q07/) | Object Relationships & UML | Seventh quiz, from Worksheet 07 | Apr 1st @ 1:50 PM | 94 |
 | Yes | [W08](./W08/) | Inheritance | Is-a and has-a, base and derived classes, constructor chaining, overriding, virtual functions, and virtual destructors | Apr 6th @ 11:59 PM | 99 |
 | Yes | [Q08](./Q08/) | Inheritance | Eighth quiz, from Worksheet 08 | Apr 8th @ 1:50 PM | 101 |
+| Yes | [W09](./W09/) | Polymorphism | Abstract classes, pure virtual functions, object slicing, containers of base pointers, and the Strategy and Factory patterns | Apr 13th @ 11:59 PM | 106 |
 | Yes | [P02](./P02/) | Party Battle — Heroes, Monsters, and Polymorphism | A four-level character hierarchy (abstract bases, virtual and pure virtual functions, overriding that extends the base), teams that own their members, and a Battle class graded by seeded, reproducible battle logs | Apr 15th @ 11:59 PM | 108 |
+| Yes | [Q09](./Q09/) | Polymorphism | Ninth quiz, from Worksheet 09 | Apr 15th @ 1:50 PM | 108 |
 | Yes | [P03](./P03/) | Image Tool, Part 2 — Filters, Templates, and Kernels | Filter class hierarchy and polymorphic pipeline, a Matrix<T> class template, convolution kernels and Sobel edge detection; Strategy, Template Method, Adapter, Composite, and Factory patterns; unit tests | May 6th @ 11:59 PM | 129 |
 
-<sup>Last Updated: 2026-12-28 (Mon @ 14:44)</sup>
+<sup>Last Updated: 2026-12-28 (Mon @ 15:07)</sup>

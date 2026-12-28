@@ -1,0 +1,561 @@
+<title>Polymorphism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --paper: #f5f6f2;
+    --paper-line: #dfe3da;
+    --ink: #1c211d;
+    --ink-soft: #55605a;
+    --rule: #c7cec4;
+    --accent: #2f6f5e;
+    --accent-soft: #e4ede9;
+    --amber: #9c5a1f;
+    --amber-soft: #f3e6d6;
+    --code-bg: #eceee7;
+    --code-border: #d3d8cd;
+    --shadow: rgba(20, 30, 24, 0.18);
+    --wrap-bg: #e4e6de;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #14181a;
+      --paper-line: #23282a;
+      --ink: #e9ece6;
+      --ink-soft: #a9b3aa;
+      --rule: #3a413b;
+      --accent: #6fc2a8;
+      --accent-soft: #1c2f29;
+      --amber: #e0a25f;
+      --amber-soft: #332417;
+      --code-bg: #1c211f;
+      --code-border: #333b34;
+      --shadow: rgba(0, 0, 0, 0.5);
+      --wrap-bg: #0c0f0d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #14181a;
+    --paper-line: #23282a;
+    --ink: #e9ece6;
+    --ink-soft: #a9b3aa;
+    --rule: #3a413b;
+    --accent: #6fc2a8;
+    --accent-soft: #1c2f29;
+    --amber: #e0a25f;
+    --amber-soft: #332417;
+    --code-bg: #1c211f;
+    --code-border: #333b34;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --wrap-bg: #0c0f0d;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--wrap-bg);
+    color: var(--ink);
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    margin: 0;
+    padding: 2.5rem 1rem 4rem;
+  }
+
+  .wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.25rem;
+  }
+
+  .sheet {
+    width: 8.5in;
+    min-height: 11in;
+    flex: 0 0 auto;
+    background:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px),
+      var(--paper);
+    background-size: 0.25in 0.25in, 0.25in 0.25in, auto;
+    background-position: -1px -1px;
+    box-shadow: 0 12px 32px var(--shadow);
+    padding: 0.42in 0.62in;
+    position: relative;
+  }
+
+  .band {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.1in;
+    margin-bottom: 0.08in;
+  }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    font-family: "Archivo", sans-serif;
+    font-weight: 800;
+    font-size: 1.55rem;
+    letter-spacing: -0.01em;
+    margin: 0.05em 0 0;
+    text-wrap: balance;
+  }
+  .tagline {
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    margin-top: 0.08in;
+  }
+
+  .idbar {
+    display: flex;
+    gap: 1.4em;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.74rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.12in;
+    flex-wrap: wrap;
+  }
+  .idbar span { white-space: nowrap; }
+  .fill {
+    display: inline-block;
+    border-bottom: 1px solid var(--ink-soft);
+    min-width: 1.6in;
+    height: 1.05em;
+  }
+
+  .part-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0.1in 0 0.06in;
+  }
+  .part-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 0.04em 0.5em;
+  }
+  .part-title {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+  }
+  .part-note {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin-left: auto;
+  }
+
+  .copy {
+    font-size: 0.79rem;
+    line-height: 1.42;
+    margin: 0 0 0.08in;
+  }
+
+  ol.blanks {
+    margin: 0;
+    padding-left: 1.3em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.075in;
+  }
+  ol.blanks li {
+    font-size: 0.8rem;
+    line-height: 1.32;
+  }
+  .blank {
+    display: inline-block;
+    border-bottom: 1.3px solid var(--ink);
+    min-width: 1.15in;
+    height: 1em;
+    vertical-align: -0.15em;
+  }
+  code.k {
+    font-family: "JetBrains Mono", monospace;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 3px;
+    padding: 0.02em 0.32em;
+    font-size: 0.85em;
+  }
+
+  .wordbank {
+    margin-top: 0.08in;
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+    padding: 0.06in 0.14in;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.08in 0.3in;
+  }
+  .wordbank strong {
+    color: var(--ink);
+    font-family: "Source Sans 3", sans-serif;
+    font-weight: 600;
+    margin-right: 0.1in;
+  }
+
+  .snippet {
+    border-left: 3px solid var(--amber);
+    background: var(--amber-soft);
+    border-radius: 0 5px 5px 0;
+    padding: 0.06in 0.11in;
+    margin-bottom: 0.045in;
+  }
+  .snippet-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.04in;
+  }
+  pre {
+    margin: 0 0 0.06in;
+    overflow-x: auto;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0.06in 0.1in;
+  }
+  pre, pre code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.6rem;
+    line-height: 1.2;
+    color: var(--ink);
+    white-space: pre;
+  }
+  .prompt {
+    font-size: 0.73rem;
+    line-height: 1.26;
+  }
+  .answer-rule {
+    display: block;
+    border-bottom: 1px solid var(--ink-soft);
+    height: 0.17in;
+    margin-top: 0.03in;
+  }
+
+  .twocol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in;
+  }
+  .twocol .span2 { grid-column: 1 / -1; }
+
+  ol.saq {
+    margin: 0;
+    padding-left: 1.25em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05in;
+  }
+  ol.saq li {
+    font-size: 0.75rem;
+    line-height: 1.22;
+  }
+  ol.saq .answer-rule { margin-top: 0.02in; height: 0.11in; }
+  ol.saq .answer-rule + .answer-rule { margin-top: 0.03in; }
+
+  .diagram {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.62rem;
+    line-height: 1.3;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0.08in 0.14in;
+    margin: 0 0 0.08in;
+    white-space: pre;
+  }
+
+  .matchlist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05in;
+  }
+  .matchlist li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.3in;
+    font-size: 0.78rem;
+  }
+  .matchlist code.k { font-size: 0.82em; }
+  .verdict-blank {
+    display: inline-block;
+    border-bottom: 1.3px solid var(--ink);
+    min-width: 1.3in;
+    height: 1em;
+    flex: 0 0 auto;
+  }
+
+  .taskbox {
+    border: 1px dashed var(--rule);
+    border-radius: 5px;
+    background: var(--code-bg);
+    min-height: 1.9in;
+    padding: 0.08in 0.12in;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.62rem;
+    color: var(--ink-soft);
+    margin: 0 0 0.08in;
+  }
+  .taskbox .hint { font-style: italic; }
+
+  table.trace, table.cheat {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.74rem;
+    margin: 0 0 0.08in;
+  }
+  table.trace th, table.trace td,
+  table.cheat th, table.cheat td {
+    border: 1px solid var(--rule);
+    padding: 0.06in 0.09in;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.trace th, table.cheat th {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .predictgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in;
+    font-size: 0.75rem;
+  }
+  .predictgrid .obj { font-family: "JetBrains Mono", monospace; color: var(--accent); margin-bottom: 0.02in; }
+  .predictgrid dl { margin: 0; }
+  .predictgrid dt { display: inline-block; min-width: 0.6in; color: var(--ink-soft); }
+
+  .footer-rule {
+    position: absolute;
+    bottom: 0.3in;
+    left: 0.62in;
+    right: 0.62in;
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--rule);
+    padding-top: 0.06in;
+  }
+
+  @page { size: letter; margin: 0; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .wrap { gap: 0; align-items: stretch; }
+    .sheet {
+      box-shadow: none;
+      width: 8.5in;
+      min-height: 11in;
+      page-break-after: always;
+    }
+  }
+  @media (max-width: 9in) {
+    .sheet { width: 100%; min-width: 8.5in; }
+  }
+  pre, code, .diagram { font-variant-ligatures: none; }   /* show >= and != as typed */
+  .twocol { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }   /* long code lines must not squeeze the other column */
+  .compact table.cheat { font-size: 0.71rem; }   /* cheat-sheet page: tighter tables */
+  .compact table.cheat th, .compact table.cheat td { padding: 0.04in 0.08in; }
+</style>
+
+
+<div class="wrap">
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Polymorphism</h1><div class="tagline">Review worksheet &mdash; abstract classes, pure virtual functions, object slicing, containers of base pointers, and the Strategy and Factory patterns</div></div></div>
+    <div class="idbar"><span>Name <span class="fill"></span></span><span>Date <span class="fill" style="min-width:1in;"></span></span><span>GitHub user <span class="fill" style="min-width:1.3in;"></span></span></div><p class="copy">Answer on this sheet <strong>or</strong> in the Markdown template <code class="k">W09-Answers.md</code>. Either way, the template goes into your course repo by <strong>11:59 p.m. Tuesday, April 13</strong>. This sheet covers week 11 (Tuesday, April 6 and Thursday, April 8), and <strong>Quiz 9 (Thursday, April 15)</strong> is drawn from it. P02 is due that Thursday too, and it uses many of the same ideas.</p><div class="part-head"><span class="part-tag">part 1</span><span class="part-title">Abstract Classes</span><span class="part-note">a promise with no code</span></div><p class="copy">A <strong>pure virtual</strong> function ends in <code class="k">= 0</code>. The base class says what every derived class must be able to do, but not how. A class with at least one pure virtual function is <strong>abstract</strong>: you can't create an object of it. A class whose functions are all pure virtual, with no data, is often called an <strong>interface</strong>.</p><div class="twocol"><pre style="margin:0;"><code>class Shape {
+public:
+    virtual ~Shape() = default;
+    virtual double area() const = 0;
+    virtual std::string name() const = 0;
+    void print() const {
+        cout &lt;&lt; name() &lt;&lt; " " &lt;&lt; area() &lt;&lt; " ";
+    }
+};</code></pre><pre style="margin:0;"><code>class Square : public Shape {
+public:
+    explicit Square(double side) : side_(side) {}
+    double area() const override {
+        return side_ * side_;
+    }
+    std::string name() const override {
+        return "square";
+    }
+private:
+    double side_;
+};</code></pre></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 1</span><span>does it compile?</span></div><div class="prompt" style="margin-bottom:0.05in;"><code class="k">Square</code> is above. <code class="k">Blob</code> is derived from <code class="k">Shape</code>, and overrides only <code class="k">area</code>. Write y or n.</div><div class="twocol"><ul class="matchlist"><li><span><code class="k">Shape s;</code></span> <span class="verdict-blank" style="min-width:0.6in;"></span></li><li><span><code class="k">Square q(3);</code></span> <span class="verdict-blank" style="min-width:0.6in;"></span></li><li><span><code class="k">Blob b;</code></span> <span class="verdict-blank" style="min-width:0.6in;"></span></li></ul><ul class="matchlist"><li><span><code class="k">Shape&amp; r = q;</code></span> <span class="verdict-blank" style="min-width:0.6in;"></span></li><li><span><code class="k">Shape copy = q;</code></span> <span class="verdict-blank" style="min-width:0.6in;"></span></li><li><span><code class="k">std::unique_ptr&lt;Shape&gt; p =</code><br><code class="k">std::make_unique&lt;Square&gt;(3);</code></span> <span class="verdict-blank" style="min-width:0.6in;"></span></li></ul></div><div style="height:0.08in;"></div><ol class="blanks"><li>You can't create a <code class="k">Shape</code>, but you can have a <code class="k">Shape&amp;</code> or a <code class="k">Shape*</code>. What does each one really refer to? <span class="answer-rule"></span></li><li><code class="k">print</code> isn't virtual, and <code class="k">Shape</code> doesn't know any areas. What does <code class="k">q.print();</code> print? <span class="blank" style="min-width:0.9in;"></span> How does it get the right name and area? <span class="answer-rule"></span><span class="answer-rule"></span></li><li>A classmate writes <code class="k">virtual double area() const { return 0; }</code> in <code class="k">Shape</code>, and removes the <code class="k">= 0</code>. What mistake will the compiler no longer catch? <span class="answer-rule"></span></li></ol></div>
+    <div class="footer-rule"><span>2143 &middot; Week 11 &middot; due Tue Apr 13</span><span>page 1 of 8</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Polymorphism</h1><div class="tagline">Review worksheet &mdash; abstract classes, pure virtual functions, object slicing, containers of base pointers, and the Strategy and Factory patterns</div></div></div>
+    <div class="snippet"><div class="snippet-head"><span>Question 2 &mdash; Write It</span><span>a new shape</span></div><div class="prompt" style="margin-bottom:0.04in;">Write <code class="k">Rectangle</code>, derived from <code class="k">Shape</code>, with a width and a height. Put the bodies inside the class. Its name is <code class="k">"rectangle"</code>.</div><div class="taskbox" style="min-height:2.9in;"></div><ol class="blanks"><li>In W08, a <code class="k">Square</code> derived from a <code class="k">Rectangle</code> with setters caused trouble. Here both are derived from <code class="k">Shape</code>. Why is that better? <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Case A</span><span>which function is missing?</span></div><div class="twocol"><pre style="margin:0;"><code>class Disk : public Shape {
+public:
+    explicit Disk(double radius);
+    double area() { return 3.14159 * r_ * r_; }
+    std::string name() const override {
+        return "disk";
+    }
+private:
+    double r_;
+};
+
+Disk d(1);   // error</code></pre><div><div class="prompt">clang: <code class="k">variable type 'Disk' is an abstract class</code>, and then <code class="k">unimplemented pure virtual method 'area' in 'Disk'</code>. But <code class="k">area</code> is right there! What's wrong with it? Which word would give you a clearer message?</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 3</span><span>why bother?</span></div><ol class="blanks"><li>Someone adds a <code class="k">Triangle</code> to a program that uses <code class="k">Shape</code> everywhere. Does <code class="k">Shape::print</code> have to change? <span class="blank" style="min-width:0.4in;"></span> Does it have to be compiled again? <span class="blank" style="min-width:0.4in;"></span> Why? <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div>
+    <div class="footer-rule"><span>2143 &middot; Week 11 &middot; due Tue Apr 13</span><span>page 2 of 8</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Polymorphism</h1><div class="tagline">Review worksheet &mdash; abstract classes, pure virtual functions, object slicing, containers of base pointers, and the Strategy and Factory patterns</div></div></div>
+    <div class="part-head"><span class="part-tag">part 2</span><span class="part-title">Slicing and Containers</span><span class="part-note">keep the object whole</span></div><p class="copy">A <code class="k">Pet</code> variable has room for a <code class="k">Pet</code>, and nothing more. If you copy a <code class="k">Dog</code> into one, only the <code class="k">Pet</code> part is copied. This is <strong>slicing</strong>. A reference or a pointer doesn't copy anything, so the object stays whole.</p><div class="snippet"><div class="snippet-head"><span>Question 4</span><span>whole or sliced?</span></div><div class="twocol"><pre style="margin:0;"><code>class Pet {
+public:
+    virtual ~Pet() = default;
+    virtual std::string sound() const {
+        return "...";
+    }
+};
+class Dog : public Pet {
+public:
+    explicit Dog(const std::string&amp; name);
+    std::string sound() const override {
+        return name_ + ": woof";
+    }
+private:
+    std::string name_;
+};</code></pre><div><pre style="margin:0;"><code>void byValue(Pet pet) {
+    cout &lt;&lt; pet.sound();
+}
+void byRef(const Pet&amp; pet) {
+    cout &lt;&lt; pet.sound();
+}
+
+Dog rex("Rex");</code></pre><div class="prompt" style="margin-top:0.08in;">Here <code class="k">Pet</code> isn't abstract. For each row below, what does the code print?</div></div></div><div style="height:0.08in;"></div><table class="trace"><tr><th style="width:4.4in">Code</th><th>Prints</th></tr><tr><td><code class="k">Pet a = rex;</code>  <code class="k">cout &lt;&lt; a.sound();</code></td><td></td></tr><tr><td><code class="k">Pet&amp; b = rex;</code>  <code class="k">cout &lt;&lt; b.sound();</code></td><td></td></tr><tr><td><code class="k">byValue(rex);</code></td><td></td></tr><tr><td><code class="k">byRef(rex);</code></td><td></td></tr><tr><td><code class="k">std::vector&lt;Pet&gt; v;</code>  <code class="k">v.push_back(rex);</code>  <code class="k">cout &lt;&lt; v[0].sound();</code></td><td></td></tr><tr><td><code class="k">std::vector&lt;std::unique_ptr&lt;Pet&gt;&gt; w;</code><br><code class="k">w.push_back(std::make_unique&lt;Dog&gt;("Rex"));</code><br><code class="k">cout &lt;&lt; w[0]-&gt;sound();</code></td><td></td></tr></table><div style="height:0.08in;"></div><ol class="blanks"><li>Slicing compiles without a warning. Which part of <code class="k">rex</code> was lost in the first row? <span class="answer-rule"></span></li><li>Suppose that <code class="k">sound</code> were pure virtual in <code class="k">Pet</code>. Which rows wouldn't compile? <span class="blank" style="min-width:1in;"></span> Why is that a good thing? <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 5</span><span>a container of shapes</span></div><div class="twocol"><pre style="margin:0;"><code>std::vector&lt;std::unique_ptr&lt;Shape&gt;&gt; shapes;
+shapes.push_back(std::make_unique&lt;Square&gt;(3));
+shapes.push_back(
+    std::make_unique&lt;Rectangle&gt;(2, 5));
+shapes.push_back(std::make_unique&lt;Square&gt;(1));
+
+for (const auto&amp; shape : shapes) {
+    shape-&gt;print();
+}</code></pre><div><div class="prompt">What does it print?</div><span class="answer-rule"></span><span class="answer-rule"></span><div class="prompt" style="margin-top:0.08in;">Who deletes the three shapes, and when?</div><span class="answer-rule"></span><span class="answer-rule"></span></div></div></div>
+    <div class="footer-rule"><span>2143 &middot; Week 11 &middot; due Tue Apr 13</span><span>page 3 of 8</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Polymorphism</h1><div class="tagline">Review worksheet &mdash; abstract classes, pure virtual functions, object slicing, containers of base pointers, and the Strategy and Factory patterns</div></div></div>
+    <div class="snippet"><div class="snippet-head"><span>Question 6 &mdash; Write It</span><span>two functions for any shapes</span></div><div class="prompt" style="margin-bottom:0.04in;">Write both functions. <code class="k">totalArea</code> adds up all of the areas. <code class="k">largest</code> returns a pointer to the shape with the largest area, or <code class="k">nullptr</code> if the vector is empty. The vector still owns the shape.</div><pre style="margin:0;"><code>double totalArea(const std::vector&lt;std::unique_ptr&lt;Shape&gt;&gt;&amp; shapes);
+const Shape* largest(const std::vector&lt;std::unique_ptr&lt;Shape&gt;&gt;&amp; shapes);</code></pre><div class="taskbox" style="margin-top:0.06in;min-height:3.6in;"></div><ol class="blanks"><li>For the vector in Question 5, <code class="k">totalArea</code> returns <span class="blank" style="min-width:0.6in;"></span>, and <code class="k">largest</code> returns a pointer to the <span class="blank" style="min-width:0.9in;"></span>. </li><li>Why does <code class="k">largest</code> return a plain pointer, and not a <code class="k">unique_ptr</code>? <span class="answer-rule"></span></li><li>Why does the vector hold pointers, and not whole <code class="k">Shape</code>s? Give two reasons. <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div><div class="twocol" style="margin-top:0.08in;"><div class="snippet"><div class="snippet-head"><span>Case B</span><span>one missing character</span></div><pre style=""><code>double total = 0;
+for (auto shape : shapes) {
+    total += shape-&gt;area();
+}</code></pre><div class="prompt">clang: <code class="k">call to implicitly-deleted copy constructor</code>. What is the loop trying to copy, and why can't it? Fix it.</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div><div class="snippet"><div class="snippet-head"><span>Case C</span><span>asking for the type</span></div><pre style=""><code>if (shape-&gt;name() == "square") {
+    // side times side
+} else if (shape-&gt;name() == "rectangle") {
+    // width times height
+} ...</code></pre><div class="prompt">It works today. What has to change when someone adds a <code class="k">Triangle</code>, and what happens if they forget? What should this code say instead?</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div>
+    <div class="footer-rule"><span>2143 &middot; Week 11 &middot; due Tue Apr 13</span><span>page 4 of 8</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Polymorphism</h1><div class="tagline">Review worksheet &mdash; abstract classes, pure virtual functions, object slicing, containers of base pointers, and the Strategy and Factory patterns</div></div></div>
+    <div class="part-head"><span class="part-tag">part 3</span><span class="part-title">Strategy</span><span class="part-note">has-a, so you can change it</span></div><p class="copy">A shop has several discounts. You could derive a new <code class="k">Cart</code> class for each one. But a cart can't change its class while the program runs. With the <strong>Strategy</strong> pattern, the part that varies gets a base class of its own, and the cart <strong>has</strong> one.</p><div class="twocol"><pre style="margin:0;"><code>class PriceRule {
+public:
+    virtual ~PriceRule() = default;
+    virtual double apply(double total) const = 0;
+};
+class FullPrice : public PriceRule {
+public:
+    double apply(double total) const override {
+        return total;
+    }
+};</code></pre><pre style="margin:0;"><code>class Cart {
+public:
+    explicit Cart(std::unique_ptr&lt;PriceRule&gt; rule);
+    void add(double price);   // sum_ += price
+    void setRule(std::unique_ptr&lt;PriceRule&gt; rule);
+    double total() const {
+        return rule_-&gt;apply(sum_);
+    }
+private:
+    double sum_ = 0;
+    std::unique_ptr&lt;PriceRule&gt; rule_;
+};</code></pre></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 7 &mdash; Write It</span><span>two price rules</span></div><div class="prompt" style="margin-bottom:0.04in;">Write <code class="k">PercentOff</code>, which takes a percent, such as 10, and takes that much off. Write <code class="k">TenOffFifty</code>, which takes $10 off if the total is at least $50, and changes nothing if it isn't.</div><div class="taskbox" style="min-height:3in;"></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 8</span><span>swap the rule</span></div><div class="twocol"><pre style="margin:0;"><code>Cart c(std::make_unique&lt;FullPrice&gt;());
+c.add(40);
+c.add(20);
+cout &lt;&lt; c.total() &lt;&lt; " ";
+c.setRule(std::make_unique&lt;PercentOff&gt;(10));
+cout &lt;&lt; c.total() &lt;&lt; " ";
+c.setRule(std::make_unique&lt;TenOffFifty&gt;());
+cout &lt;&lt; c.total() &lt;&lt; " ";
+c.add(20);
+c.setRule(std::make_unique&lt;PercentOff&gt;(25));
+cout &lt;&lt; c.total() &lt;&lt; " ";</code></pre><div><div class="prompt">What does it print?</div><span class="answer-rule"></span><span class="answer-rule"></span><div class="prompt" style="margin-top:0.08in;">What happens to the old rule each time <code class="k">setRule</code> is called? Who does that?</div><span class="answer-rule"></span><span class="answer-rule"></span></div></div></div>
+    <div class="footer-rule"><span>2143 &middot; Week 11 &middot; due Tue Apr 13</span><span>page 5 of 8</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Polymorphism</h1><div class="tagline">Review worksheet &mdash; abstract classes, pure virtual functions, object slicing, containers of base pointers, and the Strategy and Factory patterns</div></div></div>
+    <div class="snippet"><div class="snippet-head"><span>Question 9</span><span>count the classes</span></div><ol class="blanks"><li>A shop has 4 discounts and 3 ways to ship. With inheritance alone, there's one cart class for each combination: <span class="blank" style="min-width:0.5in;"></span> classes. With a discount strategy and a shipping strategy, you need one <code class="k">Cart</code>, 2 abstract classes, and <span class="blank" style="min-width:0.5in;"></span> others. The shop adds a fifth discount. How many new classes does each design need? <span class="blank" style="min-width:0.5in;"></span> and <span class="blank" style="min-width:0.5in;"></span> </li><li>What's the relationship between <code class="k">Cart</code> and <code class="k">PriceRule</code> in W07's words? <span class="blank" style="min-width:1.1in;"></span> And between <code class="k">PercentOff</code> and <code class="k">PriceRule</code>? <span class="blank" style="min-width:1.1in;"></span> </li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Case D</span><span>no rule at all</span></div><div class="twocol"><pre style="margin:0;"><code>// Someone adds this to Cart:
+Cart() = default;
+
+Cart c;
+c.add(5);
+cout &lt;&lt; c.total();</code></pre><div><div class="prompt">It compiles, and then it crashes. What is <code class="k">rule_</code> here? Give a better way to write the default constructor, so that every cart works.</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 10</span><span>inherit, or use a strategy?</span></div><div class="prompt" style="margin-bottom:0.05in;">Write <strong>inherit</strong> or <strong>strategy</strong>.</div><ul class="matchlist"><li><span>A contact list that the user can sort by name, by city, or by date, and change at any time.</span> <span class="verdict-blank" style="min-width:1.1in;"></span></li><li><span>Savings accounts and checking accounts. An account never changes its kind.</span> <span class="verdict-blank" style="min-width:1.1in;"></span></li><li><span>A map app that finds the fastest, the shortest, or the prettiest route.</span> <span class="verdict-blank" style="min-width:1.1in;"></span></li><li><span>Hourly and salaried employees. People are often promoted from one to the other.</span> <span class="verdict-blank" style="min-width:1.1in;"></span></li></ul><div style="height:0.08in;"></div><ol class="blanks"><li>What did you look for in each one? <span class="answer-rule"></span></li><li>&ldquo;Prefer composition over inheritance&rdquo; is common advice. Give one thing that composition lets you do that inheritance doesn't. <span class="answer-rule"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 11</span><span>draw it</span></div><div class="prompt" style="margin-bottom:0.04in;">Draw the UML diagram for <code class="k">Cart</code>, <code class="k">PriceRule</code>, <code class="k">FullPrice</code>, and <code class="k">PercentOff</code>. Show data and functions. In UML, the name of an abstract class and its pure virtual functions are in <em>italics</em>. By hand, write {abstract} after the name instead.</div><div class="taskbox" style="min-height:2.5in;"></div></div>
+    <div class="footer-rule"><span>2143 &middot; Week 11 &middot; due Tue Apr 13</span><span>page 6 of 8</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Polymorphism</h1><div class="tagline">Review worksheet &mdash; abstract classes, pure virtual functions, object slicing, containers of base pointers, and the Strategy and Factory patterns</div></div></div>
+    <div class="part-head"><span class="part-tag">part 4</span><span class="part-title">Factory</span><span class="part-note">one place that knows every class</span></div><p class="copy">A program reads <code class="k">square 3</code> or <code class="k">rectangle 2 5</code> from a file, and needs the right object. A <strong>factory</strong> function takes the name, and returns a pointer to the base class. The rest of the program never mentions the derived classes.</p><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 12 &mdash; Write It</span><span>makeShape</span></div><div class="prompt" style="margin-bottom:0.04in;">Write <code class="k">makeShape</code>. For <code class="k">"square"</code>, use only <code class="k">a</code>. For <code class="k">"rectangle"</code>, <code class="k">a</code> is the width and <code class="k">b</code> is the height. For any other name, throw a <code class="k">std::invalid_argument</code> that includes the name.</div><pre style="margin:0;"><code>std::unique_ptr&lt;Shape&gt; makeShape(const std::string&amp; kind, double a, double b);</code></pre><div class="taskbox" style="margin-top:0.06in;min-height:2.5in;"></div><ol class="blanks"><li>Why does it return a <code class="k">unique_ptr&lt;Shape&gt;</code>, and not a <code class="k">Shape</code>? Give one reason about types and one about ownership. <span class="answer-rule"></span><span class="answer-rule"></span></li><li>You add a <code class="k">Triangle</code>. Write y or n for whether each one has to change: <code class="k">makeShape</code> <span class="blank" style="min-width:0.35in;"></span> <code class="k">totalArea</code> <span class="blank" style="min-width:0.35in;"></span> <code class="k">largest</code> <span class="blank" style="min-width:0.35in;"></span> <code class="k">Square</code> <span class="blank" style="min-width:0.35in;"></span> </li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Case E</span><span>it worked once</span></div><div class="twocol"><pre style="margin:0;"><code>Shape&amp; makeSquare(double side) {
+    Square s(side);
+    return s;
+}
+
+Shape&amp; s = makeSquare(3);
+s.print();</code></pre><div><div class="prompt">AddressSanitizer: <code class="k">stack-use-after-return</code>. What does the reference refer to after <code class="k">makeSquare</code> returns? How does the version in Question 12 avoid this?</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 13</span><span>one chain of ifs</span></div><ol class="blanks"><li>Case C's chain of <code class="k">if</code>s was a problem, but <code class="k">makeShape</code> has one too. Why is one chain in the factory all right, when chains all over the program aren't? <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div>
+    <div class="footer-rule"><span>2143 &middot; Week 11 &middot; due Tue Apr 13</span><span>page 7 of 8</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet compact">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Polymorphism</h1><div class="tagline">Review worksheet &mdash; abstract classes, pure virtual functions, object slicing, containers of base pointers, and the Strategy and Factory patterns</div></div></div>
+    <div class="part-head"><span class="part-tag">part 5</span><span class="part-title">Short Answer</span><span class="part-note">your own words</span></div><ol class="saq" style="gap:0.1in;"><li>What is polymorphism? Explain it to a classmate, using <code class="k">shape-&gt;area()</code> as your example. <span class="answer-rule"></span><span class="answer-rule"></span></li><li>What is slicing, and how do you prevent it? Give two ways. <span class="answer-rule"></span><span class="answer-rule"></span></li><li>What problem does Strategy solve? What problem does a factory solve? <span class="answer-rule"></span><span class="answer-rule"></span></li></ol><div class="part-head" style="margin-top:0.14in;"><span class="part-tag">cheat sheet</span><span class="part-title">Polymorphism</span></div><table class="cheat"><tr><th style="width:1.6in">What</th><th style="width:3in">In code</th><th>Remember</th></tr><tr><td>pure virtual function</td><td><code class="k">virtual double area() const = 0;</code></td><td>every concrete class has to override it</td></tr><tr><td>abstract class</td><td>has at least one pure virtual function</td><td>no objects, but pointers and references are fine</td></tr><tr><td>interface</td><td>only pure virtual functions, and no data</td><td>it still needs a virtual destructor</td></tr><tr><td>concrete class</td><td>overrides all of them</td><td>check each <code class="k">const</code>, and write <code class="k">override</code></td></tr><tr><td>slicing</td><td><code class="k">Pet a = rex;</code></td><td>only the base part is copied</td></tr><tr><td>avoid slicing</td><td><code class="k">const Pet&amp; pet</code></td><td>or make the base class abstract</td></tr><tr><td>many types in one container</td><td><code class="k">std::vector&lt;std::unique_ptr&lt;Shape&gt;&gt;</code></td><td>the vector owns the objects</td></tr><tr><td>add one</td><td><code class="k">v.push_back(std::make_unique&lt;Square&gt;(3));</code></td><td>goes straight in as a base pointer</td></tr><tr><td>loop over them</td><td><code class="k">for (const auto&amp; s : v) s-&gt;print();</code></td><td>without the <code class="k">&amp;</code>, it tries to copy a <code class="k">unique_ptr</code></td></tr><tr><td>look, but don't own</td><td><code class="k">const Shape* p = v[0].get();</code></td><td>don't delete it, and don't keep it too long</td></tr><tr><td>Strategy</td><td><code class="k">std::unique_ptr&lt;PriceRule&gt; rule_;</code></td><td>swap it while the program runs</td></tr><tr><td>Factory</td><td><code class="k">std::unique_ptr&lt;Shape&gt; makeShape(...)</code></td><td>the only place that names every class</td></tr></table>
+    <div class="footer-rule"><span>2143 &middot; Week 11 &middot; due Tue Apr 13</span><span>page 8 of 8</span></div>
+  </section>
+
+</div>
