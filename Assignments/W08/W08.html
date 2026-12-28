@@ -1,0 +1,627 @@
+<title>Inheritance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --paper: #f5f6f2;
+    --paper-line: #dfe3da;
+    --ink: #1c211d;
+    --ink-soft: #55605a;
+    --rule: #c7cec4;
+    --accent: #2f6f5e;
+    --accent-soft: #e4ede9;
+    --amber: #9c5a1f;
+    --amber-soft: #f3e6d6;
+    --code-bg: #eceee7;
+    --code-border: #d3d8cd;
+    --shadow: rgba(20, 30, 24, 0.18);
+    --wrap-bg: #e4e6de;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #14181a;
+      --paper-line: #23282a;
+      --ink: #e9ece6;
+      --ink-soft: #a9b3aa;
+      --rule: #3a413b;
+      --accent: #6fc2a8;
+      --accent-soft: #1c2f29;
+      --amber: #e0a25f;
+      --amber-soft: #332417;
+      --code-bg: #1c211f;
+      --code-border: #333b34;
+      --shadow: rgba(0, 0, 0, 0.5);
+      --wrap-bg: #0c0f0d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #14181a;
+    --paper-line: #23282a;
+    --ink: #e9ece6;
+    --ink-soft: #a9b3aa;
+    --rule: #3a413b;
+    --accent: #6fc2a8;
+    --accent-soft: #1c2f29;
+    --amber: #e0a25f;
+    --amber-soft: #332417;
+    --code-bg: #1c211f;
+    --code-border: #333b34;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --wrap-bg: #0c0f0d;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--wrap-bg);
+    color: var(--ink);
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    margin: 0;
+    padding: 2.5rem 1rem 4rem;
+  }
+
+  .wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.25rem;
+  }
+
+  .sheet {
+    width: 8.5in;
+    min-height: 11in;
+    flex: 0 0 auto;
+    background:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px),
+      var(--paper);
+    background-size: 0.25in 0.25in, 0.25in 0.25in, auto;
+    background-position: -1px -1px;
+    box-shadow: 0 12px 32px var(--shadow);
+    padding: 0.42in 0.62in;
+    position: relative;
+  }
+
+  .band {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.1in;
+    margin-bottom: 0.08in;
+  }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    font-family: "Archivo", sans-serif;
+    font-weight: 800;
+    font-size: 1.55rem;
+    letter-spacing: -0.01em;
+    margin: 0.05em 0 0;
+    text-wrap: balance;
+  }
+  .tagline {
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    margin-top: 0.08in;
+  }
+
+  .idbar {
+    display: flex;
+    gap: 1.4em;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.74rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.12in;
+    flex-wrap: wrap;
+  }
+  .idbar span { white-space: nowrap; }
+  .fill {
+    display: inline-block;
+    border-bottom: 1px solid var(--ink-soft);
+    min-width: 1.6in;
+    height: 1.05em;
+  }
+
+  .part-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0.1in 0 0.06in;
+  }
+  .part-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 0.04em 0.5em;
+  }
+  .part-title {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+  }
+  .part-note {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin-left: auto;
+  }
+
+  .copy {
+    font-size: 0.79rem;
+    line-height: 1.42;
+    margin: 0 0 0.08in;
+  }
+
+  ol.blanks {
+    margin: 0;
+    padding-left: 1.3em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.075in;
+  }
+  ol.blanks li {
+    font-size: 0.8rem;
+    line-height: 1.32;
+  }
+  .blank {
+    display: inline-block;
+    border-bottom: 1.3px solid var(--ink);
+    min-width: 1.15in;
+    height: 1em;
+    vertical-align: -0.15em;
+  }
+  code.k {
+    font-family: "JetBrains Mono", monospace;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 3px;
+    padding: 0.02em 0.32em;
+    font-size: 0.85em;
+  }
+
+  .wordbank {
+    margin-top: 0.08in;
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+    padding: 0.06in 0.14in;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.08in 0.3in;
+  }
+  .wordbank strong {
+    color: var(--ink);
+    font-family: "Source Sans 3", sans-serif;
+    font-weight: 600;
+    margin-right: 0.1in;
+  }
+
+  .snippet {
+    border-left: 3px solid var(--amber);
+    background: var(--amber-soft);
+    border-radius: 0 5px 5px 0;
+    padding: 0.06in 0.11in;
+    margin-bottom: 0.045in;
+  }
+  .snippet-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.04in;
+  }
+  pre {
+    margin: 0 0 0.06in;
+    overflow-x: auto;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0.06in 0.1in;
+  }
+  pre, pre code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.6rem;
+    line-height: 1.2;
+    color: var(--ink);
+    white-space: pre;
+  }
+  .prompt {
+    font-size: 0.73rem;
+    line-height: 1.26;
+  }
+  .answer-rule {
+    display: block;
+    border-bottom: 1px solid var(--ink-soft);
+    height: 0.17in;
+    margin-top: 0.03in;
+  }
+
+  .twocol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in;
+  }
+  .twocol .span2 { grid-column: 1 / -1; }
+
+  ol.saq {
+    margin: 0;
+    padding-left: 1.25em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05in;
+  }
+  ol.saq li {
+    font-size: 0.75rem;
+    line-height: 1.22;
+  }
+  ol.saq .answer-rule { margin-top: 0.02in; height: 0.11in; }
+  ol.saq .answer-rule + .answer-rule { margin-top: 0.03in; }
+
+  .diagram {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.62rem;
+    line-height: 1.3;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0.08in 0.14in;
+    margin: 0 0 0.08in;
+    white-space: pre;
+  }
+
+  .matchlist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05in;
+  }
+  .matchlist li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.3in;
+    font-size: 0.78rem;
+  }
+  .matchlist code.k { font-size: 0.82em; }
+  .verdict-blank {
+    display: inline-block;
+    border-bottom: 1.3px solid var(--ink);
+    min-width: 1.3in;
+    height: 1em;
+    flex: 0 0 auto;
+  }
+
+  .taskbox {
+    border: 1px dashed var(--rule);
+    border-radius: 5px;
+    background: var(--code-bg);
+    min-height: 1.9in;
+    padding: 0.08in 0.12in;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.62rem;
+    color: var(--ink-soft);
+    margin: 0 0 0.08in;
+  }
+  .taskbox .hint { font-style: italic; }
+
+  table.trace, table.cheat {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.74rem;
+    margin: 0 0 0.08in;
+  }
+  table.trace th, table.trace td,
+  table.cheat th, table.cheat td {
+    border: 1px solid var(--rule);
+    padding: 0.06in 0.09in;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.trace th, table.cheat th {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .predictgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in;
+    font-size: 0.75rem;
+  }
+  .predictgrid .obj { font-family: "JetBrains Mono", monospace; color: var(--accent); margin-bottom: 0.02in; }
+  .predictgrid dl { margin: 0; }
+  .predictgrid dt { display: inline-block; min-width: 0.6in; color: var(--ink-soft); }
+
+  .footer-rule {
+    position: absolute;
+    bottom: 0.3in;
+    left: 0.62in;
+    right: 0.62in;
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--rule);
+    padding-top: 0.06in;
+  }
+
+  @page { size: letter; margin: 0; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .wrap { gap: 0; align-items: stretch; }
+    .sheet {
+      box-shadow: none;
+      width: 8.5in;
+      min-height: 11in;
+      page-break-after: always;
+    }
+  }
+  @media (max-width: 9in) {
+    .sheet { width: 100%; min-width: 8.5in; }
+  }
+  pre, code, .diagram { font-variant-ligatures: none; }   /* show >= and != as typed */
+  .twocol { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }   /* long code lines must not squeeze the other column */
+  .compact table.cheat { font-size: 0.71rem; }   /* cheat-sheet page: tighter tables */
+  .compact table.cheat th, .compact table.cheat td { padding: 0.04in 0.08in; }
+</style>
+
+
+<div class="wrap">
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Inheritance</h1><div class="tagline">Review worksheet &mdash; is-a and has-a, base and derived classes, protected, constructor chaining, overriding, virtual functions, and virtual destructors</div></div></div>
+    <div class="idbar"><span>Name <span class="fill"></span></span><span>Date <span class="fill" style="min-width:1in;"></span></span><span>GitHub user <span class="fill" style="min-width:1.3in;"></span></span></div><p class="copy">Answer on this sheet <strong>or</strong> in the Markdown template <code class="k">W08-Answers.md</code>. Either way, the template goes into your course repo by <strong>11:59 p.m. Tuesday, April 6</strong>. This sheet covers week 10 (Tuesday, March 30 and Thursday, April 1), and <strong>Quiz 8 (Thursday, April 8)</strong> is drawn from it. It's also good practice for P02.</p><div class="part-head"><span class="part-tag">part 1</span><span class="part-title">Is-a and Has-a</span><span class="part-note">what does a derived class get?</span></div><p class="copy">A <strong>derived</strong> class starts with everything its <strong>base</strong> class has, and adds to it or changes it. Use public inheritance when every derived object really <strong>is a</strong> base object, and can be used anywhere one is expected. When an object only <strong>has a</strong> part, make the part a member, as in W07.</p><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 1</span><span>is-a or has-a?</span></div><div class="prompt" style="margin-bottom:0.05in;">Write <strong>is-a</strong> or <strong>has-a</strong>.</div><ul class="matchlist"><li><span>A truck and a vehicle.</span> <span class="verdict-blank" style="min-width:1in;"></span></li><li><span>A truck and an engine.</span> <span class="verdict-blank" style="min-width:1in;"></span></li><li><span>A savings account and an account.</span> <span class="verdict-blank" style="min-width:1in;"></span></li><li><span>A library and its books.</span> <span class="verdict-blank" style="min-width:1in;"></span></li><li><span>A <code class="k">Date</code> and the month in it.</span> <span class="verdict-blank" style="min-width:1in;"></span></li><li><span>A graduate student and a student.</span> <span class="verdict-blank" style="min-width:1in;"></span></li></ul><div style="height:0.08in;"></div><ol class="blanks"><li>A classmate writes <code class="k">class Stack : public std::vector&lt;int&gt;</code>, to get <code class="k">push_back</code> for free. It compiles. What can <code class="k">main</code> now do to a <code class="k">Stack</code> that nobody should be able to do to a stack? <span class="answer-rule"></span></li><li>What should they write instead? Name the relationship, and write the member. <span class="answer-rule"></span></li></ol></div><p class="copy" style="margin:0.12in 0 0.04in;">Questions 2 and 9 and Cases A and C use these classes:</p><div class="twocol"><pre style="margin:0;"><code>class Employee {
+public:
+    Employee(const std::string&amp; name, double rate)
+        : name_(name), rate_(rate) {}
+    const std::string&amp; name() const {
+        return name_;
+    }
+    double pay(double hours) const {
+        return rate_ * hours;
+    }
+protected:
+    double rate() const { return rate_; }
+private:
+    std::string name_;
+    double rate_;
+};</code></pre><pre style="margin:0;"><code>class Manager : public Employee {
+public:
+    Manager(const std::string&amp; name,
+            double rate, double bonus)
+        : Employee(name, rate),
+          bonus_(bonus) {}
+    double bonus() const { return bonus_; }
+    double pay(double hours) const {
+        return Employee::pay(hours) + bonus_;
+    }
+private:
+    double bonus_;
+};</code></pre></div>
+    <div class="footer-rule"><span>2143 &middot; Week 10 &middot; due Tue Apr 6</span><span>page 1 of 9</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Inheritance</h1><div class="tagline">Review worksheet &mdash; is-a and has-a, base and derived classes, protected, constructor chaining, overriding, virtual functions, and virtual destructors</div></div></div>
+    <div class="snippet"><div class="snippet-head"><span>Question 2</span><span>who can use what?</span></div><div class="prompt" style="margin-bottom:0.05in;"><code class="k">e</code> is an <code class="k">Employee</code>, and <code class="k">m</code> is a <code class="k">Manager</code>. Does each line compile? Write y or n.</div><div class="twocol"><div><div class="prompt">Inside a function of <code class="k">Manager</code>:</div><ul class="matchlist"><li><span><code class="k">name()</code></span> <span class="verdict-blank" style="min-width:0.6in;"></span></li><li><span><code class="k">name_</code></span> <span class="verdict-blank" style="min-width:0.6in;"></span></li><li><span><code class="k">rate()</code></span> <span class="verdict-blank" style="min-width:0.6in;"></span></li><li><span><code class="k">rate_</code></span> <span class="verdict-blank" style="min-width:0.6in;"></span></li></ul></div><div><div class="prompt">In <code class="k">main</code>:</div><ul class="matchlist"><li><span><code class="k">m.name()</code></span> <span class="verdict-blank" style="min-width:0.6in;"></span></li><li><span><code class="k">m.rate()</code></span> <span class="verdict-blank" style="min-width:0.6in;"></span></li><li><span><code class="k">e.bonus()</code></span> <span class="verdict-blank" style="min-width:0.6in;"></span></li><li><span><code class="k">Employee&amp; r = m;</code></span> <span class="verdict-blank" style="min-width:0.6in;"></span></li><li><span><code class="k">Manager&amp; s = e;</code></span> <span class="verdict-blank" style="min-width:0.6in;"></span></li></ul></div></div><div style="height:0.08in;"></div><ol class="blanks"><li>A <code class="k">Manager</code> object has how many data members? <span class="blank" style="min-width:0.4in;"></span> Which of them can <code class="k">Manager</code>'s own functions use by name? <span class="blank" style="min-width:1.2in;"></span> </li><li>A classmate says, &ldquo;private members aren't inherited.&rdquo; What's true, and what's not? <span class="answer-rule"></span><span class="answer-rule"></span></li><li>Why does <code class="k">Employee&amp; r = m;</code> make sense, but not <code class="k">Manager&amp; s = e;</code>? <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Case A</span><span>one missing word</span></div><div class="twocol"><pre style="margin:0;"><code>class Clerk : Employee {
+public:
+    Clerk(const std::string&amp; name, double rate)
+        : Employee(name, rate) {}
+};
+
+Clerk bo("Bo", 15);
+cout &lt;&lt; bo.name();</code></pre><div><div class="prompt">clang: <code class="k">'name' is a private member of 'Employee'</code>. But <code class="k">name</code> is under <code class="k">public:</code>! What word is missing, and what do you get without it?</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Case B</span><span>protected data</span></div><div class="twocol"><pre style="margin:0;"><code>// Account keeps its balance at 0 or more.
+class Account {
+    // ...
+protected:
+    double balance_;
+};
+class FeeAccount : public Account {
+public:
+    void monthlyFee() { balance_ -= 10; }
+};</code></pre><div><div class="prompt">What can go wrong here? Which class can no longer promise anything about its own data? Say where <code class="k">balance_</code> should go, and how <code class="k">FeeAccount</code> should change it.</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div></div>
+    <div class="footer-rule"><span>2143 &middot; Week 10 &middot; due Tue Apr 6</span><span>page 2 of 9</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Inheritance</h1><div class="tagline">Review worksheet &mdash; is-a and has-a, base and derived classes, protected, constructor chaining, overriding, virtual functions, and virtual destructors</div></div></div>
+    <div class="part-head"><span class="part-tag">part 2</span><span class="part-title">Building and Destroying</span><span class="part-note">the base comes first</span></div><p class="copy">A derived object has a base object inside it. The base part is built first, by one of the base class's constructors. If you don't choose one in the <strong>initializer list</strong>, the compiler uses the default constructor.</p><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 3</span><span>trace the lifetimes</span></div><div class="twocol"><pre style="margin:0;"><code>class Vehicle {
+public:
+    Vehicle() { cout &lt;&lt; "vehicle "; }
+    ~Vehicle() { cout &lt;&lt; "~vehicle "; }
+private:
+    Tracer engine_{"engine"};
+};
+class Truck : public Vehicle {
+public:
+    Truck() { cout &lt;&lt; "truck "; }
+    ~Truck() { cout &lt;&lt; "~truck "; }
+private:
+    Tracer bed_{"bed"};
+};</code></pre><div><pre style="margin:0;"><code>int main() {
+    {
+        Truck t;
+        cout &lt;&lt; "drive ";
+    }
+    cout &lt;&lt; "end ";
+}</code></pre><div class="prompt" style="margin-top:0.06in;"><code class="k">Tracer</code> is from W04: it prints <code class="k">+name</code> when it's built and <code class="k">-name</code> when it's destroyed. Write everything this prints.</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div><ol class="blanks"><li>Number these in the order they happen when a <code class="k">Truck</code> is built: <code class="k">Truck</code>'s members <span class="blank" style="min-width:0.35in;"></span> <code class="k">Vehicle</code>'s constructor body <span class="blank" style="min-width:0.35in;"></span> <code class="k">Truck</code>'s constructor body <span class="blank" style="min-width:0.35in;"></span> <code class="k">Vehicle</code>'s members <span class="blank" style="min-width:0.35in;"></span> </li><li>Why does the base part have to be built first, and destroyed last? <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Case C</span><span>doesn't compile</span></div><div class="twocol"><pre style="margin:0;"><code>class Clerk : public Employee {
+public:
+    Clerk(const std::string&amp; name,
+          double rate, int desk) {
+        name_ = name;
+        rate_ = rate;
+        desk_ = desk;
+    }
+private:
+    int desk_;
+};</code></pre><div><div class="prompt">clang: <code class="k">constructor for 'Clerk' must explicitly initialize the base class 'Employee' which does not have a default constructor</code>. There are two more errors. What are they about? Write the constructor correctly.</div><div class="taskbox" style="min-height:1.15in;"></div></div></div></div>
+    <div class="footer-rule"><span>2143 &middot; Week 10 &middot; due Tue Apr 6</span><span>page 3 of 9</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Inheritance</h1><div class="tagline">Review worksheet &mdash; is-a and has-a, base and derived classes, protected, constructor chaining, overriding, virtual functions, and virtual destructors</div></div></div>
+    <p class="copy">Questions 4 and 8 use this base class. Its functions work as the comments say.</p><pre style="margin:0.04in 0 0.08in;"><code>class Account {
+public:
+    Account(const std::string&amp; owner, double balance);
+    virtual ~Account() = default;
+    double balance() const;
+    void deposit(double amount);              // throws if amount &lt;= 0
+    virtual void withdraw(double amount);     // throws if amount &lt;= 0 or amount &gt; balance
+    virtual std::string describe() const;     // returns the owner's name
+private:
+    std::string owner_;
+    double balance_;                          // never below 0
+};</code></pre><div class="snippet"><div class="snippet-head"><span>Question 4 &mdash; Write It</span><span>a derived class</span></div><div class="prompt" style="margin-bottom:0.04in;">Write <code class="k">SavingsAccount</code>, derived from <code class="k">Account</code>, with the bodies inside the class. It adds an interest rate, such as 0.05. The constructor takes an owner, a balance, and a rate. <code class="k">addInterest()</code> adds the balance times the rate to the account.</div><div class="taskbox" style="min-height:3.6in;"></div><ol class="blanks"><li>You can't write <code class="k">balance_ += ...</code> in <code class="k">addInterest</code>. Why not, and what did you use? <span class="answer-rule"></span></li><li>After <code class="k">SavingsAccount s("Ann", 100, 0.05);</code> and <code class="k">s.addInterest();</code>, the balance is <span class="blank" style="min-width:0.6in;"></span>. Which functions can <code class="k">main</code> call on <code class="k">s</code> that you didn't write? <span class="blank" style="min-width:2in;"></span> </li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 5</span><span>why inherit?</span></div><ol class="blanks"><li>A classmate copies all of <code class="k">Account</code> into a new class and adds the rate. It works today. What goes wrong when the bank changes a rule in <code class="k">Account</code>? <span class="answer-rule"></span><span class="answer-rule"></span></li><li>A bank function takes a <code class="k">const Account&amp;</code>. Can you pass it your <code class="k">SavingsAccount</code>? <span class="blank" style="min-width:0.4in;"></span> Can you pass it the classmate's class? <span class="blank" style="min-width:0.4in;"></span> </li></ol></div>
+    <div class="footer-rule"><span>2143 &middot; Week 10 &middot; due Tue Apr 6</span><span>page 4 of 9</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Inheritance</h1><div class="tagline">Review worksheet &mdash; is-a and has-a, base and derived classes, protected, constructor chaining, overriding, virtual functions, and virtual destructors</div></div></div>
+    <div class="part-head"><span class="part-tag">part 3</span><span class="part-title">Overriding and Virtual Functions</span><span class="part-note">which version runs?</span></div><p class="copy">To <strong>overload</strong> a function is to write another one with the same name and different parameters. To <strong>override</strong> a function is to replace a base class's <code class="k">virtual</code> function in a derived class. The parameters and the <code class="k">const</code> must match.</p><p class="copy">With a base reference or pointer, a <strong>virtual</strong> call runs the version for the object's real type. A non-virtual call only looks at the type of the reference or pointer.</p><div class="snippet"><div class="snippet-head"><span>Question 6</span><span>is it an override?</span></div><div class="twocol"><pre style="margin:0;"><code>class Shape {
+public:
+    virtual ~Shape() = default;
+    virtual void draw() const;
+    virtual void move(int dx, int dy);
+    void hide();
+};</code></pre><div><div class="prompt">Each line below is in a class derived from <code class="k">Shape</code>. Does it override something? If not, say why not.</div></div></div><div style="height:0.08in;"></div><table class="trace"><tr><th style="width:2.7in">In the derived class</th><th style="width:0.6in">y / n</th><th>If not, why not?</th></tr><tr><td><code class="k">void draw() const;</code></td><td></td><td></td></tr><tr><td><code class="k">void draw();</code></td><td></td><td></td></tr><tr><td><code class="k">void move(int x, int y);</code></td><td></td><td></td></tr><tr><td><code class="k">void move(int dx, int dy, int dz);</code></td><td></td><td></td></tr><tr><td><code class="k">void hide();</code></td><td></td><td></td></tr></table><ol class="blanks"><li>You add <code class="k">override</code> to the end of every line. Which ones won't compile now? <span class="blank" style="min-width:1.5in;"></span> Why is that good news? <span class="answer-rule"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 7</span><span>which version runs?</span></div><div class="twocol" style="grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);"><pre style="margin:0;"><code>class Animal {
+public:
+    virtual ~Animal() = default;
+    void name() const { cout &lt;&lt; "animal "; }
+    virtual void speak() const { cout &lt;&lt; "... "; }
+    void intro() const { name(); speak(); }
+};
+class Dog : public Animal {
+public:
+    void name() const { cout &lt;&lt; "dog "; }
+    void speak() const override { cout &lt;&lt; "woof "; }
+};
+class Puppy : public Dog {
+public:
+    void speak() const override {
+        Dog::speak();
+        cout &lt;&lt; "yip ";
+    }
+};</code></pre><div><div class="prompt" style="margin-bottom:0.03in;">Given these:</div><pre style="margin:0;"><code>Dog d;
+Puppy p;
+Animal&amp; a = d;
+Animal* q = &amp;p;</code></pre><table style="margin-top:0.06in;" class="trace"><tr><th style="width:1.75in">Code</th><th>Prints</th></tr><tr><td><code class="k">d.name(); d.speak();</code></td><td></td></tr><tr><td><code class="k">a.name(); a.speak();</code></td><td></td></tr><tr><td><code class="k">d.intro();</code></td><td></td></tr><tr><td><code class="k">p.name(); p.speak();</code></td><td></td></tr><tr><td><code class="k">q-&gt;intro();</code></td><td></td></tr></table></div></div><ol class="blanks"><li><code class="k">intro</code> was written before <code class="k">Dog</code> existed. How can it make a dog say &ldquo;woof&rdquo;? <span class="answer-rule"></span></li><li><code class="k">Puppy::speak</code> starts with <code class="k">Dog::speak();</code>. What would happen if it said just <code class="k">speak();</code>? <span class="answer-rule"></span></li></ol></div>
+    <div class="footer-rule"><span>2143 &middot; Week 10 &middot; due Tue Apr 6</span><span>page 5 of 9</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Inheritance</h1><div class="tagline">Review worksheet &mdash; is-a and has-a, base and derived classes, protected, constructor chaining, overriding, virtual functions, and virtual destructors</div></div></div>
+    <div class="snippet"><div class="snippet-head"><span>Question 8 &mdash; Write It</span><span>two overrides</span></div><div class="prompt" style="margin-bottom:0.04in;">Add two functions to your <code class="k">SavingsAccount</code>. <code class="k">withdraw</code> allows only 3 withdrawals: after that, it throws a <code class="k">std::runtime_error</code>. A withdrawal that fails doesn't count. <code class="k">describe</code> returns what <code class="k">Account</code>'s version returns, plus <code class="k">" (savings)"</code>. Neither one should repeat work that <code class="k">Account</code> already does. Show any new data members, too.</div><div class="taskbox" style="min-height:3.1in;"></div><div class="twocol" style="margin-top:0.08in;"><pre style="margin:0;"><code>SavingsAccount s("Ann", 105, 0.05);
+Account&amp; a = s;
+a.withdraw(5);     // 1
+a.withdraw(10);    // 2
+a.withdraw(500);   // 3
+a.withdraw(10);    // 4
+a.withdraw(1);     // 5</code></pre><div><ol class="blanks"><li>Suppose that each exception is caught, and the next line runs. Which lines throw? <span class="blank" style="min-width:0.9in;"></span> The balance at the end: <span class="blank" style="min-width:0.6in;"></span> <code class="k">a.describe()</code> returns <span class="blank" style="min-width:1.3in;"></span>. </li><li>What if you count the withdrawal <em>before</em> you call <code class="k">Account::withdraw</code>? <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 9</span><span>the manager's bonus</span></div><div class="twocol"><pre style="margin:0;"><code>Manager m("Ann", 20, 100);
+const Employee&amp; e = m;
+cout &lt;&lt; m.pay(10) &lt;&lt; " " &lt;&lt; e.pay(10);</code></pre><div><div class="prompt">These are the classes from page 1. What does it print? <span class="blank" style="min-width:1.2in;"></span> Ann wants her bonus. What one word do you add, and where?</div><span class="answer-rule"></span><span class="answer-rule"></span></div></div><ol class="blanks"><li>Adding <code class="k">override</code> to <code class="k">Manager::pay</code> instead gives an error. Why does that help you find the real problem? <span class="answer-rule"></span></li></ol></div>
+    <div class="footer-rule"><span>2143 &middot; Week 10 &middot; due Tue Apr 6</span><span>page 6 of 9</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Inheritance</h1><div class="tagline">Review worksheet &mdash; is-a and has-a, base and derived classes, protected, constructor chaining, overriding, virtual functions, and virtual destructors</div></div></div>
+    <div class="twocol"><div class="snippet"><div class="snippet-head"><span>Case D</span><span>no error, wrong answer</span></div><pre style=""><code>// in SavingsAccount
+std::string describe() {
+    return "savings";
+}
+
+const Account&amp; a = s;
+cout &lt;&lt; a.describe();   // Ann</code></pre><div class="prompt">It compiles, but it runs <code class="k">Account</code>'s version. What's different about this <code class="k">describe</code>? What word would have made the compiler tell you?</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div><div class="snippet"><div class="snippet-head"><span>Case E</span><span>a missing function</span></div><pre style=""><code>class Log {
+public:
+    void print() const;
+};
+class FileLog : public Log {
+public:
+    void print(int copies) const;
+};
+FileLog f;
+f.print();   // error</code></pre><div class="prompt">clang: <code class="k">too few arguments to function call</code>. <code class="k">FileLog</code> inherits <code class="k">print()</code>, so why can't the compiler find it? Give one way to fix it.</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Case F</span><span>half destroyed</span></div><div class="twocol"><pre style="margin:0;"><code>class Report {
+public:
+    ~Report() { cout &lt;&lt; "~report "; }
+    virtual void print() const;
+};
+class PhotoReport : public Report {
+public:
+    ~PhotoReport() { cout &lt;&lt; "~photo "; }
+    void print() const override;
+private:
+    std::vector&lt;int&gt; pixels_;   // 1,000 of them
+};
+
+std::unique_ptr&lt;Report&gt; r =
+    std::make_unique&lt;PhotoReport&gt;();
+r.reset();</code></pre><div><div class="prompt">This prints only <code class="k">~report</code>. What happened to the photo part? What about the memory for <code class="k">pixels_</code>?</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><div class="prompt" style="margin-top:0.06in;">Fix it with one word. What does it print then?</div><span class="answer-rule"></span><span class="answer-rule"></span></div></div><ol class="blanks"><li>When does a class need a virtual destructor? Finish the rule: &ldquo;If a class has any &hellip;&rdquo; <span class="answer-rule"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Case G</span><span>too early</span></div><div class="twocol"><pre style="margin:0;"><code>class Widget {
+public:
+    Widget() { hello(); }
+    virtual ~Widget() = default;
+    virtual void hello() const { cout &lt;&lt; "base "; }
+};
+class Button : public Widget {
+public:
+    void hello() const override { cout &lt;&lt; "button "; }
+};
+
+Button b;
+b.hello();</code></pre><div><div class="prompt">This prints <code class="k">base button</code>. <code class="k">hello</code> is virtual, so why doesn't the first call run <code class="k">Button</code>'s version? (Hint: what has been built at that moment? See Question 3.)</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div></div>
+    <div class="footer-rule"><span>2143 &middot; Week 10 &middot; due Tue Apr 6</span><span>page 7 of 9</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Inheritance</h1><div class="tagline">Review worksheet &mdash; is-a and has-a, base and derived classes, protected, constructor chaining, overriding, virtual functions, and virtual destructors</div></div></div>
+    <div class="part-head"><span class="part-tag">part 4</span><span class="part-title">Designing a Hierarchy</span><span class="part-note">what goes where?</span></div><div class="twocol" style="grid-template-columns:minmax(0,3fr) minmax(0,1fr);align-items:center;"><p class="copy" style="margin:0;">In UML, inheritance is a solid line with a hollow <strong>triangle</strong> at the base class. The arrow points from the derived class up to the base. It has no numbers. Everything else is the same as in W07.</p><svg viewBox="0 0 130 70" style="display:block;margin:0.04in auto;width:1.35in;height:auto;"><rect x="15" y="0" width="100" height="22" fill="#fff" stroke="#1c211d" stroke-width="1.3"/><text x="65" y="15.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">Employee</text><rect x="15" y="46" width="100" height="22" fill="#fff" stroke="#1c211d" stroke-width="1.3"/><text x="65" y="61.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">Manager</text><line x1="65" y1="46" x2="65" y2="33" stroke="#1c211d" stroke-width="1.3"/><polygon points="65,22 58,34 72,34" fill="#fff" stroke="#1c211d" stroke-width="1.3"/></svg></div><div class="snippet"><div class="snippet-head"><span>Question 10</span><span>the rental shop</span></div><div class="prompt" style="margin-bottom:0.05in;"><em>A shop rents bikes, e-bikes, and helmets, and it owns them all. Every item has an id and a price per hour, and can work out the cost for a number of hours. A bike has a number of gears. A helmet has a size. An e-bike is a bike with one battery, and it costs $2 more each time, for charging.</em></div><div class="prompt" style="margin-bottom:0.04in;">Draw the UML diagram, with classes for <code class="k">Shop</code>, <code class="k">Item</code>, <code class="k">Bike</code>, <code class="k">EBike</code>, <code class="k">Helmet</code>, and <code class="k">Battery</code>. Show data members, and put <code class="k">cost</code> in every class that needs its own version.</div><div class="taskbox" style="min-height:3.3in;"></div><ol class="blanks"><li>Which function should be virtual? <span class="blank" style="min-width:0.8in;"></span> Which classes override it? <span class="blank" style="min-width:1.2in;"></span> </li><li>Why is the price in <code class="k">Item</code>, and not in <code class="k">Bike</code> and <code class="k">Helmet</code>? Why isn't the number of gears there, too? <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 11</span><span>is a square a rectangle?</span></div><div class="twocol"><pre style="margin:0;"><code>// Rectangle has a width and a height, with
+// virtual setWidth and setHeight, and area().
+// A Square overrides both, so that its
+// width and height are always equal.
+
+void stretch(Rectangle&amp; r) {
+    r.setWidth(10);
+    r.setHeight(5);
+    cout &lt;&lt; r.area() &lt;&lt; " ";
+}</code></pre><div><div class="prompt">What does <code class="k">stretch</code> print for a 2 by 3 <code class="k">Rectangle</code>? <span class="blank" style="min-width:0.5in;"></span> For a <code class="k">Square</code> with side 4? <span class="blank" style="min-width:0.5in;"></span></div><div class="prompt" style="margin-top:0.06in;">In math, every square is a rectangle. What did <code class="k">stretch</code> expect that <code class="k">Square</code> can't do? So what's a better test for &ldquo;is a&rdquo; in a program?</div><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span><span class="answer-rule"></span></div></div></div>
+    <div class="footer-rule"><span>2143 &middot; Week 10 &middot; due Tue Apr 6</span><span>page 8 of 9</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet compact">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Inheritance</h1><div class="tagline">Review worksheet &mdash; is-a and has-a, base and derived classes, protected, constructor chaining, overriding, virtual functions, and virtual destructors</div></div></div>
+    <div class="part-head"><span class="part-tag">part 5</span><span class="part-title">Short Answer</span><span class="part-note">your own words</span></div><ol class="saq" style="gap:0.1in;"><li>Explain overloading and overriding to a classmate. Which one is decided when the program is compiled, and which one while it runs? <span class="answer-rule"></span><span class="answer-rule"></span></li><li>An override can <strong>replace</strong> the base version or <strong>extend</strong> it. Give an example of each. How do you extend one? <span class="answer-rule"></span><span class="answer-rule"></span></li><li>Why write <code class="k">override</code> when the program works without it? <span class="answer-rule"></span></li></ol><div class="part-head" style="margin-top:0.14in;"><span class="part-tag">cheat sheet</span><span class="part-title">Inheritance</span></div><table class="cheat"><tr><th style="width:1.5in">What</th><th style="width:3in">In code</th><th>Remember</th></tr><tr><td>derive a class</td><td><code class="k">class Truck : public Vehicle { };</code></td><td>without <code class="k">public</code>, everything you inherit is private</td></tr><tr><td>build the base part</td><td><code class="k">Truck(int id) : Vehicle(id) { }</code></td><td>needed if the base has no default constructor</td></tr><tr><td><code class="k">public</code> members</td><td>anyone can use them</td><td>what the class promises to do</td></tr><tr><td><code class="k">protected</code> members</td><td>this class and its derived classes</td><td>good for functions; keep the data private</td></tr><tr><td><code class="k">private</code> members</td><td>this class only</td><td>a derived object still has them</td></tr><tr><td>order when built</td><td>base members, base body, derived members, derived body</td><td>destroyed in reverse</td></tr><tr><td>virtual function</td><td><code class="k">virtual double cost(int h) const;</code></td><td>the object's real type picks the version</td></tr><tr><td>override it</td><td><code class="k">double cost(int h) const override;</code></td><td>same parameters, same <code class="k">const</code></td></tr><tr><td>extend it</td><td><code class="k">return Bike::cost(h) + 2;</code></td><td>without <code class="k">Bike::</code>, it calls itself</td></tr><tr><td>virtual destructor</td><td><code class="k">virtual ~Item() = default;</code></td><td>for any class with a virtual function</td></tr><tr><td>no more overrides</td><td><code class="k">double cost(int h) const final;</code></td><td>an override further down won't compile</td></tr><tr><td>no more derived classes</td><td><code class="k">class EBike final : public Bike { };</code></td><td>deriving from it won't compile</td></tr><tr><td>name hiding</td><td><code class="k">using Log::print;</code></td><td>brings back the base versions of <code class="k">print</code></td></tr></table>
+    <div class="footer-rule"><span>2143 &middot; Week 10 &middot; due Tue Apr 6</span><span>page 9 of 9</span></div>
+  </section>
+
+</div>
