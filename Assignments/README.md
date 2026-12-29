@@ -8,6 +8,7 @@
 | Yes | [W02](./W02/) | Constructors, const, and static | Building valid objects | Feb 2nd @ 11:59 PM | 36 |
 | Yes | [Q02](./Q02/) | Constructors, const, and static | Second quiz, from Worksheet 02 | Feb 4th @ 1:50 PM | 38 |
 | Yes | [W03](./W03/) | Operator Overloading and Streams | Natural interfaces for value types | Feb 9th @ 11:59 PM | 43 |
+| Yes | [T01-Exam_1](./T01-Exam_1/) | Exam 1 Study Guide | What to know from weeks 1 to 3, code to write from scratch, and 21 practice questions | Feb 11th @ 12:30 PM | 45 |
 | Yes | [Q03](./Q03/) | Operator Overloading | Third quiz, from Worksheet 03 | Feb 18th @ 1:50 PM | 52 |
 | Yes | [W04](./W04/) | Lifetime and Copy Semantics | Who owns the memory? Destructors, deep copies, and the Rule of Three | Feb 23rd @ 11:59 PM | 57 |
 | Yes | [Q04](./Q04/) | Lifetime and Copy Semantics | Fourth quiz, from Worksheet 04 | Feb 25th @ 1:50 PM | 59 |
@@ -28,4 +29,4 @@
 | Yes | [W11](./W11/) | Designing with Objects | Cohesion and coupling, three SOLID principles, the Adapter, Composite, and Observer patterns, and unit testing | Apr 27th @ 11:59 PM | 120 |
 | Yes | [P03](./P03/) | Image Tool, Part 2 — Filters, Templates, and Kernels | Filter class hierarchy and polymorphic pipeline, a Matrix<T> class template, convolution kernels and Sobel edge detection; Strategy, Template Method, Adapter, Composite, and Factory patterns; unit tests | May 6th @ 11:59 PM | 129 |
 
-<sup>Last Updated: 2026-12-28 (Mon @ 15:35)</sup>
+<sup>Last Updated: 2026-12-28 (Mon @ 18:37)</sup>

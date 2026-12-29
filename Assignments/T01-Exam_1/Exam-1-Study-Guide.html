@@ -1,0 +1,634 @@
+<title>CS 2143: Exam 1 Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --paper: #f5f6f2;
+    --paper-line: #dfe3da;
+    --ink: #1c211d;
+    --ink-soft: #55605a;
+    --rule: #c7cec4;
+    --accent: #2f6f5e;
+    --accent-soft: #e4ede9;
+    --amber: #9c5a1f;
+    --amber-soft: #f3e6d6;
+    --code-bg: #eceee7;
+    --code-border: #d3d8cd;
+    --shadow: rgba(20, 30, 24, 0.18);
+    --wrap-bg: #e4e6de;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #14181a;
+      --paper-line: #23282a;
+      --ink: #e9ece6;
+      --ink-soft: #a9b3aa;
+      --rule: #3a413b;
+      --accent: #6fc2a8;
+      --accent-soft: #1c2f29;
+      --amber: #e0a25f;
+      --amber-soft: #332417;
+      --code-bg: #1c211f;
+      --code-border: #333b34;
+      --shadow: rgba(0, 0, 0, 0.5);
+      --wrap-bg: #0c0f0d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #14181a;
+    --paper-line: #23282a;
+    --ink: #e9ece6;
+    --ink-soft: #a9b3aa;
+    --rule: #3a413b;
+    --accent: #6fc2a8;
+    --accent-soft: #1c2f29;
+    --amber: #e0a25f;
+    --amber-soft: #332417;
+    --code-bg: #1c211f;
+    --code-border: #333b34;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --wrap-bg: #0c0f0d;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--wrap-bg);
+    color: var(--ink);
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    margin: 0;
+    padding: 2.5rem 1rem 4rem;
+  }
+
+  .wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.25rem;
+  }
+
+  .sheet {
+    width: 8.5in;
+    min-height: 11in;
+    flex: 0 0 auto;
+    background:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px),
+      var(--paper);
+    background-size: 0.25in 0.25in, 0.25in 0.25in, auto;
+    background-position: -1px -1px;
+    box-shadow: 0 12px 32px var(--shadow);
+    padding: 0.42in 0.62in;
+    position: relative;
+  }
+
+  .band {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.1in;
+    margin-bottom: 0.08in;
+  }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    font-family: "Archivo", sans-serif;
+    font-weight: 800;
+    font-size: 1.55rem;
+    letter-spacing: -0.01em;
+    margin: 0.05em 0 0;
+    text-wrap: balance;
+  }
+  .tagline {
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    margin-top: 0.08in;
+  }
+
+  .idbar {
+    display: flex;
+    gap: 1.4em;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.74rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.12in;
+    flex-wrap: wrap;
+  }
+  .idbar span { white-space: nowrap; }
+  .fill {
+    display: inline-block;
+    border-bottom: 1px solid var(--ink-soft);
+    min-width: 1.6in;
+    height: 1.05em;
+  }
+
+  .part-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0.1in 0 0.06in;
+  }
+  .part-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 0.04em 0.5em;
+  }
+  .part-title {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+  }
+  .part-note {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin-left: auto;
+  }
+
+  .copy {
+    font-size: 0.79rem;
+    line-height: 1.42;
+    margin: 0 0 0.08in;
+  }
+
+  ol.blanks {
+    margin: 0;
+    padding-left: 1.3em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.075in;
+  }
+  ol.blanks li {
+    font-size: 0.8rem;
+    line-height: 1.32;
+  }
+  .blank {
+    display: inline-block;
+    border-bottom: 1.3px solid var(--ink);
+    min-width: 1.15in;
+    height: 1em;
+    vertical-align: -0.15em;
+  }
+  code.k {
+    font-family: "JetBrains Mono", monospace;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 3px;
+    padding: 0.02em 0.32em;
+    font-size: 0.85em;
+  }
+
+  .wordbank {
+    margin-top: 0.08in;
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+    padding: 0.06in 0.14in;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.08in 0.3in;
+  }
+  .wordbank strong {
+    color: var(--ink);
+    font-family: "Source Sans 3", sans-serif;
+    font-weight: 600;
+    margin-right: 0.1in;
+  }
+
+  .snippet {
+    border-left: 3px solid var(--amber);
+    background: var(--amber-soft);
+    border-radius: 0 5px 5px 0;
+    padding: 0.06in 0.11in;
+    margin-bottom: 0.045in;
+  }
+  .snippet-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.04in;
+  }
+  pre {
+    margin: 0 0 0.06in;
+    overflow-x: auto;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0.06in 0.1in;
+  }
+  pre, pre code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.6rem;
+    line-height: 1.2;
+    color: var(--ink);
+    white-space: pre;
+  }
+  .prompt {
+    font-size: 0.73rem;
+    line-height: 1.26;
+  }
+  .answer-rule {
+    display: block;
+    border-bottom: 1px solid var(--ink-soft);
+    height: 0.17in;
+    margin-top: 0.03in;
+  }
+
+  .twocol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in;
+  }
+  .twocol .span2 { grid-column: 1 / -1; }
+
+  ol.saq {
+    margin: 0;
+    padding-left: 1.25em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05in;
+  }
+  ol.saq li {
+    font-size: 0.75rem;
+    line-height: 1.22;
+  }
+  ol.saq .answer-rule { margin-top: 0.02in; height: 0.11in; }
+  ol.saq .answer-rule + .answer-rule { margin-top: 0.03in; }
+
+  .diagram {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.62rem;
+    line-height: 1.3;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0.08in 0.14in;
+    margin: 0 0 0.08in;
+    white-space: pre;
+  }
+
+  .matchlist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05in;
+  }
+  .matchlist li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.3in;
+    font-size: 0.78rem;
+  }
+  .matchlist code.k { font-size: 0.82em; }
+  .verdict-blank {
+    display: inline-block;
+    border-bottom: 1.3px solid var(--ink);
+    min-width: 1.3in;
+    height: 1em;
+    flex: 0 0 auto;
+  }
+
+  .taskbox {
+    border: 1px dashed var(--rule);
+    border-radius: 5px;
+    background: var(--code-bg);
+    min-height: 1.9in;
+    padding: 0.08in 0.12in;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.62rem;
+    color: var(--ink-soft);
+    margin: 0 0 0.08in;
+  }
+  .taskbox .hint { font-style: italic; }
+
+  table.trace, table.cheat {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.74rem;
+    margin: 0 0 0.08in;
+  }
+  table.trace th, table.trace td,
+  table.cheat th, table.cheat td {
+    border: 1px solid var(--rule);
+    padding: 0.06in 0.09in;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.trace th, table.cheat th {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .predictgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in;
+    font-size: 0.75rem;
+  }
+  .predictgrid .obj { font-family: "JetBrains Mono", monospace; color: var(--accent); margin-bottom: 0.02in; }
+  .predictgrid dl { margin: 0; }
+  .predictgrid dt { display: inline-block; min-width: 0.6in; color: var(--ink-soft); }
+
+  .footer-rule {
+    position: absolute;
+    bottom: 0.3in;
+    left: 0.62in;
+    right: 0.62in;
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--rule);
+    padding-top: 0.06in;
+  }
+
+  @page { size: letter; margin: 0; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .wrap { gap: 0; align-items: stretch; }
+    .sheet {
+      box-shadow: none;
+      width: 8.5in;
+      min-height: 11in;
+      page-break-after: always;
+    }
+  }
+  @media (max-width: 9in) {
+    .sheet { width: 100%; min-width: 8.5in; }
+  }
+  pre, code, .diagram { font-variant-ligatures: none; }   /* show >= and != as typed */
+  .twocol { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }   /* long code lines must not squeeze the other column */
+  .compact table.cheat { font-size: 0.71rem; }   /* cheat-sheet page: tighter tables */
+  .compact table.cheat th, .compact table.cheat td { padding: 0.04in 0.08in; }
+</style>
+
+
+<div class="wrap">
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Exam 1 Study Guide</h1><div class="tagline">Weeks 1 to 3: what to know, what to be able to write, and practice for each part</div></div></div>
+<div class="snippet"><div class="snippet-head"><span>The exam</span><span>Thursday, February 11</span></div><table class="trace compact"><tr><th style="width:1.65in">When</th><th>What to bring</th><th>What's on it</th><th style="width:1.6in">What it's worth</th></tr><tr><td><strong>Thursday, February 11, 12:30 p.m.</strong>, in class (BO 103)</td><td>A pencil. Only the exam and a pencil can be on your desk. <strong>No calculators.</strong></td><td>Weeks 1 to 3: classes and natural interfaces. The exam is a <strong>subset</strong> of this guide.</td><td>The three exams together are 40% of your grade.</td></tr></table></div><p class="copy" style="margin-top:0.08in;"><strong>How to use this guide.</strong> Go down the checklists with a pencil, and only check a box if you could do it <strong>right now, on paper, with no notes</strong>. Study what's left. Then do the practice questions without your notes, and compare with a classmate. Most of them have code you can type in, so compile it and see if you were right. There's nothing to turn in.</p><p class="copy"><strong>Where to start.</strong> Look at what you missed on Quizzes 1 and 2 and on W01 to W03. Operators and streams, from week 3, haven't been on a quiz yet, so give them extra time. The <code class="k">Fraction</code> class from Tuesday's workshop uses all three weeks, so know it well. Most questions here give you a small piece of code and ask what it does, whether it compiles, or how to fix it. <strong>When you say no, always say why.</strong></p><div class="part-head"><span class="part-tag">week 1</span><span class="part-title">From struct to class</span><span class="part-note">W01</span></div><div class="twocol" style="gap:0.28in;align-items:start;margin-bottom:0.05in;"><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say what the compiler does, what the linker does, and which one a message came from</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say what each Git command in a turn-in does</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say the one difference between <code class="k">struct</code> and <code class="k">class</code></li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say which lines can use a private member, and which can't</li></ul><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Split a class into a header and a <code class="k">.cpp</code> file, with <code class="k">::</code></li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say what <code class="k">#pragma once</code> prevents</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Trace an array-based class, and write its member functions</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Explain encapsulation, and why private data makes a bug easier to find</li></ul></div><div class="part-head"><span class="part-tag">week 2</span><span class="part-title">Constructors, const, static</span><span class="part-note">W02</span></div><div class="twocol" style="gap:0.28in;align-items:start;margin-bottom:0.05in;"><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say which constructor runs, and when it isn't an object at all</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Write a member initializer list, and say when you must use one</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say what order the members are built in</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Delegate to another constructor</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Use <code class="k">this</code>, and return <code class="k">*this</code> so that calls can chain</li></ul><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Decide which member functions should be <code class="k">const</code></li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say what you can call on a <code class="k">const</code> object</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Trace a <code class="k">static</code> count, and say what a static function can't do</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Find a class's invariant, and the functions that could break it</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Use an <code class="k">enum class</code></li></ul></div><div class="part-head"><span class="part-tag">week 3</span><span class="part-title">Operators and Streams</span><span class="part-note">W03</span></div><div class="twocol" style="gap:0.28in;align-items:start;margin-bottom:0.05in;"><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say which overload runs, or why the call is ambiguous</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Rewrite an operator as a function call</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Decide if an operator is a member, a non-member, or a <code class="k">friend</code></li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Write <code class="k">+=</code>, and then write <code class="k">+</code> with it</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Write <code class="k">&lt;&lt;</code> so that it chains</li></ul><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Read with <code class="k">&gt;&gt;</code> in a loop, and say where it stops on bad input</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Write both versions of <code class="k">[]</code>, and say why there are two</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say what <code class="k">explicit</code> stops</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say what a defaulted <code class="k">&lt;=&gt;</code> compares, and in what order</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say which operators a class should <strong>not</strong> have</li></ul></div>
+<div class="footer-rule"><span>2143 &middot; Exam 1 study guide &middot; Thu February 11</span><span>page 1 of 10</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Exam 1 Study Guide</div></div></div>
+<div class="part-head"><span class="part-tag">words</span><span class="part-title">Words to Know</span><span class="part-note">say what each one means, in your own words</span></div><table class="trace compact"><tr><th style="width:1.15in">Topic</th><th>Words</th></tr><tr><td>Classes</td><td>class, object &middot; data member, member function &middot; public, private &middot; encapsulation, abstraction &middot; interface, implementation &middot; scope</td></tr><tr><td>Building objects</td><td>default, overloaded, delegating constructor &middot; member initializer list &middot; <code class="k">this</code> &middot; invariant</td></tr><tr><td>Promises</td><td><code class="k">const</code> member function &middot; <code class="k">const</code> reference &middot; static member &middot; <code class="k">enum class</code></td></tr><tr><td>Operators</td><td>overload &middot; ambiguous &middot; member, non-member, <code class="k">friend</code> &middot; conversion &middot; <code class="k">explicit</code> &middot; fail state</td></tr></table><div class="part-head"><span class="part-tag">code</span><span class="part-title">Write It from Scratch</span><span class="part-note">no notes, on paper</span></div><p class="copy" style="margin-bottom:0.04in;">For each one, write the code, and then check it against the second column. That's where most mistakes are.</p><table class="trace compact"><tr><th style="width:3.6in">Be able to write</th><th>Then check</th></tr><tr><td>A class definition, with private data and a public interface</td><td>The semicolon after the last brace; <code class="k">const</code> on every getter</td></tr><tr><td>Its member functions, in a <code class="k">.cpp</code> file</td><td><code class="k">ClassName::</code> on every one; <code class="k">const</code> again, but not <code class="k">static</code></td></tr><tr><td>A default constructor that delegates to another one</td><td>The rule about the data is checked in only one place</td></tr><tr><td>A constructor with an initializer list</td><td>The order of the declarations; members that are <code class="k">const</code></td></tr><tr><td><code class="k">+=</code>, and <code class="k">+</code> built on it</td><td><code class="k">+</code> leaves both of its operands alone</td></tr><tr><td><code class="k">&lt;&lt;</code> and <code class="k">&gt;&gt;</code></td><td>They return the stream; only <code class="k">&gt;&gt;</code> can change the object</td></tr><tr><td><code class="k">[]</code>, for a <code class="k">const</code> object and for one that isn't</td><td><code class="k">x[0] = 5;</code> really changes x</td></tr></table><div class="part-head"><span class="part-tag">practice</span><span class="part-title">Classes and Access</span></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 1</span><span>who catches it?</span></div><div class="prompt" style="margin-bottom:0.04in;">Class <code class="k">Fan</code> declares <code class="k">void on();</code>, <code class="k">bool isOn();</code>, and a private <code class="k">bool on_</code>. Write <strong>compiler</strong>, <strong>linker</strong>, <strong>warning</strong> (it still builds), or <strong>nobody</strong> (it builds, but it's wrong).</div><table class="trace"><tr><th style="width:2.9in">The mistake</th><th style="width:0.85in">Who?</th><th>Why?</th></tr><tr><td>There's no semicolon after the class</td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td>main calls <code class="k">on()</code>, but nobody ever wrote its body</td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td>The <code class="k">.cpp</code> file has <code class="k">void on() { on_ = true; }</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td>main calls <code class="k">isOn()</code> on a <code class="k">const Fan</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">if (speed = 5)</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">int speed_;</code> never gets a value, and a getter returns it</td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr></table></div>
+<div class="footer-rule"><span>2143 &middot; Exam 1 study guide &middot; Thu February 11</span><span>page 2 of 10</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Exam 1 Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 2</span><span>who can see it?</span></div><div class="twocol"><pre style="margin:0;"><code>class Locker {
+    int code_ = 1234;
+public:
+    int number = 0;
+    bool open(int code) {
+        return code == code_;
+    }
+    bool sameCode(const Locker &amp;other) {
+        return code_ == other.code_;
+    }
+private:
+    void reset() { code_ = 0; }
+};</code></pre><table class="trace"><tr><th>In main, with Lockers a and b</th><th style="width:0.55in">class</th><th style="width:0.6in">struct</th></tr><tr><td><code class="k">a.number = 12;</code></td><td style="height:0.24in;"></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">a.code_ = 9999;</code></td><td style="height:0.24in;"></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">a.open(1234);</code></td><td style="height:0.24in;"></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">a.reset();</code></td><td style="height:0.24in;"></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">a.sameCode(b);</code></td><td style="height:0.24in;"></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">cout &lt;&lt; a.code_;</code></td><td style="height:0.24in;"></td><td style="height:0.24in;"></td></tr></table></div><div style="height:0.07in;"></div><ol class="saq" style="gap:0.1in;"><li>Write y or n for each line. Then change the word <code class="k">class</code> to <code class="k">struct</code>, and answer again. Which lines changed, and why only those? <span class="answer-rule" style="height:0.19in;"></span></li><li><code class="k">sameCode</code> reads the private <code class="k">code_</code> of a different object. Why is that allowed? <span class="answer-rule" style="height:0.19in;"></span></li><li>Nobody outside can call <code class="k">reset()</code>. So what good is it? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 3</span><span>trace it</span></div><div class="twocol" style="margin-bottom:0.05in;"><pre style="margin:0;"><code>// Recent.h: remembers the last 3 numbers
+class Recent {
+public:
+    bool add(int value);
+    bool undo(int &amp;value);
+private:
+    int data_[3];
+    int size_ = 0;
+};
+bool Recent::undo(int &amp;value) {
+    if (size_ == 0) return false;
+    value = data_[--size_];
+    return true;
+}</code></pre><pre style="margin:0;"><code>bool Recent::add(int value) {
+    bool dropped = false;
+    if (size_ == 3) {
+        data_[0] = data_[1];
+        data_[1] = data_[2];
+        --size_;
+        dropped = true;
+    }
+    data_[size_++] = value;
+    return dropped;
+}</code></pre></div><table class="trace"><tr><th style="width:0.7in">Call</th><th style="width:0.75in">Returns</th><th style="width:0.55in">size_</th><th>Contents</th><th style="width:0.7in">Call</th><th style="width:0.75in">Returns</th><th style="width:0.55in">size_</th><th>Contents</th></tr><tr><td>add(4)</td><td>false</td><td>1</td><td>[4]</td><td>undo(v)</td><td style="height:0.24in;"></td><td style="height:0.24in;"></td><td style="height:0.24in;"></td></tr><tr><td>add(9)</td><td style="height:0.24in;"></td><td style="height:0.24in;"></td><td style="height:0.24in;"></td><td>add(5)</td><td style="height:0.24in;"></td><td style="height:0.24in;"></td><td style="height:0.24in;"></td></tr><tr><td>add(2)</td><td style="height:0.24in;"></td><td style="height:0.24in;"></td><td style="height:0.24in;"></td><td>add(1)</td><td style="height:0.24in;"></td><td style="height:0.24in;"></td><td style="height:0.24in;"></td></tr><tr><td>add(7)</td><td style="height:0.24in;"></td><td style="height:0.24in;"></td><td style="height:0.24in;"></td><td>add(8)</td><td style="height:0.24in;"></td><td style="height:0.24in;"></td><td style="height:0.24in;"></td></tr><tr><td>undo(v)</td><td style="height:0.24in;"></td><td style="height:0.24in;"></td><td style="height:0.24in;"></td><td>&nbsp;</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr></table><ol class="saq" style="gap:0.1in;"><li>What does <code class="k">add</code> return, in words? <span class="blank" style="min-width:2.4in;"></span> What's the invariant for <code class="k">size_</code>? <span class="blank" style="min-width:1.2in;"></span> </li></ol></div>
+<div class="footer-rule"><span>2143 &middot; Exam 1 study guide &middot; Thu February 11</span><span>page 3 of 10</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Exam 1 Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 4 &mdash; Write It</span><span>Tank.cpp</span></div><div class="twocol"><pre style="margin:0;"><code>// Tank.h
+#pragma once
+class Tank {     // rule: gallons_ is never negative
+public:
+    Tank();                   // empty
+    Tank(int gallons);        // negative means empty
+    int gallons() const;
+    Tank &amp;fill(int gallons);  // ignores a negative
+private:
+    int gallons_;
+};</code></pre><div class="taskbox" style="min-height:2.0in;"><span class="hint">all four functions, as they'd be in Tank.cpp</span></div></div><ol class="saq" style="gap:0.1in;"><li><code class="k">Tank a;</code> and then <code class="k">a.fill(40).fill(-5).fill(60);</code> Now <code class="k">a.gallons()</code> is <span class="blank" style="min-width:0.5in;"></span> . If <code class="k">fill</code> returned a <code class="k">Tank</code>, with no <code class="k">&amp;</code>, it would be <span class="blank" style="min-width:0.5in;"></span> . </li></ol></div><div class="part-head"><span class="part-tag">practice</span><span class="part-title">Constructors, const, and static</span></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 5</span><span>which ones run?</span></div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code>class Pizza {
+public:
+    Pizza() : Pizza("cheese") { cout &lt;&lt; "A"; }
+    Pizza(string top) : Pizza(top, 12) {
+        cout &lt;&lt; "B";
+    }
+    Pizza(string top, int size)
+        : top_(top), size_(size) {
+        ++made_;
+        cout &lt;&lt; "C";
+    }
+    static int made() { return made_; }
+private:
+    string top_;
+    int size_;
+    static int made_;    // starts at 0
+};</code></pre><div><table class="trace"><tr><th style="width:1.6in">Line</th><th>Prints</th></tr><tr><td><code class="k">Pizza a;</code></td><td style="height:0.27in;"></td></tr><tr><td><code class="k">Pizza b("ham");</code></td><td style="height:0.27in;"></td></tr><tr><td><code class="k">Pizza c("veg", 16);</code></td><td style="height:0.27in;"></td></tr><tr><td><code class="k">Pizza d();</code></td><td style="height:0.27in;"></td></tr><tr><td><code class="k">Pizza e[2];</code></td><td style="height:0.27in;"></td></tr></table><ol class="saq" style="gap:0.1in;"><li>Now <code class="k">Pizza::made()</code> is <span class="blank" style="min-width:0.5in;"></span> . </li><li>Why is <code class="k">++made_</code> in only one of the three? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 6</span><span>what gets built first?</span></div><div class="twocol" style="align-items:center;"><pre style="margin:0;"><code>class Part {
+public:
+    Part(string name) { cout &lt;&lt; name &lt;&lt; " "; }
+};
+class Desk {
+public:
+    Desk() : top_("top"), legs_("legs"),
+             drawer_("drawer") {
+        cout &lt;&lt; "desk ";
+    }
+private:
+    Part drawer_;
+    Part top_;
+    Part legs_;
+};</code></pre><ol class="saq" style="gap:0.1in;"><li>What does <code class="k">Desk d;</code> print? <span class="answer-rule" style="height:0.19in;"></span></li><li>What decides the order? <span class="answer-rule" style="height:0.19in;"></span></li><li>Take out the whole initializer list. Now it doesn't compile. Why not? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li></ol></div></div>
+<div class="footer-rule"><span>2143 &middot; Exam 1 study guide &middot; Thu February 11</span><span>page 4 of 10</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Exam 1 Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 7</span><span>what's wrong?</span></div><div class="twocol" style="margin-bottom:0.04in;"><div><strong style="font-size:0.75rem;">Case A</strong><pre style="margin:0;"><code>class Domino {
+public:
+    Domino(int a, int b) : a_(a), b_(b) {}
+private:
+    int a_, b_;
+};
+// Domino hand[7];</code></pre></div><div><strong style="font-size:0.75rem;">Case B</strong><pre style="margin:0;"><code>class Rug {
+public:
+    Rug(int side) : w_(side), h_(side) {}
+    Rug(int w, int h = 1) : w_(w), h_(h) {}
+private:
+    int w_, h_;
+};
+// Rug r(3);</code></pre></div></div><div class="twocol" style="margin-bottom:0.04in;"><div><strong style="font-size:0.75rem;">Case C</strong><pre style="margin:0;"><code>class Order {
+public:
+    Order(double price, int count)
+        : price_(price), count_(count),
+          total_(price_ * count_) {}
+private:
+    double total_;
+    double price_;
+    int count_;
+};</code></pre></div><div><strong style="font-size:0.75rem;">Case D</strong><pre style="margin:0;"><code>class Plant {
+public:
+    Plant(string name) {
+        string name_ = name;
+    }
+    string name() const { return name_; }
+private:
+    string name_;
+};
+// Plant p("Fern"); cout &lt;&lt; p.name();</code></pre></div></div><table class="trace"><tr><th style="width:0.5in">Case</th><th style="width:0.85in">Compiles?</th><th>What's wrong, and how would you fix it?</th></tr><tr><td>A</td><td style="height:0.3in;"></td><td style="height:0.3in;"></td></tr><tr><td>B</td><td style="height:0.3in;"></td><td style="height:0.3in;"></td></tr><tr><td>C</td><td style="height:0.3in;"></td><td style="height:0.3in;"></td></tr><tr><td>D</td><td style="height:0.3in;"></td><td style="height:0.3in;"></td></tr></table></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 8</span><span>const and static</span></div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code>class Elevator {     // rule: floor_ is 1 to 10
+public:
+    Elevator(int floor) : floor_(floor) {
+        ++count_;
+    }
+    int floor() const { return floor_; }
+    int next() { return floor_ + 1; }
+    void up() { ++floor_; }
+    void goTo(int f) {
+        if (f &gt;= 1 &amp;&amp; f &lt;= 10) floor_ = f;
+    }
+    static int count() { return count_; }
+private:
+    int floor_;
+    static int count_;
+};</code></pre><div><div class="prompt" style="margin-bottom:0.04in;"><code class="k">Elevator e(9);</code> and <code class="k">const Elevator c(4);</code></div><table class="trace"><tr><th style="width:1.45in">Line</th><th style="width:0.6in">y / n</th><th>If not, why?</th></tr><tr><td><code class="k">e.up();</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">c.floor();</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">c.goTo(5);</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">c.next();</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">c.count();</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">Elevator::floor();</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr></table></div></div><ol class="saq" style="gap:0.1in;"><li>One of those should compile, and it's the class's fault that it doesn't. Which one, and what's the fix? <span class="answer-rule" style="height:0.19in;"></span></li><li>Which <strong>two</strong> members can break the rule about <code class="k">floor_</code>? How would you fix them, and write the check only once? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li><li>Why can't <code class="k">count()</code> use <code class="k">floor_</code>? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div>
+<div class="footer-rule"><span>2143 &middot; Exam 1 study guide &middot; Thu February 11</span><span>page 5 of 10</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Exam 1 Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 9</span><span>one after another</span></div><div class="twocol" style="align-items:center;"><pre style="margin:0;"><code>class Package {
+public:
+    Package() : id_(next_) { ++next_; }
+    int id() const { return id_; }
+private:
+    const int id_;
+    static int next_;
+};
+int Package::next_ = 100;</code></pre><div><div class="prompt" style="margin-bottom:0.04in;"><code class="k">Package a, b;</code> and then <code class="k">Package box[3];</code> and then <code class="k">Package c;</code></div><table class="trace"><tr><th style="width:0.45in"></th><th>a</th><th>b</th><th>box[0]</th><th>box[2]</th><th>c</th></tr><tr><td>id()</td><td style="height:0.25in;"></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr></table><ol class="saq" style="gap:0.1in;"><li>Why is <code class="k">id_</code> const, but <code class="k">next_</code> static? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li><li>Could you write <code class="k">{ id_ = next_; }</code> in place of the initializer list? Why? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 10 &mdash; Write It</span><span>a traffic light</span></div><div class="prompt" style="margin-bottom:0.04in;">Write an <code class="k">enum class Light</code> with Red, Green, and Yellow. Then write <code class="k">Light next(Light now)</code>: green comes after red, yellow after green, and red after yellow.</div><div class="twocol"><div class="taskbox" style="min-height:1.35in;"></div><table class="trace"><tr><th>Line</th><th style="width:0.6in">y / n</th></tr><tr><td><code class="k">Light a = Red;</code></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">Light b = Light::Red;</code></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">int n = Light::Green;</code></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">if (b == Light::Yellow)</code></td><td style="height:0.25in;"></td></tr></table></div></div><div class="part-head"><span class="part-tag">practice</span><span class="part-title">Operators and Streams</span><span class="part-note">not on a quiz yet</span></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 11</span><span>which overload?</span></div><div class="prompt" style="margin-bottom:0.04in;">Each <code class="k">f</code> prints the type of its parameter: <code class="k">f(int)</code>, <code class="k">f(double)</code>, <code class="k">f(char)</code>, <code class="k">f(bool)</code>, and <code class="k">f(const string &amp;)</code>.</div><table class="trace"><tr><th style="width:1.5in">Call</th><th>Prints</th><th style="width:1.6in">Call</th><th>Prints</th></tr><tr><td><code class="k">f(5);</code></td><td style="height:0.25in;"></td><td><code class="k">f('5' + 1);</code></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">f('5');</code></td><td style="height:0.25in;"></td><td><code class="k">f(string("5"));</code></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">f(5.0f);</code></td><td style="height:0.25in;"></td><td><code class="k">f(5 &gt; 3);</code></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">f("5");</code></td><td style="height:0.25in;"></td><td><code class="k">f(5L);</code> (a long)</td><td style="height:0.25in;"></td></tr></table><ol class="saq" style="gap:0.1in;"><li>One of them is a surprise, and one doesn't compile. Explain both. <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li></ol></div>
+<div class="footer-rule"><span>2143 &middot; Exam 1 study guide &middot; Thu February 11</span><span>page 6 of 10</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Exam 1 Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Class Length</span><span>for Questions 12 and 13</span></div><div class="twocol"><pre style="margin:0;"><code>class Length {
+public:
+    Length(int feet, int inches);
+    int feet() const;
+    int inches() const;             // 0 to 11
+    Length &amp;operator+=(const Length &amp;other);
+    auto operator&lt;=&gt;(const Length &amp;) const = default;
+private:
+    int total_;                     // in inches
+};</code></pre><pre style="margin:0;"><code>Length operator+(Length a, const Length &amp;b);
+Length operator*(Length a, int n);
+Length operator*(int n, Length a);
+
+ostream &amp;operator&lt;&lt;(ostream &amp;out,
+                    const Length &amp;x) {
+    return out &lt;&lt; x.feet() &lt;&lt; "' "
+               &lt;&lt; x.inches() &lt;&lt; "\"";
+}</code></pre></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 12</span><span>it's only a function</span></div><div class="prompt" style="margin-bottom:0.04in;">Lengths a and b, and <code class="k">vector&lt;Length&gt; p</code>. Rewrite each one as a normal function call.</div><table class="trace"><tr><th style="width:0.8in">Operator</th><th>As a function call</th><th style="width:1.2in">Operator</th><th>As a function call</th></tr><tr><td><code class="k">a + b</code></td><td><code class="k">operator+(a, b)</code></td><td><code class="k">3 * a</code></td><td style="height:0.28in;"></td></tr><tr><td><code class="k">a += b</code></td><td style="height:0.28in;"></td><td><code class="k">cout &lt;&lt; a</code></td><td style="height:0.28in;"></td></tr><tr><td><code class="k">p[2]</code></td><td style="height:0.28in;"></td><td><code class="k">cout &lt;&lt; a &lt;&lt; b</code></td><td style="height:0.28in;"></td></tr></table><ol class="saq" style="gap:0.1in;"><li>Why isn't <code class="k">&lt;&lt;</code> a <code class="k">friend</code> here? <span class="answer-rule" style="height:0.19in;"></span></li><li>Why are there two versions of <code class="k">*</code>? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 13</span><span>predict it</span></div><div class="twocol" style="align-items:center;"><pre style="margin:0;"><code>Length a(5, 3);
+Length b(0, 30);
+Length c = a + b;
+cout &lt;&lt; b &lt;&lt; ", " &lt;&lt; c &lt;&lt; "\n";      // line 1
+a += c;
+cout &lt;&lt; a &lt;&lt; ", " &lt;&lt; 2 * b &lt;&lt; "\n";  // line 2
+cout &lt;&lt; (b &lt; c)
+     &lt;&lt; (Length(1, 0) == Length(0, 12));</code></pre><ol class="saq" style="gap:0.1in;"><li>Line 1: <span class="blank" style="min-width:1.8in;"></span> </li><li>Line 2: <span class="blank" style="min-width:1.8in;"></span> </li><li>The last one: <span class="blank" style="min-width:0.8in;"></span> </li><li>Write <code class="k">operator+</code>. Use <code class="k">+=</code>. <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li></ol></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 14</span><span>what's wrong with the operator?</span></div><div class="prompt" style="margin-bottom:0.04in;">Each one is a member of class <code class="k">Points</code>, which has an <code class="k">int v_</code>, except for the last.</div><table class="trace"><tr><th style="width:2.75in">Code</th><th>What goes wrong?</th><th>What's the fix?</th></tr><tr><td><code class="k">Points operator+(const Points &amp;o)</code><br><code class="k">{ v_ += o.v_; return *this; }</code><br>and then <code class="k">c = a + b;</code></td><td style="height:0.4in;"></td><td style="height:0.4in;"></td></tr><tr><td><code class="k">bool operator==(const Points &amp;o)</code><br><code class="k">{ return v_ == o.v_; }</code><br>and <code class="k">a</code> is a <code class="k">const Points &amp;</code> in <code class="k">a == b</code></td><td style="height:0.4in;"></td><td style="height:0.4in;"></td></tr><tr><td><code class="k">Points operator*(int n) const;</code><br>and then <code class="k">b = 2 * a;</code></td><td style="height:0.4in;"></td><td style="height:0.4in;"></td></tr><tr><td><code class="k">istream &amp;operator&gt;&gt;(istream &amp;in,</code><br>&nbsp;&nbsp;<code class="k">const Points &amp;p);</code></td><td style="height:0.4in;"></td><td style="height:0.4in;"></td></tr></table></div>
+<div class="footer-rule"><span>2143 &middot; Exam 1 study guide &middot; Thu February 11</span><span>page 7 of 10</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Exam 1 Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 15</span><span>reading a file</span></div><div class="twocol" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;"><pre style="margin:0;"><code>string name;
+int score = 0, count = 0, sum = 0;
+while (in &gt;&gt; name &gt;&gt; score) {
+    ++count;
+    sum += score;
+}</code></pre><pre style="margin:0;"><code>Ana 90
+Ben 85
+Cal x7
+Dee 70</code></pre></div><ol class="saq" style="gap:0.1in;"><li>When the loop ends, <code class="k">count</code> is <span class="blank" style="min-width:0.5in;"></span> , <code class="k">sum</code> is <span class="blank" style="min-width:0.5in;"></span> , and <code class="k">name</code> is <span class="blank" style="min-width:0.7in;"></span> . </li><li>Dee's line is fine. Why doesn't it get read? <span class="answer-rule" style="height:0.19in;"></span></li><li>Why is it better to test <code class="k">in &gt;&gt; name &gt;&gt; score</code> than to test <code class="k">!in.eof()</code>? <span class="answer-rule" style="height:0.19in;"></span></li><li>Say Ben's score was 85.5. How many people get counted? <span class="blank" style="min-width:0.5in;"></span> What does <code class="k">name</code> hold after the loop? <span class="blank" style="min-width:0.7in;"></span> </li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 16 &mdash; Write It</span><span>a route</span></div><div class="prompt" style="margin-bottom:0.04in;">Write a <code class="k">Route</code> class that keeps a <code class="k">vector&lt;string&gt;</code> of stops. Give it <code class="k">+=</code> to add a stop, both versions of <code class="k">[]</code>, a <code class="k">size()</code>, and <code class="k">&lt;&lt;</code>, which prints <code class="k">1. Waco</code> and so on, one stop on each line. <code class="k">(r += "Waco") += "Austin";</code> has to work, and so does <code class="k">r[0] = "Temple";</code>.</div><div class="taskbox" style="min-height:2.7in;"></div><ol class="saq" style="gap:0.1in;"><li>Which of your functions needed the <code class="k">const</code> version of <code class="k">[]</code>? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 17</span><span>six for one</span></div><div class="prompt" style="margin-bottom:0.04in;"><code class="k">class Seat</code> has <code class="k">char row_;</code> and then <code class="k">int number_;</code>, and a defaulted <code class="k">&lt;=&gt;</code>. Write true or false.</div><table class="trace"><tr><th style="width:2.3in">Expression</th><th style="width:0.6in">T / F</th><th style="width:2.3in">Expression</th><th style="width:0.6in">T / F</th></tr><tr><td><code class="k">Seat('B', 12) &lt; Seat('C', 2)</code></td><td style="height:0.25in;"></td><td><code class="k">Seat('A', 9) &gt;= Seat('A', 9)</code></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">Seat('B', 12) &lt; Seat('B', 2)</code></td><td style="height:0.25in;"></td><td><code class="k">Seat('D', 1) != Seat('D', 11)</code></td><td style="height:0.25in;"></td></tr></table><ol class="saq" style="gap:0.1in;"><li>What changes if <code class="k">number_</code> is declared first? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div>
+<div class="footer-rule"><span>2143 &middot; Exam 1 study guide &middot; Thu February 11</span><span>page 8 of 10</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Exam 1 Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 18</span><span>explicit</span></div><div class="prompt" style="margin-bottom:0.04in;">Write y or n for the class as it is now, and then with <code class="k">explicit</code> on the constructor.</div><div class="twocol"><pre style="margin:0;"><code>class Meters {
+public:
+    Meters(double m) : m_(m) {}
+    double value() const { return m_; }
+    bool operator==(const Meters &amp;) const = default;
+private:
+    double m_;
+};
+Meters operator+(const Meters &amp;a, const Meters &amp;b);
+void print(const Meters &amp;m);
+// Meters a(5.0);</code></pre><table class="trace"><tr><th>Compiles?</th><th style="width:0.5in">now</th><th style="width:0.75in">explicit</th></tr><tr><td><code class="k">Meters b(2.5);</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">Meters b = 2.5;</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">print(2.5);</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">print(Meters(2.5));</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">1.5 + a;</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">a == 5.0;</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr></table></div><div style="height:0.07in;"></div><ol class="saq" style="gap:0.1in;"><li>Suppose <code class="k">+</code> were a <strong>member</strong> of the class above, with no <code class="k">explicit</code>. Would <code class="k">1.5 + a</code> still compile? <span class="blank" style="min-width:0.5in;"></span> Why? <span class="answer-rule" style="height:0.19in;"></span></li><li>Would you make this constructor <code class="k">explicit</code>? Give your reason. <span class="answer-rule" style="height:0.19in;"></span></li></ol></div><div class="part-head"><span class="part-tag">practice</span><span class="part-title">Putting It Together</span></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 19</span><span>from usage to class</span></div><div class="twocol" style="align-items:center;margin-bottom:0.06in;"><pre style="margin:0;"><code>Concert c0;
+Concert c1("Muse", "Dallas", 8500);
+const Concert c2("Weezer", "Austin");
+c1.setDate("Oct 4");
+c1.sell(12).sell(3);
+cout &lt;&lt; c2.getCity() &lt;&lt; "\n";
+if (c1 &lt; c2) {              // by band name
+    cout &lt;&lt; c1 &lt;&lt; "\n";     // the band name
+}</code></pre><div><div class="prompt" style="margin-bottom:0;">Nobody gave you the class. Work backward from how it's used, and write the <strong>definition</strong>: every data member and its type, and a declaration for every function. You don't need the bodies. If a line leaves you guessing, say so in a comment.</div></div></div><div class="taskbox" style="min-height:3.3in;"><span class="hint">class Concert {</span></div></div>
+<div class="footer-rule"><span>2143 &middot; Exam 1 study guide &middot; Thu February 11</span><span>page 9 of 10</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Exam 1 Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 20 &mdash; True or False</span><span>if it's false, fix it</span></div><table class="trace"><tr><th style="width:3.7in"></th><th style="width:0.55in">T / F</th><th>If it's false, what would make it true?</th></tr><tr><td>A <code class="k">struct</code> can have private members and constructors.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td>If you write <code class="k">X(int)</code>, you still get a default constructor for free.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td>You can call a static member function without an object.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td>A <code class="k">const</code> member function can call any other member function.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td>Members are built in the order of the initializer list.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td>Two functions can differ only in their return type.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td><code class="k">a + b</code> should change a.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td>You can change what <code class="k">+</code> does for two ints.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td>A <code class="k">friend</code> function is a member of the class.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td><code class="k">a &lt; b</code> works for any class, even if you don't write anything.</td><td>T / F</td><td style="height:0.25in;"></td></tr></table></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 21</span><span>in your own words</span></div><ol class="saq" style="gap:0.1in;"><li>A class has a private <code class="k">age_</code>, a <code class="k">getAge()</code>, and a <code class="k">setAge(int)</code> that takes any number. Is that encapsulation? What's missing? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li><li>Name two operators that make sense for a <code class="k">Date</code>, and two that don't. What's your rule for deciding? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li><li>Why pass a big object as <code class="k">const X &amp;</code>, and not as <code class="k">X</code> or <code class="k">X &amp;</code>? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li></ol></div>
+<div class="footer-rule"><span>2143 &middot; Exam 1 study guide &middot; Thu February 11</span><span>page 10 of 10</span></div>
+</section>
+
+</div>
