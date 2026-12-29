@@ -1,0 +1,864 @@
+<title>CS 2143: Final Exam Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --paper: #f5f6f2;
+    --paper-line: #dfe3da;
+    --ink: #1c211d;
+    --ink-soft: #55605a;
+    --rule: #c7cec4;
+    --accent: #2f6f5e;
+    --accent-soft: #e4ede9;
+    --amber: #9c5a1f;
+    --amber-soft: #f3e6d6;
+    --code-bg: #eceee7;
+    --code-border: #d3d8cd;
+    --shadow: rgba(20, 30, 24, 0.18);
+    --wrap-bg: #e4e6de;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #14181a;
+      --paper-line: #23282a;
+      --ink: #e9ece6;
+      --ink-soft: #a9b3aa;
+      --rule: #3a413b;
+      --accent: #6fc2a8;
+      --accent-soft: #1c2f29;
+      --amber: #e0a25f;
+      --amber-soft: #332417;
+      --code-bg: #1c211f;
+      --code-border: #333b34;
+      --shadow: rgba(0, 0, 0, 0.5);
+      --wrap-bg: #0c0f0d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #14181a;
+    --paper-line: #23282a;
+    --ink: #e9ece6;
+    --ink-soft: #a9b3aa;
+    --rule: #3a413b;
+    --accent: #6fc2a8;
+    --accent-soft: #1c2f29;
+    --amber: #e0a25f;
+    --amber-soft: #332417;
+    --code-bg: #1c211f;
+    --code-border: #333b34;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --wrap-bg: #0c0f0d;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--wrap-bg);
+    color: var(--ink);
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    margin: 0;
+    padding: 2.5rem 1rem 4rem;
+  }
+
+  .wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.25rem;
+  }
+
+  .sheet {
+    width: 8.5in;
+    min-height: 11in;
+    flex: 0 0 auto;
+    background:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px),
+      var(--paper);
+    background-size: 0.25in 0.25in, 0.25in 0.25in, auto;
+    background-position: -1px -1px;
+    box-shadow: 0 12px 32px var(--shadow);
+    padding: 0.42in 0.62in;
+    position: relative;
+  }
+
+  .band {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.1in;
+    margin-bottom: 0.08in;
+  }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    font-family: "Archivo", sans-serif;
+    font-weight: 800;
+    font-size: 1.55rem;
+    letter-spacing: -0.01em;
+    margin: 0.05em 0 0;
+    text-wrap: balance;
+  }
+  .tagline {
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    margin-top: 0.08in;
+  }
+
+  .idbar {
+    display: flex;
+    gap: 1.4em;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.74rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.12in;
+    flex-wrap: wrap;
+  }
+  .idbar span { white-space: nowrap; }
+  .fill {
+    display: inline-block;
+    border-bottom: 1px solid var(--ink-soft);
+    min-width: 1.6in;
+    height: 1.05em;
+  }
+
+  .part-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0.1in 0 0.06in;
+  }
+  .part-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 0.04em 0.5em;
+  }
+  .part-title {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+  }
+  .part-note {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin-left: auto;
+  }
+
+  .copy {
+    font-size: 0.79rem;
+    line-height: 1.42;
+    margin: 0 0 0.08in;
+  }
+
+  ol.blanks {
+    margin: 0;
+    padding-left: 1.3em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.075in;
+  }
+  ol.blanks li {
+    font-size: 0.8rem;
+    line-height: 1.32;
+  }
+  .blank {
+    display: inline-block;
+    border-bottom: 1.3px solid var(--ink);
+    min-width: 1.15in;
+    height: 1em;
+    vertical-align: -0.15em;
+  }
+  code.k {
+    font-family: "JetBrains Mono", monospace;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 3px;
+    padding: 0.02em 0.32em;
+    font-size: 0.85em;
+  }
+
+  .wordbank {
+    margin-top: 0.08in;
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+    padding: 0.06in 0.14in;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.08in 0.3in;
+  }
+  .wordbank strong {
+    color: var(--ink);
+    font-family: "Source Sans 3", sans-serif;
+    font-weight: 600;
+    margin-right: 0.1in;
+  }
+
+  .snippet {
+    border-left: 3px solid var(--amber);
+    background: var(--amber-soft);
+    border-radius: 0 5px 5px 0;
+    padding: 0.06in 0.11in;
+    margin-bottom: 0.045in;
+  }
+  .snippet-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.04in;
+  }
+  pre {
+    margin: 0 0 0.06in;
+    overflow-x: auto;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0.06in 0.1in;
+  }
+  pre, pre code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.6rem;
+    line-height: 1.2;
+    color: var(--ink);
+    white-space: pre;
+  }
+  .prompt {
+    font-size: 0.73rem;
+    line-height: 1.26;
+  }
+  .answer-rule {
+    display: block;
+    border-bottom: 1px solid var(--ink-soft);
+    height: 0.17in;
+    margin-top: 0.03in;
+  }
+
+  .twocol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in;
+  }
+  .twocol .span2 { grid-column: 1 / -1; }
+
+  ol.saq {
+    margin: 0;
+    padding-left: 1.25em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05in;
+  }
+  ol.saq li {
+    font-size: 0.75rem;
+    line-height: 1.22;
+  }
+  ol.saq .answer-rule { margin-top: 0.02in; height: 0.11in; }
+  ol.saq .answer-rule + .answer-rule { margin-top: 0.03in; }
+
+  .diagram {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.62rem;
+    line-height: 1.3;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0.08in 0.14in;
+    margin: 0 0 0.08in;
+    white-space: pre;
+  }
+
+  .matchlist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05in;
+  }
+  .matchlist li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.3in;
+    font-size: 0.78rem;
+  }
+  .matchlist code.k { font-size: 0.82em; }
+  .verdict-blank {
+    display: inline-block;
+    border-bottom: 1.3px solid var(--ink);
+    min-width: 1.3in;
+    height: 1em;
+    flex: 0 0 auto;
+  }
+
+  .taskbox {
+    border: 1px dashed var(--rule);
+    border-radius: 5px;
+    background: var(--code-bg);
+    min-height: 1.9in;
+    padding: 0.08in 0.12in;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.62rem;
+    color: var(--ink-soft);
+    margin: 0 0 0.08in;
+  }
+  .taskbox .hint { font-style: italic; }
+
+  table.trace, table.cheat {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.74rem;
+    margin: 0 0 0.08in;
+  }
+  table.trace th, table.trace td,
+  table.cheat th, table.cheat td {
+    border: 1px solid var(--rule);
+    padding: 0.06in 0.09in;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.trace th, table.cheat th {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .predictgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in;
+    font-size: 0.75rem;
+  }
+  .predictgrid .obj { font-family: "JetBrains Mono", monospace; color: var(--accent); margin-bottom: 0.02in; }
+  .predictgrid dl { margin: 0; }
+  .predictgrid dt { display: inline-block; min-width: 0.6in; color: var(--ink-soft); }
+
+  .footer-rule {
+    position: absolute;
+    bottom: 0.3in;
+    left: 0.62in;
+    right: 0.62in;
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--rule);
+    padding-top: 0.06in;
+  }
+
+  @page { size: letter; margin: 0; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .wrap { gap: 0; align-items: stretch; }
+    .sheet {
+      box-shadow: none;
+      width: 8.5in;
+      min-height: 11in;
+      page-break-after: always;
+    }
+  }
+  @media (max-width: 9in) {
+    .sheet { width: 100%; min-width: 8.5in; }
+  }
+  pre, code, .diagram { font-variant-ligatures: none; }   /* show >= and != as typed */
+  .twocol { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }   /* long code lines must not squeeze the other column */
+  .compact table.cheat { font-size: 0.71rem; }   /* cheat-sheet page: tighter tables */
+  .compact table.cheat th, .compact table.cheat td { padding: 0.04in 0.08in; }
+</style>
+
+
+<div class="wrap">
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Final Exam Study Guide</h1><div class="tagline">The whole course, in C++ and in Python: what to know, what to be able to write, and practice for each part</div></div></div>
+<div class="snippet"><div class="snippet-head"><span>The exam</span><span>Thursday, May 13</span></div><table class="trace compact"><tr><th style="width:1.65in">When</th><th>What to bring</th><th>What's on it</th><th style="width:1.7in">What it's worth</th></tr><tr><td><strong>Thursday, May 13, 10:30 a.m. to 12:30 p.m.</strong></td><td>A pencil. Only the exam and a pencil can be on your desk. <strong>No calculators.</strong></td><td>The whole course, in C++ <strong>and in Python</strong>. The exam is a <strong>subset</strong> of this guide.</td><td>15% of your grade. It might also help with a missed exam: see the README.</td></tr></table></div><p class="copy" style="margin-top:0.08in;"><strong>How to use this guide.</strong> Go down the checklists with a pencil, and only check a box if you could do it <strong>right now, on paper, with no notes</strong>. Study what's left. Then do the practice questions without your notes, and compare with a classmate. Run the code, and see if you were right. There's nothing to turn in. To save space, the C++ leaves out <code class="k">std::</code>, except on <code class="k">std::move</code>.</p><p class="copy"><strong>Where to start.</strong> Python hasn't been on a quiz or an exam yet, so half of this guide is Python. For the C++, start with what you missed on Exams 1, 2, and 3. Their study guides are still good practice. <strong>When you say no, always say why.</strong></p><div class="part-head"><span class="part-tag">unit 1</span><span class="part-title">Classes</span><span class="part-note">weeks 1&ndash;3 &middot; W01&ndash;W03 &middot; Exam 1</span></div><div class="twocol" style="gap:0.28in;align-items:start;margin-bottom:0.05in;"><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say what <code class="k">public</code> and <code class="k">private</code> are for</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Write constructors with an initializer list, and <code class="k">explicit</code></li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say what <code class="k">const</code> allows, and put it where it belongs</li></ul><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Tell static members from ordinary ones</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Overload <code class="k">+</code>, <code class="k">+=</code>, <code class="k">==</code>, <code class="k">&lt;</code>, <code class="k">[ ]</code>, and <code class="k">&lt;&lt;</code></li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say which operators belong in the class, and which outside</li></ul></div><div class="part-head"><span class="part-tag">unit 2</span><span class="part-title">Lifetime and Ownership</span><span class="part-note">weeks 5&ndash;8 &middot; W04&ndash;W07 &middot; Exam 2</span></div><div class="twocol" style="gap:0.28in;align-items:start;margin-bottom:0.05in;"><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say when each object is built and destroyed</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Tell a shallow copy from a deep copy, and write a deep one</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say when something is copied, and when it's moved</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Use the Rule of Zero, and say when you need all five</li></ul><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Choose a value, <code class="k">unique_ptr</code>, <code class="k">shared_ptr</code>, or a reference</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Follow an exception, and say what gets cleaned up</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Tell association, aggregation, and composition apart</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Read a UML diagram, and write the class from it</li></ul></div><div class="part-head"><span class="part-tag">unit 3</span><span class="part-title">Polymorphism, Templates, and Design</span><span class="part-note">weeks 10&ndash;13 &middot; W08&ndash;W11 &middot; Exam 3</span></div><div class="twocol" style="gap:0.28in;align-items:start;margin-bottom:0.05in;"><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Tell is-a from has-a, and pick one</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say which version runs, with and without <code class="k">virtual</code></li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Write an abstract class, and a class derived from it</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Spot slicing, and a missing virtual destructor</li></ul><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Write a template, and say what T has to be able to do</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Use a <code class="k">vector</code>, a <code class="k">map</code>, and an algorithm with a lambda</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Compare two designs, and say what a change would cost</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Name Strategy, Factory, Adapter, Composite, and Observer</li></ul></div><div class="part-head"><span class="part-tag">unit 4</span><span class="part-title">Python</span><span class="part-note">weeks 13&ndash;15 &middot; not on an exam yet</span></div><div class="twocol" style="gap:0.28in;align-items:start;margin-bottom:0.05in;"><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say what <code class="k">self</code> is, and write <code class="k">__init__</code></li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Tell class attributes from instance attributes</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say what <code class="k">=</code> does with an object, and tell <code class="k">is</code> from <code class="k">==</code></li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Write <code class="k">__str__</code> and <code class="k">__repr__</code>, and say who calls them</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Use <code class="k">_name</code> and <code class="k">@property</code>, with and without a setter</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Write a class method that builds an object</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say when a static method is enough</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say what <code class="k">@dataclass</code> writes for you</li></ul><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Write <code class="k">__eq__</code>, <code class="k">__add__</code>, <code class="k">__len__</code>, <code class="k">__getitem__</code>, <code class="k">__iter__</code>, and <code class="k">__contains__</code></li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Override a method, and use <code class="k">super()</code></li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Explain duck typing, and what can go wrong</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Tell an abstract base class from a Protocol</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Build a class out of other objects, and pass them in</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Import from a module, and use the main guard</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say when an object goes away, in both languages</li></ul></div>
+<div class="footer-rule"><span>2143 &middot; Final exam study guide &middot; Thu May 13</span><span>page 1 of 16</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Final Exam Study Guide</div></div></div>
+<div class="part-head"><span class="part-tag">words</span><span class="part-title">Words to Know</span><span class="part-note">say what each one means, in your own words</span></div><table class="trace compact"><tr><th style="width:0.5in">Unit</th><th>Words</th></tr><tr><td>1</td><td>class, object &middot; encapsulation &middot; invariant &middot; initializer list &middot; <code class="k">const</code>, <code class="k">static</code>, <code class="k">explicit</code> &middot; overload</td></tr><tr><td>2</td><td>stack, heap &middot; destructor &middot; dangling pointer, leak &middot; lvalue, rvalue &middot; RAII &middot; ownership &middot; association, aggregation, composition</td></tr><tr><td>3</td><td>base, derived &middot; override &middot; abstract, interface &middot; slicing &middot; template &middot; iterator, lambda &middot; cohesion, coupling &middot; unit test</td></tr><tr><td>4</td><td><code class="k">self</code>, <code class="k">cls</code> &middot; dunder method &middot; property &middot; decorator &middot; duck typing &middot; Protocol &middot; module, package &middot; garbage collection</td></tr></table><p class="copy" style="margin-top:0.08in;"><strong>Know the difference:</strong> copy and move &middot; <code class="k">unique_ptr</code> and <code class="k">shared_ptr</code> &middot; overload and override &middot; template and virtual function &middot; <code class="k">is</code> and <code class="k">==</code> &middot; <code class="k">__str__</code> and <code class="k">__repr__</code> &middot; class method and static method &middot; ABC and Protocol.</p><div class="part-head"><span class="part-tag">code</span><span class="part-title">Write It from Scratch</span><span class="part-note">no notes, on paper</span></div><p class="copy" style="margin-bottom:0.04in;">For each one, write the code, and then check it against the second column. That's where most mistakes are.</p><table class="trace compact"><tr><th style="width:3.2in">Be able to write</th><th>Then check</th></tr><tr><td><strong>C++:</strong> a small class with <code class="k">+=</code>, <code class="k">+</code>, and <code class="k">&lt;&lt;</code></td><td><code class="k">const</code> where it belongs; <code class="k">+=</code> returns <code class="k">*this</code>; <code class="k">&lt;&lt;</code> returns the stream</td></tr><tr><td><strong>C++:</strong> a deep copy constructor</td><td>New memory, and then a loop; the size is copied too</td></tr><tr><td><strong>C++:</strong> an abstract class, and one derived from it</td><td><code class="k">= 0</code>; a virtual destructor; <code class="k">: public</code>; <code class="k">override</code>; the base in the list</td></tr><tr><td><strong>C++:</strong> a function template, and a lambda</td><td>What T needs; what the lambda captures</td></tr><tr><td><strong>Python:</strong> a class with <code class="k">__init__</code>, <code class="k">__str__</code>, and <code class="k">__eq__</code></td><td><code class="k">self</code> on every method and attribute; <code class="k">__str__</code> <strong>returns</strong> a string</td></tr><tr><td><strong>Python:</strong> a property with a setter that checks</td><td>The value is stored in <code class="k">_name</code>, or it calls itself forever</td></tr><tr><td><strong>Python:</strong> a class method that builds an object</td><td><code class="k">cls</code> comes first; it returns <code class="k">cls(...)</code></td></tr><tr><td><strong>Python:</strong> <code class="k">len()</code>, <code class="k">[ ]</code>, <code class="k">in</code>, and <code class="k">for</code>, for your class</td><td>Each one can pass the work to a list</td></tr><tr><td><strong>Python:</strong> an abstract class, and one derived from it</td><td><code class="k">ABC</code>, <code class="k">@abstractmethod</code>, and <code class="k">super().__init__(...)</code></td></tr></table><div class="part-head"><span class="part-tag">practice</span><span class="part-title">C++: Classes and Lifetime</span><span class="part-note">units 1 and 2</span></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 1</span><span>who owns it?</span></div><div class="prompt" style="margin-bottom:0.04in;">Choose from a plain value, a <code class="k">unique_ptr</code>, a <code class="k">shared_ptr</code>, a pointer, or a <code class="k">const &amp;</code>.</div><table class="trace"><tr><th style="width:4.3in">Situation</th><th>What would you use, and why?</th></tr><tr><td>A lamp has one bulb, and it's always the same type of bulb.</td><td style="height:0.24in;"></td></tr><tr><td>A game has a list of all of its enemies, of many different types.</td><td style="height:0.24in;"></td></tr><tr><td>A player has a target. It could be nobody, and the game owns it.</td><td style="height:0.24in;"></td></tr><tr><td>Several albums show one big photo. When the last album is gone, so is the photo.</td><td style="height:0.24in;"></td></tr><tr><td>A function counts the words in a long string.</td><td style="height:0.24in;"></td></tr></table></div>
+<div class="footer-rule"><span>2143 &middot; Final exam study guide &middot; Thu May 13</span><span>page 2 of 16</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Final Exam Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 2 &mdash; Write It</span><span>jars of marbles</span></div><div class="twocol" style="align-items:start;margin-bottom:0.04in;"><pre style="margin:0;"><code>class Jar {
+public:
+    explicit Jar(int n = 0) : n_(n) { ++made_; }
+    int size() const { return n_; }
+    void add(int k) { n_ += k; }
+    bool operator&lt;(const Jar &amp;j) const {
+        return n_ &lt; j.n_;
+    }
+    static int made() { return made_; }
+private:
+    int n_;
+    inline static int made_ = 0;
+};
+// in main:
+Jar a(5);
+const Jar b(3);
+Jar c = a;
+c.add(1);</code></pre><div><table class="trace"><tr><th style="width:2.1in">Line</th><th><span style="text-transform:none;letter-spacing:0;">Prints, or why not</span></th></tr><tr><td><code class="k">cout &lt;&lt; c.size() &lt;&lt; a.size();</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">cout &lt;&lt; (b &lt; a);</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">cout &lt;&lt; Jar::made();</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">b.add(1);</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">Jar d = 4;</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">cout &lt;&lt; (a &lt; 9);</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">cout &lt;&lt; (a &lt; Jar(9));</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">cout &lt;&lt; a;</code></td><td style="height:0.24in;"></td></tr></table></div></div><div class="prompt" style="margin-bottom:0.04in;">Now write <code class="k">+=</code>, <code class="k">+</code>, and <code class="k">&lt;&lt;</code> for <code class="k">Jar</code>, so that <code class="k">cout &lt;&lt; a + b</code> prints <code class="k">jar of 8</code>. Show which ones go inside of the class.</div><div class="taskbox" style="min-height:1.4in;"></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 3</span><span>comets</span></div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code>class Comet {
+public:
+    explicit Comet(char c) : c_(c) {
+        cout &lt;&lt; c_ &lt;&lt; " ";
+    }
+    Comet(const Comet &amp;o) : c_(o.c_) {
+        cout &lt;&lt; "copy ";
+    }
+    Comet(Comet &amp;&amp;o) noexcept : c_(o.c_) {
+        o.c_ = '-';
+        cout &lt;&lt; "move ";
+    }
+    ~Comet() { cout &lt;&lt; "~" &lt;&lt; c_ &lt;&lt; " "; }
+private:
+    char c_;
+};</code></pre><div><pre style="margin:0;"><code>int main() {
+    Comet a('a');
+    {
+        Comet b = a;
+        Comet c = std::move(a);
+        auto p = make_unique&lt;Comet&gt;('p');
+        cout &lt;&lt; "| ";
+    }
+    cout &lt;&lt; "| ";
+}</code></pre><ol class="saq" style="gap:0.1in;"><li>What does it print? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li><li><code class="k">a</code> was moved from. Why does its destructor still run? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div></div></div>
+<div class="footer-rule"><span>2143 &middot; Final exam study guide &middot; Thu May 13</span><span>page 3 of 16</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Final Exam Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 4 &mdash; Write It</span><span>a broken shelf</span></div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code>class Shelf {
+public:
+    explicit Shelf(int n)
+        : n_(n), books_(new int[n]{}) {}
+    ~Shelf() { delete[] books_; }
+    int &amp;operator[](int i) { return books_[i]; }
+private:
+    int n_;
+    int *books_;
+};
+// in main:
+Shelf a(3);
+Shelf b = a;
+b[0] = 7;
+cout &lt;&lt; a[0];</code></pre><ol class="saq" style="gap:0.1in;"><li>What does the last line print? Why? <span class="answer-rule" style="height:0.19in;"></span></li><li>What goes wrong when main ends? <span class="answer-rule" style="height:0.19in;"></span></li><li>If you wrote <code class="k">Shelf c(1); c = a;</code>, what <strong>two</strong> things would go wrong? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li><li>What could <code class="k">books_</code> be, so that you wouldn't have to write a destructor or a copy constructor at all? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div><div style="height:0.07in;"></div><div class="prompt" style="margin-bottom:0.04in;">Write a copy constructor that fixes <code class="k">Shelf b = a;</code>. The body goes inside of the class.</div><div class="taskbox" style="min-height:1.5in;"></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 5</span><span>burnt bread</span></div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code>struct Tray {
+    ~Tray() { cout &lt;&lt; "wash "; }
+};
+int bake(int minutes) {
+    Tray t;
+    if (minutes &gt; 60)
+        throw invalid_argument("burnt ");
+    cout &lt;&lt; "bread ";
+    return minutes;
+}</code></pre><div><pre style="margin:0;"><code>for (int m : {30, 90, 45}) {
+    try {
+        int done = bake(m);
+        cout &lt;&lt; done &lt;&lt; " ";
+    } catch (const exception &amp;e) {
+        cout &lt;&lt; e.what();
+    }
+}</code></pre><ol class="saq" style="gap:0.1in;"><li>What does it print? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li><li>If the <code class="k">try</code> were outside of the loop, what would change? <span class="answer-rule" style="height:0.19in;"></span></li><li>If <code class="k">t</code> were made with <code class="k">new Tray</code>, what would go wrong? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div></div></div>
+<div class="footer-rule"><span>2143 &middot; Final exam study guide &middot; Thu May 13</span><span>page 4 of 16</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Final Exam Study Guide</div></div></div>
+<div class="part-head"><span class="part-tag">practice</span><span class="part-title">C++: Polymorphism, Templates, and Design</span><span class="part-note">unit 3</span></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 6</span><span>birds</span></div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code>class Bird {
+public:
+    virtual ~Bird() = default;
+    virtual string sound() const { return "chirp "; }
+    string kind() const { return "bird "; }
+    string twice() const { return sound() + sound(); }
+};
+class Crow : public Bird {
+public:
+    string sound() const override { return "caw "; }
+    string kind() const { return "crow "; }
+};</code></pre><div><pre style="margin:0;"><code>Crow c;
+Bird &amp;r = c;
+Bird copy = c;
+unique_ptr&lt;Bird&gt; p =
+    make_unique&lt;Crow&gt;();</code></pre><div style="height:0.07in;"></div><table class="trace"><tr><th style="width:2.6in">Line</th><th><span style="text-transform:none;letter-spacing:0;">Prints</span></th></tr><tr><td><code class="k">cout &lt;&lt; c.kind() &lt;&lt; c.twice();</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">cout &lt;&lt; r.kind() &lt;&lt; r.sound();</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">cout &lt;&lt; copy.kind() &lt;&lt; copy.sound();</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">cout &lt;&lt; p-&gt;twice();</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">Crow &amp;d = r;</code></td><td style="height:0.24in;"></td></tr></table></div></div><ol class="saq" style="gap:0.1in;"><li>Which line slices a bird? How do you know? <span class="answer-rule" style="height:0.19in;"></span></li><li>What one word would make <code class="k">r.kind()</code> say crow, and where does it go? <span class="answer-rule" style="height:0.19in;"></span></li><li>Why does Bird need a virtual destructor? Which line above depends on it? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 7</span><span>three sandwich shops</span></div><div class="prompt" style="margin-bottom:0.04in;">Three people designed the same class. A sandwich can be toasted, and it can have any toppings.</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.12in;align-items:start;"><div><strong style="font-size:0.75rem;">Design A</strong><pre style="margin:0;"><code>class Sandwich { };
+class Toasted
+    : public Sandwich { };
+class ToastedCheese
+    : public Toasted { };
+class ColdCheese
+    : public Sandwich { };</code></pre></div><div><strong style="font-size:0.75rem;">Design B</strong><pre style="margin:0;"><code>class Sandwich {
+    bool toasted_;
+    bool cheese_;
+    bool tomato_;
+    double price() const;
+    // a long list of ifs
+};</code></pre></div><div><strong style="font-size:0.75rem;">Design C</strong><pre style="margin:0;"><code>class Sandwich {
+    vector&lt;unique_ptr&lt;Topping&gt;&gt;
+        toppings_;
+    bool toasted_;
+    double price() const;
+    // adds up the toppings
+};</code></pre></div></div><div style="height:0.07in;"></div><table class="trace"><tr><th style="width:1.4in">The change</th><th style="width:1.8in"><span style="text-transform:none;letter-spacing:0;">What has to change in A?</span></th><th style="width:1.8in"><span style="text-transform:none;letter-spacing:0;">What has to change in B?</span></th><th style="width:1.8in"><span style="text-transform:none;letter-spacing:0;">What has to change in C?</span></th></tr><tr><td>Add a new topping, pickles</td><td style="height:0.42in;"></td><td style="height:0.42in;"></td><td style="height:0.42in;"></td></tr><tr><td>Allow two slices of cheese</td><td style="height:0.42in;"></td><td style="height:0.42in;"></td><td style="height:0.42in;"></td></tr></table><ol class="saq" style="gap:0.1in;"><li>Which design would you choose, and why? What does it cost you? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li><li>Which design is open/closed when there's a new topping? Which one has too many classes? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div>
+<div class="footer-rule"><span>2143 &middot; Final exam study guide &middot; Thu May 13</span><span>page 5 of 16</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Final Exam Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 8 &mdash; Write It</span><span>the cheapest plan</span></div><div class="twocol" style="align-items:center;"><pre style="margin:0;"><code>class Plan {        // for a phone
+public:
+    virtual ~Plan() = default;
+    virtual string name() const = 0;
+    virtual double bill(int gb) const = 0;
+};
+class Unlimited : public Plan {
+public:
+    string name() const override { return "all"; }
+    double bill(int gb) const override { return 40; }
+};</code></pre><div class="prompt" style="margin-bottom:0;">Write <code class="k">PerGig</code>, a plan that costs so much for each gigabyte. Its name is <code class="k">gig</code>. Then write <code class="k">cheapest</code>. It returns the plan with the smallest bill, and in a tie, the first one. If there aren't any plans, it throws an <code class="k">invalid_argument</code>.</div></div><div style="height:0.07in;"></div><div class="twocol" style="align-items:center;"><pre style="margin:0;"><code>const Plan &amp;cheapest(
+    const vector&lt;unique_ptr&lt;Plan&gt;&gt; &amp;v, int gb);
+
+vector&lt;unique_ptr&lt;Plan&gt;&gt; v;
+v.push_back(make_unique&lt;Unlimited&gt;());
+v.push_back(make_unique&lt;PerGig&gt;(4));
+for (int gb : {5, 10, 12})
+    cout &lt;&lt; cheapest(v, gb).name() &lt;&lt; " ";</code></pre><ol class="saq" style="gap:0.1in;"><li>With your code, what does this print? <span class="answer-rule" style="height:0.19in;"></span></li><li>Why can't it be a <code class="k">vector&lt;Plan&gt;</code>? Give two reasons. <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li></ol></div><div style="height:0.07in;"></div><div class="taskbox" style="min-height:2in;"></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 9</span><span>the best of anything</span></div><div class="twocol" style="align-items:center;"><pre style="margin:0;"><code>template &lt;typename T, typename Better&gt;
+T best(const vector&lt;T&gt; &amp;v, Better better) {
+    T b = v.at(0);
+    for (const T &amp;x : v)
+        if (better(x, b)) b = x;
+    return b;
+}
+vector&lt;string&gt; w = {"fig", "kiwi", "plum", "date"};
+vector&lt;int&gt; n = {4, 9, 2};
+map&lt;string, int&gt; stock = {{"kiwi", 6}, {"fig", 2}};</code></pre><ol class="saq" style="gap:0.1in;"><li>What does <code class="k">Better</code> have to be able to do? <span class="answer-rule" style="height:0.19in;"></span></li><li>What happens if <code class="k">v</code> is empty? <span class="answer-rule" style="height:0.19in;"></span></li><li>Does <code class="k">T</code> need a <code class="k">&lt;</code>? Why or why not? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div><div style="height:0.07in;"></div><div class="prompt" style="margin-bottom:0.04in;">Run these in order.</div><table class="trace"><tr><th style="width:6.1in">Expression</th><th>Value</th></tr><tr><td><code class="k">best(n, [](int a, int b) { return a &lt; b; })</code></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">best(w, [](const string &amp;a, const string &amp;b) { return a.size() &gt; b.size(); })</code></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">best(w, [&amp;stock](const string &amp;a, const string &amp;b) { return stock[a] &lt; stock[b]; })</code></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">stock.size()</code></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">count_if(n.begin(), n.end(), [](int x) { return x &gt; 3; })</code></td><td style="height:0.25in;"></td></tr></table><ol start="4" class="saq" style="gap:0.1in;"><li>One of the lines changed <code class="k">stock</code>. How? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div>
+<div class="footer-rule"><span>2143 &middot; Final exam study guide &middot; Thu May 13</span><span>page 6 of 16</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Final Exam Study Guide</div></div></div>
+<div class="part-head"><span class="part-tag">practice</span><span class="part-title">Python: Objects and Attributes</span><span class="part-note">not on an exam yet</span></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 10</span><span>one planner, or two?</span></div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code>class Planner:
+    def __init__(self, tasks):
+        self.tasks = tasks
+
+def change(p):
+    p.tasks.append("nap")
+    p = Planner(["run"])
+    p.tasks.append("swim")
+
+a = Planner(["read"])
+b = a
+c = Planner(a.tasks)
+d = Planner(["read"])
+e = Planner(["read"])
+change(a)</code></pre><div><table class="trace"><tr><th style="width:1.3in">Expression</th><th>Value</th></tr><tr><td><code class="k">a.tasks</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">b is a</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">c is a</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">c.tasks</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">d.tasks</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">d == e</code></td><td style="height:0.24in;"></td></tr></table><ol class="saq" style="gap:0.1in;"><li>How many Planners does this make in all? <span class="blank" style="min-width:0.5in;"></span> </li><li><code class="k">c</code> is a new Planner. Why did it get the nap, too? Fix one line, so that it doesn't. <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li><li>What would <code class="k">Planner b = a;</code> do in C++? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div></div></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 11</span><span>four sick vines</span></div><div class="twocol" style="align-items:start;margin-bottom:0.04in;"><div><strong style="font-size:0.75rem;">Case A</strong><pre style="margin:0;"><code>class Vine:
+    def __init__(self, inches):
+        inches = inches
+
+v = Vine(3)
+print(v.inches)</code></pre></div><div><strong style="font-size:0.75rem;">Case B</strong><pre style="margin:0;"><code>class Vine:
+    def __init__(self):
+        self.inches = 0
+    def grow(amount):
+        self.inches += amount
+
+Vine().grow(2)</code></pre></div></div><div class="twocol" style="align-items:start;margin-bottom:0.04in;"><div><strong style="font-size:0.75rem;">Case C</strong><pre style="margin:0;"><code>class Vine:
+    def __init__(self, inches):
+        self.inches = inches
+    def __str__(self):
+        print(self.inches, "in")
+
+print(Vine(3))</code></pre></div><div><strong style="font-size:0.75rem;">Case D</strong><pre style="margin:0;"><code>class Vine:
+    def __init__(self, inches):
+        self.inches = inches
+    def tall(self):
+        return self.inches &gt; 50
+
+if Vine(3).tall:
+    print("tall")</code></pre></div></div><table class="trace"><tr><th style="width:0.5in">Case</th><th>What happens when it runs?</th><th>How would you fix it?</th></tr><tr><td>A</td><td style="height:0.32in;"></td><td style="height:0.32in;"></td></tr><tr><td>B</td><td style="height:0.32in;"></td><td style="height:0.32in;"></td></tr><tr><td>C</td><td style="height:0.32in;"></td><td style="height:0.32in;"></td></tr><tr><td>D</td><td style="height:0.32in;"></td><td style="height:0.32in;"></td></tr></table><ol class="saq" style="gap:0.1in;"><li>Which case is the hardest to find, and why? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div>
+<div class="footer-rule"><span>2143 &middot; Final exam study guide &middot; Thu May 13</span><span>page 7 of 16</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Final Exam Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 12</span><span>at camp</span></div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code>class Camper:
+    cabin = "Elm"
+    hikes = 0
+    badges = []
+
+    def __init__(self, name):
+        self.name = name
+
+    def hike(self, badge):
+        self.hikes += 1
+        self.badges.append(badge)
+
+ana = Camper("Ana")
+bo = Camper("Bo")
+ana.hike("map")
+ana.hike("fire")
+bo.cabin = "Fir"
+Camper.cabin = "Oak"</code></pre><div><table class="trace"><tr><th style="width:1.4in">Expression</th><th>Value</th></tr><tr><td><code class="k">ana.hikes</code></td><td style="height:0.26in;"></td></tr><tr><td><code class="k">bo.hikes</code></td><td style="height:0.26in;"></td></tr><tr><td><code class="k">Camper.hikes</code></td><td style="height:0.26in;"></td></tr><tr><td><code class="k">bo.badges</code></td><td style="height:0.26in;"></td></tr><tr><td><code class="k">ana.cabin</code></td><td style="height:0.26in;"></td></tr><tr><td><code class="k">bo.cabin</code></td><td style="height:0.26in;"></td></tr><tr><td><code class="k">ana.__dict__</code></td><td style="height:0.26in;"></td></tr></table><ol class="saq" style="gap:0.1in;"><li>Ana earned the badges. Why does Bo have them? <span class="answer-rule" style="height:0.19in;"></span></li><li>Fix it: <span class="blank" style="min-width:2.2in;"></span> </li></ol></div></div><ol start="3" class="saq" style="gap:0.1in;"><li><code class="k">self.hikes += 1</code> didn't change <code class="k">Camper.hikes</code>, but <code class="k">self.badges.append(badge)</code> changed <code class="k">Camper.badges</code>. Why? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li><li>What's the closest thing to <code class="k">Camper.cabin</code> in C++? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 13</span><span>a dimmer switch</span></div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code>class Dimmer:
+    def __init__(self, level):
+        self.level = level
+        self.__code = 42
+
+    @property
+    def level(self):
+        return self._level
+
+    @level.setter
+    def level(self, value):
+        if not 0 &lt;= value &lt;= 100:
+            raise ValueError("0 to 100")
+        self._level = value
+
+    @property
+    def is_on(self):
+        return self._level &gt; 0
+
+d = Dimmer(30)</code></pre><div><div class="prompt" style="margin-bottom:0.04in;">Run these in order. If there's an error, write its name, and then keep going.</div><table class="trace"><tr><th style="width:1.55in">Line</th><th>What happens?</th></tr><tr><td><code class="k">d.level += 50</code></td><td style="height:0.26in;"></td></tr><tr><td><code class="k">d.level += 40</code></td><td style="height:0.26in;"></td></tr><tr><td><code class="k">print(d.level)</code></td><td style="height:0.26in;"></td></tr><tr><td><code class="k">d.is_on = False</code></td><td style="height:0.26in;"></td></tr><tr><td><code class="k">d.levle = 10</code></td><td style="height:0.26in;"></td></tr><tr><td><code class="k">d._level = 500</code></td><td style="height:0.26in;"></td></tr><tr><td><code class="k">print(d.level)</code></td><td style="height:0.26in;"></td></tr><tr><td><code class="k">print(d.__code)</code></td><td style="height:0.26in;"></td></tr><tr><td><code class="k">e = Dimmer(-5)</code></td><td style="height:0.26in;"></td></tr></table></div></div><ol class="saq" style="gap:0.1in;"><li>Why does the constructor use <code class="k">self.level</code>, and not <code class="k">self._level</code>? <span class="answer-rule" style="height:0.19in;"></span></li><li>What happens if the getter returns <code class="k">self.level</code>? <span class="answer-rule" style="height:0.19in;"></span></li><li>Which line has a typo? Why is that worse in Python than in C++? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div>
+<div class="footer-rule"><span>2143 &middot; Final exam study guide &middot; Thu May 13</span><span>page 8 of 16</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Final Exam Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 14 &mdash; Write It</span><span>a kettle, in Python</span></div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code>class Kettle {
+public:
+    explicit Kettle(int degrees = 20)
+        : degrees_(degrees) {}
+    int degrees() const { return degrees_; }
+    void heat(int d) {
+        degrees_ = min(100, degrees_ + d);
+    }
+    bool operator==(const Kettle &amp;k) const {
+        return degrees_ == k.degrees_;
+    }
+private:
+    int degrees_;
+};
+ostream &amp;operator&lt;&lt;(ostream &amp;out, const Kettle &amp;k) {
+    return out &lt;&lt; k.degrees() &lt;&lt; " C";
+}</code></pre><div><pre style="margin:0;"><code>k = Kettle()
+k.heat(30)
+print(k)                 # 50 C
+print(k.degrees)         # 50, with no ( )
+print(k == Kettle(50))   # True
+k.degrees = 90           # AttributeError</code></pre><div style="height:0.07in;"></div><div class="prompt" style="margin-bottom:0;">Write this class in Python, so that the code above works. Don't translate it word for word. Write it the way a Python programmer would.</div></div></div><div style="height:0.07in;"></div><div class="taskbox" style="min-height:3.4in;"><span class="hint">class Kettle:</span></div></div>
+<div class="footer-rule"><span>2143 &middot; Final exam study guide &middot; Thu May 13</span><span>page 9 of 16</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Final Exam Study Guide</div></div></div>
+<div class="part-head"><span class="part-tag">practice</span><span class="part-title">Python: Class Methods, Dataclasses, and Dunders</span><span class="part-note">not on an exam yet</span></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 15 &mdash; Write It</span><span>melons by the pound</span></div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code>class Melon:
+    rate = 2          # dollars a pound
+
+    def __init__(self, kind, pounds):
+        self.kind = kind
+        self.pounds = pounds
+
+    def cost(self):
+        return self.rate * self.pounds
+
+class Seedless(Melon):
+    rate = 5</code></pre><div><pre style="margin:0;"><code>m = Melon.from_text("honeydew, 4")
+s = Seedless.from_text("mini, 3")
+print(m.kind, m.cost())       # honeydew 8
+print(Melon.is_heavy(12))     # True: over 10
+Seedless.raise_rate(1)        # adds to the rate
+print(m.cost(), s.cost())
+print(type(s).__name__)</code></pre><ol class="saq" style="gap:0.1in;"><li>What do the last two lines print? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li></ol></div></div><div style="height:0.07in;"></div><div class="prompt" style="margin-bottom:0.04in;">Write the three missing methods: <code class="k">from_text</code>, <code class="k">raise_rate</code>, and <code class="k">is_heavy</code>. Put the right decorator on each one.</div><div class="taskbox" style="min-height:1.7in;"></div><ol start="2" class="saq" style="gap:0.1in;"><li>Why should <code class="k">from_text</code> return <code class="k">cls(...)</code>, and not <code class="k">Melon(...)</code>? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 16</span><span>stamps</span></div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code>from dataclasses import dataclass, field
+
+@dataclass
+class Stamp:
+    country: str
+    cents: int = 50
+    marks: list[str] = field(default_factory=list)
+
+a = Stamp("Peru")
+b = Stamp("Peru", 50)
+a.marks.append("ink")</code></pre><div><table class="trace"><tr><th style="width:2.05in">Line</th><th><span style="text-transform:none;letter-spacing:0;">Prints, or the error</span></th></tr><tr><td><code class="k">print(b)</code></td><td style="height:0.27in;"></td></tr><tr><td><code class="k">print(a == b, a is b)</code></td><td style="height:0.27in;"></td></tr><tr><td><code class="k">b.marks.append("ink"); print(a == b)</code></td><td style="height:0.27in;"></td></tr><tr><td><code class="k">c = Stamp("Chad", "free")</code></td><td style="height:0.27in;"></td></tr><tr><td><code class="k">d = Stamp()</code></td><td style="height:0.27in;"></td></tr><tr><td><code class="k">album = {a, b}</code></td><td style="height:0.27in;"></td></tr></table></div></div><ol class="saq" style="gap:0.1in;"><li>Name three methods that <code class="k">@dataclass</code> wrote for you. <span class="answer-rule" style="height:0.19in;"></span></li><li>Why isn't it just <code class="k">marks: list[str] = []</code>? <span class="answer-rule" style="height:0.19in;"></span></li><li>Nobody stopped a price of <code class="k">"free"</code>. Why not? Where would you put the check? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div>
+<div class="footer-rule"><span>2143 &middot; Final exam study guide &middot; Thu May 13</span><span>page 10 of 16</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Final Exam Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 17 &mdash; Write It</span><span>from usage to class</span></div><div class="twocol" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;"><pre style="margin:0;"><code>t = Trail("Ridge", ["gate", "creek"])
+t.add("falls")
+print(t)                    # Ridge: 3 stops
+print([t])                  # [Trail('Ridge', 3)]
+print(len(t), t[0])         # 3 gate
+print("creek" in t)         # True
+for stop in t:
+    print(stop)             # one on each line
+u = t + Trail("Loop", ["lake"])
+print(u)                    # Ridge + Loop: 4 stops
+print(len(t))               # 3
+if not Trail("New", []):
+    print("empty")          # empty</code></pre><div class="prompt" style="margin-bottom:0;">Nobody gave you this class. Work backward from how it's used, and write all of <code class="k">Trail</code>.</div></div><div style="height:0.07in;"></div><div class="taskbox" style="min-height:5in;"><span class="hint">class Trail:</span></div><ol class="saq" style="gap:0.1in;"><li>The <code class="k">if</code> works without a <code class="k">__bool__</code>. How does Python decide? <span class="answer-rule" style="height:0.19in;"></span></li><li>What does your <code class="k">+</code> do if the right side is a string? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div>
+<div class="footer-rule"><span>2143 &middot; Final exam study guide &middot; Thu May 13</span><span>page 11 of 16</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Final Exam Study Guide</div></div></div>
+<div class="part-head"><span class="part-tag">practice</span><span class="part-title">Python: Inheritance, Duck Typing, and Modules</span><span class="part-note">not on an exam yet</span></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 18</span><span>ghost tours</span></div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code>class Tour:
+    def __init__(self, city):
+        self.city = city
+    def price(self):
+        return 10
+    def describe(self):
+        return f"{self.city} ${self.price()}"
+
+class NightTour(Tour):
+    def price(self):
+        return super().price() + 5
+
+class GhostTour(NightTour):
+    def __init__(self, city, ghosts):
+        super().__init__(city)
+        self.ghosts = ghosts
+    def describe(self):
+        boo = " boo" * self.ghosts
+        return super().describe() + boo
+
+n = NightTour("Waco")
+g = GhostTour("Waco", 2)</code></pre><div><table class="trace"><tr><th style="width:2.05in">Expression</th><th><span style="text-transform:none;letter-spacing:0;">Value, or the error</span></th></tr><tr><td><code class="k">n.describe()</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">g.describe()</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">Tour("Waco").describe()</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">isinstance(g, Tour)</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">type(g) is Tour</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">issubclass(Tour, NightTour)</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">GhostTour("Waco")</code></td><td style="height:0.24in;"></td></tr></table><ol class="saq" style="gap:0.1in;"><li>Take out <code class="k">super().__init__(city)</code>. <code class="k">GhostTour("Waco", 2)</code> still works. When does it fail, and why? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li></ol></div></div><ol start="2" class="saq" style="gap:0.1in;"><li><code class="k">describe</code> is only written once for <code class="k">n</code>, in Tour. How does it know the night price? <span class="answer-rule" style="height:0.19in;"></span></li><li>In C++, which functions would need <code class="k">virtual</code> for this to work the same way? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 19</span><span>who can play?</span></div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code>from abc import ABC, abstractmethod
+
+class Performer(ABC):
+    @abstractmethod
+    def play(self):
+        ...
+    def encore(self):
+        return self.play() * 2
+
+class Piano(Performer):
+    def play(self):
+        return "plink "
+
+class Flute(Performer):
+    def tune(self):
+        return "toot "
+
+class Radio:
+    def play(self):
+        return "hiss "
+
+class Statue:
+    pass
+
+def concert(acts):
+    for a in acts:
+        print(a.play(), end="")</code></pre><div><table class="trace"><tr><th style="width:2.1in">Line</th><th><span style="text-transform:none;letter-spacing:0;">Prints, or error</span></th></tr><tr><td><code class="k">p = Performer()</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">f = Flute()</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">print(Piano().encore())</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">concert([Piano(), Radio()])</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">concert([Radio(), Statue()])</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">print(isinstance(Radio(), Performer))</code></td><td style="height:0.24in;"></td></tr></table><ol class="saq" style="gap:0.1in;"><li>Radio isn't a Performer. Why can it play in the concert? <span class="answer-rule" style="height:0.19in;"></span></li><li>When did you find out about Statue? When would C++ have told you? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li></ol></div></div><ol start="3" class="saq" style="gap:0.1in;"><li>How would <code class="k">CanPlay</code>, a Protocol with a <code class="k">play</code> method, be different from <code class="k">Performer</code>? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div>
+<div class="footer-rule"><span>2143 &middot; Final exam study guide &middot; Thu May 13</span><span>page 12 of 16</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Final Exam Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 20</span><span>two files</span></div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code># garden.py
+print("garden", end=" ")
+SIZE = 3
+
+class Bed:
+    pass
+
+def main():
+    print("dig", end=" ")
+
+if __name__ == "__main__":
+    main()</code></pre><div><pre style="margin:0;"><code># main.py
+import garden
+from garden import SIZE
+import garden as g
+
+print("main", g.SIZE)</code></pre><div style="height:0.07in;"></div><table class="trace"><tr><th style="width:1.6in"><span style="text-transform:none;letter-spacing:0;">Add this to main.py</span></th><th><span style="text-transform:none;letter-spacing:0;">Works, or an error?</span></th></tr><tr><td><code class="k">SIZE</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">Bed()</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">garden.Bed()</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">g.main()</code></td><td style="height:0.24in;"></td></tr></table></div></div><ol class="saq" style="gap:0.1in;"><li>What does <code class="k">python3 garden.py</code> print? <span class="blank" style="min-width:2in;"></span> </li><li>What does <code class="k">python3 main.py</code> print? <span class="blank" style="min-width:2in;"></span> There are three imports. Why does <code class="k">garden</code> print only once? <span class="answer-rule" style="height:0.19in;"></span></li><li>Which line of garden.py shouldn't be there? Why? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 21</span><span>when does it pop?</span></div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code>class Bubble:
+    def __del__(self):  # when it's destroyed
+        print("pop", end=" ")
+
+a = Bubble()
+b = a
+bag = [a]
+del a
+b = None
+print("bag", end=" ")
+bag.clear()
+print("end", end=" ")</code></pre><div><table class="trace"><tr><th style="width:1.4in">After this line</th><th><span style="text-transform:none;letter-spacing:0;">How many hold it?</span></th></tr><tr><td><code class="k">a = Bubble()</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">b = a</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">bag = [a]</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">del a</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">b = None</code></td><td style="height:0.24in;"></td></tr><tr><td><code class="k">bag.clear()</code></td><td style="height:0.24in;"></td></tr></table><ol class="saq" style="gap:0.1in;"><li>What does it print? <span class="blank" style="min-width:1.5in;"></span> </li></ol></div></div><div style="height:0.07in;"></div><div class="twocol" style="align-items:center;"><pre style="margin:0;"><code>struct Bubble {
+    ~Bubble() { cout &lt;&lt; "pop "; }
+};
+int main() {
+    {
+        Bubble a;
+        Bubble b = a;
+        cout &lt;&lt; "in ";
+    }
+    cout &lt;&lt; "end ";
+}</code></pre><ol start="2" class="saq" style="gap:0.1in;"><li>What does the C++ one print? Why does it pop twice? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li><li>Two Python objects hold on to each other, and nothing else holds them. Who cleans them up? <span class="answer-rule" style="height:0.19in;"></span></li><li>Which C++ pointer counts like this? What does it do when two objects hold each other? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div></div>
+<div class="footer-rule"><span>2143 &middot; Final exam study guide &middot; Thu May 13</span><span>page 13 of 16</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Final Exam Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 22 &mdash; Write It</span><span>too many ifs</span></div><div class="twocol" style="align-items:center;"><pre style="margin:0;"><code>class Diary:
+    def __init__(self, lines):
+        self._lines = list(lines)
+
+    def show(self, kind):
+        if kind == "plain":
+            return " ".join(self._lines)
+        if kind == "loud":
+            return " ".join(self._lines).upper()
+        if kind == "count":
+            return f"{len(self._lines)} lines"
+        raise ValueError(kind)</code></pre><div><pre style="margin:0;"><code>d = Diary(["rain", "soup"], Loud())
+print(d.show())       # RAIN SOUP
+d.style = Count()
+print(d.show())       # 2 lines</code></pre><div style="height:0.07in;"></div><div class="prompt" style="margin-bottom:0;">Every new style means another <code class="k">if</code>. Fix that. Write an abstract class called <code class="k">Style</code>, then <code class="k">Plain</code>, <code class="k">Loud</code>, and <code class="k">Count</code>, and then a new <code class="k">Diary</code> that works like this.</div></div></div><div style="height:0.07in;"></div><div class="taskbox" style="min-height:3.2in;"></div><ol class="saq" style="gap:0.1in;"><li>Somebody wants the lines in alphabetical order. What do they have to write, and what do they have to edit? <span class="answer-rule" style="height:0.19in;"></span></li><li>Which design pattern is this? <span class="blank" style="min-width:1.2in;"></span> </li></ol></div><div class="part-head"><span class="part-tag">practice</span><span class="part-title">Both Languages</span></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 23</span><span>the same birds, in Python</span></div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code>class Bird:
+    def sound(self): return "chirp"
+    def kind(self): return "bird"
+    def twice(self): return self.sound() + self.sound()
+
+class Crow(Bird):
+    def sound(self): return "caw"
+    def kind(self): return "crow"
+
+c = Crow()
+r = c
+copy = c</code></pre><div><div class="prompt" style="margin-bottom:0.04in;">This is Question 6 again, in Python.</div><table class="trace"><tr><th style="width:1.2in">Expression</th><th>Value</th><th style="width:0.95in"><span style="text-transform:none;letter-spacing:0;">Same as C++?</span></th></tr><tr><td><code class="k">c.kind()</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">c.twice()</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">r.kind()</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">copy.kind()</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">copy.sound()</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr></table><ol class="saq" style="gap:0.1in;"><li>Why can't a Python bird get sliced? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div></div></div>
+<div class="footer-rule"><span>2143 &middot; Final exam study guide &middot; Thu May 13</span><span>page 14 of 16</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Final Exam Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 24</span><span>say it in the other language</span></div><div class="prompt" style="margin-bottom:0.04in;">Write the closest thing, not a perfect match. The first one is done for you.</div><table class="trace"><tr><th style="width:1.75in"><span style="text-transform:none;letter-spacing:0;">C++</span></th><th style="width:1.75in"><span style="text-transform:none;letter-spacing:0;">Python</span></th><th style="width:1.75in"><span style="text-transform:none;letter-spacing:0;">C++</span></th><th><span style="text-transform:none;letter-spacing:0;">Python</span></th></tr><tr><td><code class="k">this-&gt;size_ = 5;</code></td><td><code class="k">self._size = 5</code></td><td style="height:0.29in;"></td><td><code class="k">from ant import Ant</code></td></tr><tr><td><code class="k">t.size()</code></td><td style="height:0.29in;"></td><td style="height:0.29in;"></td><td><code class="k">def __lt__(self, other):</code></td></tr><tr><td><code class="k">out &lt;&lt; t</code></td><td style="height:0.29in;"></td><td style="height:0.29in;"></td><td><code class="k">class Ant(Bug):</code></td></tr><tr><td><code class="k">t[3]</code></td><td style="height:0.29in;"></td><td style="height:0.29in;"></td><td><code class="k">super().describe()</code></td></tr><tr><td><code class="k">nullptr</code></td><td style="height:0.29in;"></td><td style="height:0.29in;"></td><td><code class="k">except IndexError as e:</code></td></tr><tr><td><code class="k">virtual int f() const = 0;</code></td><td style="height:0.29in;"></td><td style="height:0.29in;"></td><td><code class="k">raise ValueError("no")</code></td></tr></table><ol class="saq" style="gap:0.1in;"><li>Name one thing that C++ checks before the program runs, and Python doesn't check until that line runs. <span class="answer-rule" style="height:0.19in;"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 25 &mdash; Write It</span><span>from a diagram to Python</span></div><svg viewBox="0 0 640 160" style="display:block;margin:0.04in auto;width:6.67in;height:auto;"><rect x="5" y="12" width="110" height="22" fill="#fff" stroke="#1c211d" stroke-width="1.3"/><text x="60" y="27.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">Farmer</text><rect x="225" y="3" width="170" height="64" fill="#fff" stroke="#1c211d" stroke-width="1.3"/><text x="310" y="18.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">Orchard</text><line x1="225" y1="25" x2="395" y2="25" stroke="#1c211d" stroke-width="1"/><text x="231" y="38.5" font-size="9.5" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">- name: string</text><line x1="225" y1="46" x2="395" y2="46" stroke="#1c211d" stroke-width="1"/><text x="231" y="59.5" font-size="9.5" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">+ harvest(): int</text><rect x="490" y="3" width="145" height="64" fill="#fff" stroke="#1c211d" stroke-width="1.3"/><text x="562.5" y="18.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">Tree {abstract}</text><line x1="490" y1="25" x2="635" y2="25" stroke="#1c211d" stroke-width="1"/><text x="496" y="38.5" font-size="9.5" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">- age: int</text><line x1="490" y1="46" x2="635" y2="46" stroke="#1c211d" stroke-width="1"/><text x="496" y="59.5" font-size="9.5" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">+ pick(): int = 0</text><rect x="490" y="112" width="145" height="43" fill="#fff" stroke="#1c211d" stroke-width="1.3"/><text x="562.5" y="127.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">AppleTree</text><line x1="490" y1="134" x2="635" y2="134" stroke="#1c211d" stroke-width="1"/><text x="496" y="147.5" font-size="9.5" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">+ pick(): int</text><line x1="225" y1="24" x2="115" y2="24" stroke="#1c211d" stroke-width="1.3"/><polyline points="124,19 115,24 124,29" fill="none" stroke="#1c211d" stroke-width="1.3"/><text x="121" y="19" font-size="10" text-anchor="start" fill="#9c5a1f" font-family="'JetBrains Mono',Menlo,monospace">0..1</text><line x1="395" y1="24" x2="490" y2="24" stroke="#1c211d" stroke-width="1.3"/><polygon points="395,24 403,29 411,24 403,19" fill="#1c211d" stroke="#1c211d" stroke-width="1.2"/><text x="484" y="19" font-size="10" text-anchor="end" fill="#9c5a1f" font-family="'JetBrains Mono',Menlo,monospace">*</text><line x1="562" y1="112" x2="562" y2="78" stroke="#1c211d" stroke-width="1.3"/><polygon points="562,67 555,79 569,79" fill="#fff" stroke="#1c211d" stroke-width="1.3"/></svg><div class="prompt" style="margin-bottom:0.04in;">Write <code class="k">Tree</code>, <code class="k">AppleTree</code>, and <code class="k">Orchard</code> in Python. An apple tree gives 10 apples for each year of its age. <code class="k">harvest</code> adds up what all of the trees give. Give Orchard a way to add a tree, too.</div><div class="taskbox" style="min-height:2.6in;"></div><ol class="saq" style="gap:0.1in;"><li>What does the diagram say about who owns the trees? How much of that can your Python class promise? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div>
+<div class="footer-rule"><span>2143 &middot; Final exam study guide &middot; Thu May 13</span><span>page 15 of 16</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Final Exam Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 26 &mdash; True or False</span><span>if it's false, fix it</span></div><table class="trace"><tr><th style="width:4.3in"></th><th style="width:0.55in">T / F</th><th>If it's false, what would make it true?</th></tr><tr><td><strong>C++:</strong> A class with a <code class="k">vector</code> and a <code class="k">string</code> needs its own destructor.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td><strong>C++:</strong> <code class="k">std::move(x)</code> doesn't move anything by itself.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td><strong>C++:</strong> A <code class="k">const</code> member function can change the object's members.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td><strong>C++:</strong> A base class's constructor runs before the derived class's.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td><strong>C++:</strong> A <code class="k">unique_ptr</code> can be copied.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td><strong>Python:</strong> You have to pass <code class="k">self</code> yourself when you call a method.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td><strong>Python:</strong> Outside code can't read an attribute that starts with <code class="k">_</code>.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td><strong>Python:</strong> <code class="k">def f(self, x: int)</code> stops you from passing a string.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td><strong>Python:</strong> If a class writes <code class="k">f</code> twice, Python picks one by the arguments.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td><strong>Python:</strong> With only a <code class="k">__repr__</code>, <code class="k">print</code> still has something to show.</td><td>T / F</td><td style="height:0.25in;"></td></tr></table></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 27</span><span>in your own words</span></div><ol class="saq" style="gap:0.1in;"><li>Both languages have encapsulation. How does each one keep outside code away from the data? Which would you want for a program with ten programmers, and why? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li><li>C++ destroys an object at the end of its scope. Python destroys it when nothing holds it. Give one good thing about each. <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li><li>Pick one idea that you learned in C++ and used again in Python. What stayed the same, and what changed? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li></ol></div>
+<div class="footer-rule"><span>2143 &middot; Final exam study guide &middot; Thu May 13</span><span>page 16 of 16</span></div>
+</section>
+
+</div>

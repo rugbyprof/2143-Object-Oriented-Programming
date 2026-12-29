@@ -30,5 +30,6 @@
 | Yes | [W11](./W11/) | Designing with Objects | Cohesion and coupling, three SOLID principles, the Adapter, Composite, and Observer patterns, and unit testing | Apr 27th @ 11:59 PM | 120 |
 | Yes | [T03](./T03/) | Exam 3 Study Guide | What to know from weeks 10 to 13, code to write from scratch, and 24 practice questions | Apr 29th @ 12:30 PM | 122 |
 | Yes | [P03](./P03/) | Image Tool, Part 2 — Filters, Templates, and Kernels | Filter class hierarchy and polymorphic pipeline, a Matrix<T> class template, convolution kernels and Sobel edge detection; Strategy, Template Method, Adapter, Composite, and Factory patterns; unit tests | May 6th @ 11:59 PM | 129 |
+| Yes | [T04](./T04/) | Final Exam Study Guide | What to know from the whole course in C++ and Python, code to write from scratch, and 27 practice questions | May 13th @ 10:30 AM | 136 |
 
-<sup>Last Updated: 2026-12-28 (Mon @ 18:57)</sup>
+<sup>Last Updated: 2026-12-28 (Mon @ 19:08)</sup>
