@@ -1,0 +1,30 @@
+=== The Lantern Company vs The Bonepile ===
+--- Round 1 ---
+Brienne -> Snik: longsword 25 vs 15 HIT for 13 (7 -> 0)
+Snik is down!
+Lyra -> Rattles: shortsword 7 vs 13 MISS
+Tobin -> Rattles: mace 5 vs 13 MISS
+Rattles -> Tobin: shortsword 21 vs 15 HIT for 9 (21 -> 12)
+Grak -> Tobin: greatclub 18 vs 15 HIT for 8 (12 -> 4)
+--- Round 2 ---
+Brienne -> Rattles: longsword 18 vs 13 HIT for 10 (13 -> 3)
+Lyra -> Rattles: shortsword 17 vs 13 HIT for 6 (3 -> 0)
+Rattles is down!
+Tobin -> Grak: mace 12 vs 11 HIT for 6 (45 -> 39)
+Grak -> Tobin: greatclub 19 vs 15 HIT for 16 (4 -> 0)
+Tobin is down!
+--- Round 3 ---
+Brienne -> Grak: longsword 24 vs 11 HIT for 10 (39 -> 29)
+Lyra -> Grak: shortsword 14 vs 11 HIT for 7 (29 -> 22)
+Grak -> Lyra: greatclub 5 vs 14 MISS
+--- Round 4 ---
+Brienne -> Grak: longsword 6 vs 11 MISS
+Lyra -> Grak: shortsword 15 vs 11 HIT for 7 (22 -> 15)
+Grak -> Lyra: greatclub 12 vs 14 MISS
+--- Round 5 ---
+Brienne -> Grak: longsword 23 vs 11 HIT for 10 (15 -> 5)
+Lyra -> Grak: shortsword 17 vs 11 HIT for 7 (5 -> 0)
+Grak is down!
+The Lantern Company: Brienne 28/28, Lyra 24/24, Tobin 0/21
+The Bonepile: Snik 0/7, Rattles 0/13, Grak 0/45
+The Lantern Company wins!

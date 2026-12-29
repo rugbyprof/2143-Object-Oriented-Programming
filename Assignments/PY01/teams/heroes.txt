@@ -1,0 +1,5 @@
+# name, max hp, armor, weapon (name, die, bonus)
+The Lantern Company
+Brienne, 28, 16, longsword d8 5
+Lyra, 24, 14, shortsword d6 5
+Tobin, 21, 15, mace d6 3

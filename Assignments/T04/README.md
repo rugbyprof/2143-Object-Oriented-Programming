@@ -32,14 +32,14 @@ Python hasn't been on a quiz or an exam yet, so it gets about half of the questi
 
 ### Where to look
 
-| Unit | Topic | Worksheets | Exam study guide | Practice questions |
+| Unit | Topic | Worksheets or lessons | Exam study guide | Practice questions |
 | :-: | :-- | :-- | :-- | :-- |
 | 1 | Classes, constructors, `const`, and operators | [W01](../W01/) · [W02](../W02/) · [W03](../W03/) | [Exam 1](../T01/) | 2 |
 | 2 | Lifetime, copying, moving, ownership, exceptions, and UML | [W04](../W04/) · [W05](../W05/) · [W06](../W06/) · [W07](../W07/) | [Exam 2](../T02/) | 1, 3 to 5, 25 |
 | 3 | Inheritance, polymorphism, templates, the standard library, and design | [W08](../W08/) · [W09](../W09/) · [W10](../W10/) · [W11](../W11/) | [Exam 3](../T03/) | 6 to 9 |
-| 4 | Python: objects, attributes, `self`, and properties | There isn't one, so use your notes | Not on an exam yet | 10 to 14 |
-| 4 | Python: class methods, dataclasses, and dunder methods | There isn't one | Not on an exam yet | 15 to 17 |
-| 4 | Python: inheritance, duck typing, abstract classes, modules, and garbage collection | There isn't one | Not on an exam yet | 18 to 22 |
+| 4 | Python: objects, attributes, `self`, and properties | Lessons [1](../../Lectures/Python_OOP_Lessons/Lesson_01.md), [5](../../Lectures/Python_OOP_Lessons/Lesson_05.md), and [3](../../Lectures/Python_OOP_Lessons/Lesson_03.md) | Not on an exam yet | 10 to 14 |
+| 4 | Python: class methods, dataclasses, and dunder methods | Lessons [6](../../Lectures/Python_OOP_Lessons/Lesson_06.md) and [4](../../Lectures/Python_OOP_Lessons/Lesson_04.md) | Not on an exam yet | 15 to 17 |
+| 4 | Python: inheritance, duck typing, abstract classes, modules, and garbage collection | Lessons [2](../../Lectures/Python_OOP_Lessons/Lesson_02.md), [8](../../Lectures/Python_OOP_Lessons/Lesson_08.md), and [7](../../Lectures/Python_OOP_Lessons/Lesson_07.md) | Not on an exam yet | 18 to 22 |
 
 Questions 23 to 27 use both languages.
 

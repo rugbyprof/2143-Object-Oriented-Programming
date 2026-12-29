@@ -1,14 +1,7 @@
 ## Lectures
 
-| Title | Description | Due | Days Left | Link | Last Updated |
-|-------|-------------|-----|-----------|------|---------------|
+| Is Due | Folder | Title | Description | Date Due | Days Left |
+| :-----: | :-----: | :---- | :---------- | :------- | :-------: |
+| — | [L01-Python_OOP_Lessons](./Python_OOP_Lessons/) | Object-oriented programming in Python | Eight lessons that take the ideas from C++ into Python, with examples to run, exercises, and short labs | N/A | N/A |
 
-<sup>Last Updated: 20-Dec-2026 (Sun @ 00:43)</sup>
-
-<sup>***Days Left is only accurate if the `Last Updated` date is today. Otherwise, use the due date!***</sup>
-
-### Older Lectures
-
-| Title | Description | Due | Days Left | Link | Last Updated |
-|-------|-------------|-----|-----------|------|---------------|
-
+<sup>Last Updated: 2026-12-28 (Mon @ 19:15)</sup>

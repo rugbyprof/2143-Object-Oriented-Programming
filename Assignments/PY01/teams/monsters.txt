@@ -1,0 +1,4 @@
+The Bonepile
+Snik, 7, 15, scimitar d6 4
+Rattles, 13, 13, shortsword d6 4
+Grak, 45, 11, greatclub d12 4

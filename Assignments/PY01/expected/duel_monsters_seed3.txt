@@ -1,0 +1,33 @@
+=== The Lone Knight vs The Bonepile ===
+--- Round 1 ---
+Oswin -> Snik: halberd 9 vs 15 MISS
+Snik -> Oswin: scimitar 15 vs 17 MISS
+Rattles -> Oswin: shortsword 12 vs 17 MISS
+Grak -> Oswin: greatclub 17 vs 17 HIT for 12 (40 -> 28)
+--- Round 2 ---
+Oswin -> Snik: halberd 6 vs 15 MISS
+Snik -> Oswin: scimitar 5 vs 17 MISS
+Rattles -> Oswin: shortsword 21 vs 17 HIT for 6 (28 -> 22)
+Grak -> Oswin: greatclub 9 vs 17 MISS
+--- Round 3 ---
+Oswin -> Snik: halberd 24 vs 15 HIT for 9 (7 -> 0)
+Snik is down!
+Rattles -> Oswin: shortsword 21 vs 17 HIT for 7 (22 -> 15)
+Grak -> Oswin: greatclub 17 vs 17 HIT for 6 (15 -> 9)
+--- Round 4 ---
+Oswin -> Rattles: halberd 17 vs 13 HIT for 13 (13 -> 0)
+Rattles is down!
+Grak -> Oswin: greatclub 15 vs 17 MISS
+--- Round 5 ---
+Oswin -> Grak: halberd 19 vs 11 HIT for 11 (45 -> 34)
+Grak -> Oswin: greatclub 6 vs 17 MISS
+--- Round 6 ---
+Oswin -> Grak: halberd 20 vs 11 HIT for 10 (34 -> 24)
+Grak -> Oswin: greatclub 11 vs 17 MISS
+--- Round 7 ---
+Oswin -> Grak: halberd 5 vs 11 MISS
+Grak -> Oswin: greatclub 22 vs 17 HIT for 10 (9 -> 0)
+Oswin is down!
+The Lone Knight: Oswin 0/40
+The Bonepile: Snik 0/7, Rattles 0/13, Grak 24/45
+The Bonepile wins!
