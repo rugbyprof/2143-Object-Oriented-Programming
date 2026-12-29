@@ -1,0 +1,489 @@
+<title>Small Python Classes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --paper: #f5f6f2;
+    --paper-line: #dfe3da;
+    --ink: #1c211d;
+    --ink-soft: #55605a;
+    --rule: #c7cec4;
+    --accent: #2f6f5e;
+    --accent-soft: #e4ede9;
+    --amber: #9c5a1f;
+    --amber-soft: #f3e6d6;
+    --code-bg: #eceee7;
+    --code-border: #d3d8cd;
+    --shadow: rgba(20, 30, 24, 0.18);
+    --wrap-bg: #e4e6de;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #14181a;
+      --paper-line: #23282a;
+      --ink: #e9ece6;
+      --ink-soft: #a9b3aa;
+      --rule: #3a413b;
+      --accent: #6fc2a8;
+      --accent-soft: #1c2f29;
+      --amber: #e0a25f;
+      --amber-soft: #332417;
+      --code-bg: #1c211f;
+      --code-border: #333b34;
+      --shadow: rgba(0, 0, 0, 0.5);
+      --wrap-bg: #0c0f0d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #14181a;
+    --paper-line: #23282a;
+    --ink: #e9ece6;
+    --ink-soft: #a9b3aa;
+    --rule: #3a413b;
+    --accent: #6fc2a8;
+    --accent-soft: #1c2f29;
+    --amber: #e0a25f;
+    --amber-soft: #332417;
+    --code-bg: #1c211f;
+    --code-border: #333b34;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --wrap-bg: #0c0f0d;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--wrap-bg);
+    color: var(--ink);
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    margin: 0;
+    padding: 2.5rem 1rem 4rem;
+  }
+
+  .wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.25rem;
+  }
+
+  .sheet {
+    width: 8.5in;
+    min-height: 11in;
+    flex: 0 0 auto;
+    background:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px),
+      var(--paper);
+    background-size: 0.25in 0.25in, 0.25in 0.25in, auto;
+    background-position: -1px -1px;
+    box-shadow: 0 12px 32px var(--shadow);
+    padding: 0.42in 0.62in;
+    position: relative;
+  }
+
+  .band {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.1in;
+    margin-bottom: 0.08in;
+  }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    font-family: "Archivo", sans-serif;
+    font-weight: 800;
+    font-size: 1.55rem;
+    letter-spacing: -0.01em;
+    margin: 0.05em 0 0;
+    text-wrap: balance;
+  }
+  .tagline {
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    margin-top: 0.08in;
+  }
+
+  .idbar {
+    display: flex;
+    gap: 1.4em;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.74rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.12in;
+    flex-wrap: wrap;
+  }
+  .idbar span { white-space: nowrap; }
+  .fill {
+    display: inline-block;
+    border-bottom: 1px solid var(--ink-soft);
+    min-width: 1.6in;
+    height: 1.05em;
+  }
+
+  .part-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0.1in 0 0.06in;
+  }
+  .part-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 0.04em 0.5em;
+  }
+  .part-title {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+  }
+  .part-note {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin-left: auto;
+  }
+
+  .copy {
+    font-size: 0.79rem;
+    line-height: 1.42;
+    margin: 0 0 0.08in;
+  }
+
+  ol.blanks {
+    margin: 0;
+    padding-left: 1.3em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.075in;
+  }
+  ol.blanks li {
+    font-size: 0.8rem;
+    line-height: 1.32;
+  }
+  .blank {
+    display: inline-block;
+    border-bottom: 1.3px solid var(--ink);
+    min-width: 1.15in;
+    height: 1em;
+    vertical-align: -0.15em;
+  }
+  code.k {
+    font-family: "JetBrains Mono", monospace;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 3px;
+    padding: 0.02em 0.32em;
+    font-size: 0.85em;
+  }
+
+  .wordbank {
+    margin-top: 0.08in;
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+    padding: 0.06in 0.14in;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.08in 0.3in;
+  }
+  .wordbank strong {
+    color: var(--ink);
+    font-family: "Source Sans 3", sans-serif;
+    font-weight: 600;
+    margin-right: 0.1in;
+  }
+
+  .snippet {
+    border-left: 3px solid var(--amber);
+    background: var(--amber-soft);
+    border-radius: 0 5px 5px 0;
+    padding: 0.06in 0.11in;
+    margin-bottom: 0.045in;
+  }
+  .snippet-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.04in;
+  }
+  pre {
+    margin: 0 0 0.06in;
+    overflow-x: auto;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0.06in 0.1in;
+  }
+  pre, pre code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.6rem;
+    line-height: 1.2;
+    color: var(--ink);
+    white-space: pre;
+  }
+  .prompt {
+    font-size: 0.73rem;
+    line-height: 1.26;
+  }
+  .answer-rule {
+    display: block;
+    border-bottom: 1px solid var(--ink-soft);
+    height: 0.17in;
+    margin-top: 0.03in;
+  }
+
+  .twocol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in;
+  }
+  .twocol .span2 { grid-column: 1 / -1; }
+
+  ol.saq {
+    margin: 0;
+    padding-left: 1.25em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05in;
+  }
+  ol.saq li {
+    font-size: 0.75rem;
+    line-height: 1.22;
+  }
+  ol.saq .answer-rule { margin-top: 0.02in; height: 0.11in; }
+  ol.saq .answer-rule + .answer-rule { margin-top: 0.03in; }
+
+  .diagram {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.62rem;
+    line-height: 1.3;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0.08in 0.14in;
+    margin: 0 0 0.08in;
+    white-space: pre;
+  }
+
+  .matchlist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05in;
+  }
+  .matchlist li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.3in;
+    font-size: 0.78rem;
+  }
+  .matchlist code.k { font-size: 0.82em; }
+  .verdict-blank {
+    display: inline-block;
+    border-bottom: 1.3px solid var(--ink);
+    min-width: 1.3in;
+    height: 1em;
+    flex: 0 0 auto;
+  }
+
+  .taskbox {
+    border: 1px dashed var(--rule);
+    border-radius: 5px;
+    background: var(--code-bg);
+    min-height: 1.9in;
+    padding: 0.08in 0.12in;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.62rem;
+    color: var(--ink-soft);
+    margin: 0 0 0.08in;
+  }
+  .taskbox .hint { font-style: italic; }
+
+  table.trace, table.cheat {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.74rem;
+    margin: 0 0 0.08in;
+  }
+  table.trace th, table.trace td,
+  table.cheat th, table.cheat td {
+    border: 1px solid var(--rule);
+    padding: 0.06in 0.09in;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.trace th, table.cheat th {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .predictgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in;
+    font-size: 0.75rem;
+  }
+  .predictgrid .obj { font-family: "JetBrains Mono", monospace; color: var(--accent); margin-bottom: 0.02in; }
+  .predictgrid dl { margin: 0; }
+  .predictgrid dt { display: inline-block; min-width: 0.6in; color: var(--ink-soft); }
+
+  .footer-rule {
+    position: absolute;
+    bottom: 0.3in;
+    left: 0.62in;
+    right: 0.62in;
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--rule);
+    padding-top: 0.06in;
+  }
+
+  @page { size: letter; margin: 0; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .wrap { gap: 0; align-items: stretch; }
+    .sheet {
+      box-shadow: none;
+      width: 8.5in;
+      min-height: 11in;
+      page-break-after: always;
+    }
+  }
+  @media (max-width: 9in) {
+    .sheet { width: 100%; min-width: 8.5in; }
+  }
+  pre, code, .diagram { font-variant-ligatures: none; }   /* show >= and != as typed */
+  .twocol { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }   /* long code lines must not squeeze the other column */
+  .compact table.cheat { font-size: 0.71rem; }   /* cheat-sheet page: tighter tables */
+  .compact table.cheat th, .compact table.cheat td { padding: 0.04in 0.08in; }
+</style>
+
+
+<div class="wrap">
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Small Python Classes</h1><div class="tagline">Practice worksheet &mdash; write and fix a few short classes at the computer, and run the tests to see when they're right</div></div></div>
+    <div class="idbar"><span>Name <span class="fill"></span></span><span>Date <span class="fill" style="min-width:1in;"></span></span><span>GitHub user <span class="fill" style="min-width:1.3in;"></span></span></div><p class="copy">Most of this worksheet is code. Copy <code class="k">w12.py</code> and <code class="k">test_w12.py</code> into your repo as <code class="k">Worksheets/W12/</code>, finish them there, and push by <strong>11:59 p.m. Tuesday, May 4</strong>. For Questions 1 and 2, use this sheet or <code class="k">W12-Answers.md</code>. Quiz 11 (Thursday, May 6) comes from this sheet.</p><p class="copy" style="margin-top:0.09in;"><strong>Do this before PY01.</strong> It uses the same ideas in smaller pieces, so the project goes faster afterward. Lessons 1, 3, and 6 have everything you need, and it's fine to look things up.</p><div class="part-head" style="margin-top:0.09in;"><span class="part-tag">look it up</span><span class="part-title">The Python You Need</span><span class="part-note">you don't have to memorize this</span></div><div class="twocol" style="align-items:stretch;"><pre style="margin:0;"><code>class Dog:
+    legs = 4               # one value, shared
+
+    def __init__(self, name, age=1):
+        self.name = name   # each dog has one
+        self.age = age     # uses the setter
+
+    def __str__(self):     # print(d) uses it
+        return f"{self.name}, {self.age}"
+
+    def __len__(self):     # len(d) uses it
+        return len(self.name)</code></pre><pre style="margin:0;"><code>    @property              # d.age
+    def age(self):
+        return self._age
+
+    @age.setter            # d.age = 3
+    def age(self, value):
+        if value &lt; 0:
+            raise ValueError("too young")
+        self._age = value
+
+    @classmethod           # Dog.from_text("Rex 3")
+    def from_text(cls, text):
+        name, age = text.split()
+        return cls(name, int(age))</code></pre></div><div class="part-head" style="margin-top:0.13in;"><span class="part-tag">part 1</span><span class="part-title">Read It</span><span class="part-note">guess first, and then run it</span></div><div class="snippet" style="margin-top:0.09in;"><div class="snippet-head"><span>Question 1</span><span>two mugs</span></div><div class="twocol" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;"><pre style="margin:0;"><code>class Mug:
+    material = "clay"
+
+    def __init__(self, owner, ounces=12):
+        self.owner = owner
+        self.ounces = ounces
+
+    def sip(self, amount=1):
+        self.ounces -= amount
+        return self.ounces
+
+    def __str__(self):
+        return f"{self.owner}: {self.ounces} oz"
+
+
+a = Mug("Ana")
+b = Mug("Bo", 8)
+c = b
+a.sip()
+a.sip(4)
+c.sip(2)</code></pre><div><div class="prompt" style="margin-bottom:0.05in;">What does each line print? Write your guesses, and then type it in and run it. Fix the ones you missed.</div><table class="trace"><tr><th style="width:1.35in">Line</th><th>Prints</th></tr><tr><td style="height:0.27in;"><code class="k">print(a)</code></td><td style="height:0.27in;"></td></tr><tr><td style="height:0.27in;"><code class="k">print(b)</code></td><td style="height:0.27in;"></td></tr><tr><td style="height:0.27in;"><code class="k">print(c is b)</code></td><td style="height:0.27in;"></td></tr><tr><td style="height:0.27in;"><code class="k">print(b.sip())</code></td><td style="height:0.27in;"></td></tr><tr><td style="height:0.27in;"><code class="k">print(a.material)</code></td><td style="height:0.27in;"></td></tr></table></div></div><div style="height:0.08in;"></div><ol class="blanks"><li>Nobody called <code class="k">b.sip(2)</code>. Why did Bo's mug lose 2 ounces? <span class="answer-rule"></span></li><li>Add one line that makes Bo's mug, and no other mug, say <code class="k">glass</code>. <span class="answer-rule"></span></li></ol></div>
+    <div class="footer-rule"><span>2143 &middot; Week 14 &middot; due Tue May 4</span><span>page 1 of 3</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Small Python Classes</h1><div class="tagline">Practice worksheet &mdash; write and fix a few short classes at the computer, and run the tests to see when they're right</div></div></div>
+    <div class="part-head"><span class="part-tag">part 2</span><span class="part-title">Fix It</span><span class="part-note">four bugs</span></div><div class="snippet" style="margin-top:0.09in;"><div class="snippet-head"><span>Question 2</span><span>a broken basket</span></div><div class="twocol" style="grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;"><pre style="margin:0;"><code>class Basket:
+    """Somebody's fruit. Every basket has its own list."""
+
+    fruit = []
+
+    def __init__(self, owner):
+        owner = owner
+
+    def add(name):
+        self.fruit.append(name)
+
+    def __len__(self):
+        return len(self.fruit)
+
+    def __str__(self):
+        """Such as "Ana: apple, pear"."""
+        print(f"{self.owner}: {', '.join(self.fruit)}")</code></pre><div><div class="prompt" style="margin-bottom:0.05in;">Every basket should have its own owner and its own fruit, and <code class="k">print</code> should show both. Find the four bugs, and fix them in <code class="k">w12.py</code>.</div><div class="prompt" style="margin-bottom:0.05in;">Run the tests for this question, fix one thing, and run them again:</div><pre style="margin:0;"><code>python3 -m unittest -k Q2</code></pre><div style="height:0.08in;"></div><div class="prompt" style="margin-bottom:0;">On Windows, use <code class="k">python</code> in place of <code class="k">python3</code>. Read the <strong>last</strong> line of an error first. It says what went wrong, and the line above it says where.</div></div></div><div style="height:0.08in;"></div><table class="trace"><tr><th style="width:0.35in"></th><th>What goes wrong?</th><th>The line, fixed</th></tr><tr><td style="height:0.42in;">1</td><td style="height:0.42in;"></td><td style="height:0.42in;"></td></tr><tr><td style="height:0.42in;">2</td><td style="height:0.42in;"></td><td style="height:0.42in;"></td></tr><tr><td style="height:0.42in;">3</td><td style="height:0.42in;"></td><td style="height:0.42in;"></td></tr><tr><td style="height:0.42in;">4</td><td style="height:0.42in;"></td><td style="height:0.42in;"></td></tr></table><ol class="blanks"><li>Which bug doesn't give you an error message? How would you notice it? <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div><div class="part-head" style="margin-top:0.13in;"><span class="part-tag">part 3</span><span class="part-title">Write It</span><span class="part-note">in w12.py</span></div><p class="copy">The docstrings in <code class="k">w12.py</code> say what each function does. Most of them are one or two lines long.</p><div class="snippet" style="margin-top:0.09in;"><div class="snippet-head"><span>Question 3</span><span>a bike tire</span></div><div class="prompt" style="margin-bottom:0.05in;">Finish <code class="k">Tire</code>. The pressure can never be below 0 or above <code class="k">max_psi</code>, no matter what other code tries. Write the getter and the setter first. The check belongs in the setter, and <strong>nowhere else</strong>.</div><pre style="margin:0;"><code>t = Tire(50)
+print(t.pump(5))     # 60
+t.psi = 12
+print(t)             # 12 psi (flat)
+t.psi = 200          # ValueError, and t.psi is still 12</code></pre><ol class="blanks"><li><code class="k">pump</code> doesn't check anything itself. What stops you from pumping a tire past 90? <span class="answer-rule"></span></li></ol></div>
+    <div class="footer-rule"><span>2143 &middot; Week 14 &middot; due Tue May 4</span><span>page 2 of 3</span></div>
+  </section>
+
+  <!-- PAGE -->
+  <section class="sheet">
+    <div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Small Python Classes</h1><div class="tagline">Practice worksheet &mdash; write and fix a few short classes at the computer, and run the tests to see when they're right</div></div></div>
+    <div class="snippet"><div class="snippet-head"><span>Question 4</span><span>a line in a muffin order</span></div><div class="prompt" style="margin-bottom:0.05in;">Finish <code class="k">Muffin</code>. Make it a frozen dataclass, so that Python writes <code class="k">__init__</code>, <code class="k">__repr__</code>, and <code class="k">__eq__</code> for you.</div><pre style="margin:0;"><code>m = Muffin.from_text("lemon, 250, 3")
+print(m)             # Muffin(flavor='lemon', cents=250, count=3)
+print(m.total)       # 750
+m.cents = 1          # FrozenInstanceError</code></pre><div class="prompt" style="margin:0.06in 0 0;"><strong>Hints:</strong> <code class="k">"a, b".split(",")</code> gives you <code class="k">['a', ' b']</code>, and <code class="k">strip()</code> takes the spaces off of the ends. Everything you get from <code class="k">split</code> is text, so use <code class="k">int(...)</code>.</div></div><div class="snippet" style="margin-top:0.09in;"><div class="snippet-head"><span>Question 5</span><span>a box of muffins</span></div><div class="prompt" style="margin-bottom:0.05in;">Finish <code class="k">MuffinBox</code>. It holds <code class="k">Muffin</code>s, and lets each one work out its own total.</div><pre style="margin:0;"><code>box = MuffinBox("Monday")
+box.add(Muffin("lemon", 250, 3))
+box.add(Muffin("oat", 200, 2))
+print(len(box))      # 5
+print(box.total)     # 1150
+print(box.cheapest().flavor)     # oat</code></pre><div class="prompt" style="margin:0.06in 0 0;"><strong>Hints:</strong> <code class="k">sum(x.size for x in things)</code> adds up one number from each thing. <code class="k">min(things, key=lambda x: x.size)</code> gives you the smallest thing, and the first one in a tie.</div></div><div class="snippet" style="margin-top:0.09in;"><div class="snippet-head"><span>Question 6</span><span>two tests of your own</span></div><div class="prompt" style="margin-bottom:0.05in;">Write two tests in <code class="k">TestMine</code>, at the bottom of <code class="k">test_w12.py</code>. Test something that the other tests don't. Then break your class on purpose, make sure that your test fails, and put it back.</div><pre style="margin:0;"><code>def test_one_muffin(self):
+    self.assertEqual(Muffin("oat", 200).total, 200)</code></pre><ol class="blanks"><li>What bug would each of your tests catch? <span class="answer-rule"></span><span class="answer-rule"></span></li></ol></div><div class="part-head" style="margin-top:0.13in;"><span class="part-tag">done?</span><span class="part-title">Before You Push</span></div><ul style="list-style:none;margin:0;padding:0;font-size:0.8rem;line-height:1.5;"><li><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.6em;"></span><code class="k">python3 -m unittest</code> says <strong>OK</strong>, with at least 26 tests.</li><li><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.6em;"></span><code class="k">w12.py</code>, <code class="k">test_w12.py</code>, and your answers to Questions 1 and 2 are in <code class="k">Worksheets/W12/</code>.</li><li><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.6em;"></span>You can write a short class like <code class="k">Tire</code> on paper. That's what the quiz is like, and it gives you the Python from page 1.</li></ul>
+    <div class="footer-rule"><span>2143 &middot; Week 14 &middot; due Tue May 4</span><span>page 3 of 3</span></div>
+  </section>
+
+</div>

@@ -306,7 +306,7 @@ Tentative; exam dates are confirmed in class. Holidays, the last day for a "W" a
 |  12   | Apr 13 – Apr 15 | Templates and the standard library                                      | Q09; P02 due; P03 assigned |
 |  13   | Apr 20 – Apr 22 | Design principles and testing; **Python begins**                        | Q10; PY01 assigned     |
 |  14   | Apr 27 – Apr 29 | Python: encapsulation, properties, dataclasses                          | **Exam 3** (Thu Apr 29) |
-|  15   | May 4 – May 6   | Python: protocols, inheritance, ABCs; final review                      | PY01 due; P03 due      |
+|  15   | May 4 – May 6   | Python: protocols, inheritance, ABCs; final review                      | Q11; PY01 due; P03 due |
 |   —   | Thu May 13      | **Final Exam**, 10:30 a.m. – 12:30 p.m.                                 |                        |
 
 ### Key Dates
@@ -413,7 +413,7 @@ Study guides will identify the major material students should prepare for each e
 
 ### Final Examination
 
-The final examination will be comprehensive and will emphasize the major concepts developed throughout the semester. All of the code on it is in C++. Python is assessed through PY01, and not on the final.
+The final examination will be comprehensive and will emphasize the major concepts developed throughout the semester. All of the code on it is in C++. Python is assessed through PY01, one worksheet, and one quiz, and not on the final.
 
 Students should be prepared to:
 
