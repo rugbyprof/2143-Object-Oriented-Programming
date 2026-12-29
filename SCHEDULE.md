@@ -4,12 +4,12 @@
 - **Spring Break:** March 15 – 19 (no class Tue 3/16 or Thu 3/18)
 - **Meets:** Tuesday & Thursday, 12:30 p.m. – 1:50 p.m., BO 103
 - **Exams:** Thu Feb 11 (week 4), Thu Mar 25 (week 9), Thu Apr 29 (week 14)
-- **Final Exam:** Thursday, May 13, 10:30 a.m. – 12:30 p.m. (comprehensive, includes Python)
+- **Final Exam:** Thursday, May 13, 10:30 a.m. – 12:30 p.m. (comprehensive, C++ only)
 
 >[!IMPORTANT]
 > **Due-date rule:** everything is due on a **class day**, uploaded to your course repo by **11:59 p.m.** A week's worksheet is due the **following Tuesday**.
 >
-> **Programs (P01–P03):** bring a **printed copy of your program's README** to class on the due date. It must contain a detailed discussion of your solution and instructions for building and running it. Upload the code and README to your repo by 11:59 p.m. that day.
+> **Programs (P01, P02, PY01, and P03):** bring a **printed copy of your program's README** to class on the due date. It must contain a detailed discussion of your solution and instructions for building and running it. Upload the code and README to your repo by 11:59 p.m. that day.
 >
 > **Quizzes** (when given) take the **last 10–15 minutes of class on Thursdays**, in weeks without an exam.
 >
@@ -24,7 +24,8 @@
 | 1 – 3   | Classes and natural interfaces                           | Exam 1 (Thu Feb 11)     |
 | 5 – 8   | Lifetime, ownership, resources, relationships            | Exam 2 (Thu Mar 25)     |
 | 10 – 13 | Inheritance, polymorphism, templates and the STL, design | Exam 3 (Thu Apr 29)     |
-| 13 – 15 | Object-oriented programming in Python                    | Final Exam (Thu May 13) |
+| 13 – 15 | Object-oriented programming in Python                    | PY01 (Tue May 4)        |
+| 1 – 13  | Everything in C++                                        | Final Exam (Thu May 13) |
 
 ---
 
@@ -61,7 +62,7 @@
 |     | Thu Apr 22  | **Python 1:** Python for C++ programmers · the object model, `self`, `__init__`, instance vs. class attributes, `__str__` / `__repr__`       | Battle Arena lessons [1](./Lectures/Python_OOP_Lessons/Lesson_01.md) and [5](./Lectures/Python_OOP_Lessons/Lesson_05.md) · **PY01 kickoff** | **Q10** in class (W10: templates and the standard library)              |
 | 14  | Tue Apr 27  | **Python 2:** encapsulation without access modifiers (`_name`, properties) · class and static methods · `@dataclass`                         | Lessons [3](./Lectures/Python_OOP_Lessons/Lesson_03.md) and [6](./Lectures/Python_OOP_Lessons/Lesson_06.md) | **W11**                                                                 |
 |     | Thu Apr 29  | **Exam 3 (weeks 10 – 13, C++)** ([study guide](./Assignments/T03/))                                                                          |                                                        |                                                                         |
-| 15  | Tue May 4   | **Python 3:** protocols and dunder methods (Python's operator overloading) · inheritance, `super()`, duck typing                             | Lessons [4](./Lectures/Python_OOP_Lessons/Lesson_04.md) and [2](./Lectures/Python_OOP_Lessons/Lesson_02.md) | **[PY01](./Assignments/PY01/)**                                         |
+| 15  | Tue May 4   | **Python 3:** protocols and dunder methods (Python's operator overloading) · inheritance, `super()`, duck typing                             | Lessons [4](./Lectures/Python_OOP_Lessons/Lesson_04.md) and [2](./Lectures/Python_OOP_Lessons/Lesson_02.md) | **[PY01](./Assignments/PY01/)** (printed README in class)               |
 |     | Thu May 6   | **Python 4:** composition, ABCs and Protocols · modules and packages · C++ vs. Python OOP · final review ([study guide](./Assignments/T04/)) | Lessons [8](./Lectures/Python_OOP_Lessons/Lesson_08.md) and [7](./Lectures/Python_OOP_Lessons/Lesson_07.md) | **P03** (printed README in class)                                       |
 | —   | Thu May 13  | **Final Exam**, 10:30 a.m. – 12:30 p.m.                                                                                                      |                                                        |                                                                         |
 
@@ -84,8 +85,8 @@ All due dates are class days; uploads are due in your repo by 11:59 p.m.
 | W09       | Polymorphism                                                                                                                                                                                                                                                   | Week 11                   | Tue Apr 13 |
 | W10       | Templates and the standard library                                                                                                                                                                                                                             | Week 12                   | Tue Apr 20 |
 | W11       | Designing with objects                                                                                                                                                                                                                                         | Week 13                   | Tue Apr 27 |
-| PY01      | Python OOP (Battle Arena)                                                                                                                                                                                                                                      | Week 13                   | Tue May 4  |
 | P01       | Image Tool, Part 1: `Color` operators, an RAII `Image` class, command-line parsing, six image-adjustment formulas                                                                                                                                              | Thu Mar 4                 | Tue Mar 30 |
 | P02       | Party Battle: heroes vs. monsters, a four-level hierarchy of ten character classes plus one of your own, teams that own their members, and a `Battle` graded by seeded logs (inheritance, abstract classes, virtual functions, Observer, dependency injection) | Thu Apr 1                 | Thu Apr 15 |
+| PY01      | Battle Arena in Python: a dataclass, properties, class methods, and unit tests, checked against seeded logs                                                                                                                                                    | Thu Apr 22                | Tue May 4  |
 | P03       | Image Tool, Part 2: filter hierarchy and pipeline, `Matrix<T>`, convolution kernels, Sobel edges (Strategy, Template Method, Adapter, Composite, Factory; unit tests)                                                                                          | Thu Apr 15                | Thu May 6  |
 | Q01 – Q10 | Quizzes, last 10–15 minutes of class                                                                                                                                                                                                                           | Thursdays, non-exam weeks | in class   |

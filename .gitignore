@@ -5,3 +5,4 @@
 temp.md
 build/
 .claude.md
+__pycache__/

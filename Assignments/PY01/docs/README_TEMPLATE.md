@@ -3,7 +3,7 @@
 **Name:** Your Name · **Course:** CMPS 2143 · **Date:** Tue May 4, 2027
 
 > Replace every *italic* line with your own writing, then delete these two quote lines.
-> Save this as `README.md` in your `PY01` folder.
+> Save this as `README.md` in your `PY01` folder. Print it from GitHub's rendered view, and hand it in at class on the due date.
 
 ## How to Run It
 

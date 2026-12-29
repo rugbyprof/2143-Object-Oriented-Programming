@@ -44,7 +44,7 @@ The lessons are numbered by topic. In class, we use them in this order:
 | Tue May 4 | [4](Lesson_04.md) and [2](Lesson_02.md) |
 | Thu May 6 | [8](Lesson_08.md) and [7](Lesson_07.md) |
 
-[PY01](../../Assignments/PY01/) uses Lessons 1, 5, 3, and 6. The [final exam study guide](../../Assignments/T04/) uses all eight.
+[PY01](../../Assignments/PY01/) uses Lessons 1, 5, 3, and 6. It's one of the four programming projects. There's no Python on the final exam.
 
 You need Python 3.10 or newer to run every example. Inside a lesson, later examples often use classes from earlier ones, so keep them in the same file.
 

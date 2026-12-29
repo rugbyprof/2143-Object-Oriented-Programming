@@ -21,7 +21,9 @@ date_due:
 # PY01: Battle Arena in Python
 
 **Assigned:** Thu Apr 22 · **Due:** Tue May 4, 2027
-**Submit:** your `PY01` folder, pushed to your repo by **11:59 p.m.** There's nothing to print.
+**Submit:** a printed copy of your README in class on Tue May 4, **and** your code and README pushed to your repo by **11:59 p.m.** that day.
+
+This is one of your four programming projects, so it counts the same way the others do. There's no Python on the final exam.
 
 ## Overview
 
@@ -97,7 +99,7 @@ Exam 3 is on April 29, and P03 is due on May 6, so don't leave this for the last
 | Tue Apr 27 | Read `arena.py`, run the tests once, and read Lessons 1 and 5 |
 | Wed Apr 28 | Parts 1 and 2, with Lessons 3 and 6 |
 | Sun May 2 | Parts 3 and 4, and all three battle logs match |
-| Tue May 4 | Your tests, your team, and your README |
+| Tue May 4 | Your tests, your team, and your README: printed for class, pushed by 11:59 p.m. |
 
 ## The Rules
 
@@ -157,7 +159,9 @@ python3 -m unittest -k Seeded
 
 ## What to Turn In
 
-Your whole `PY01` folder, with:
+**1. A printed copy of your README**, handed in at class on Tue May 4. Print it from GitHub's rendered view (or any Markdown preview), not as raw text.
+
+**2. Your whole `PY01` folder**, pushed to your repo by 11:59 p.m. that day, in your **Programs** folder: `your_repository/Programs/PY01`. It should have:
 
 - `arena.py`, finished
 - `test_arena.py`, with your tests at the bottom

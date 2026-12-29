@@ -304,9 +304,9 @@ Tentative; exam dates are confirmed in class. Holidays, the last day for a "W" a
 |  10   | Mar 30 – Apr 1  | Inheritance, virtual functions                                          | Q07; P01 due; P02 assigned |
 |  11   | Apr 6 – Apr 8   | Abstract classes, polymorphism, composition vs. inheritance             | Q08                    |
 |  12   | Apr 13 – Apr 15 | Templates and the standard library                                      | Q09; P02 due; P03 assigned |
-|  13   | Apr 20 – Apr 22 | Design principles and testing; **Python begins**                        | Q10                    |
+|  13   | Apr 20 – Apr 22 | Design principles and testing; **Python begins**                        | Q10; PY01 assigned     |
 |  14   | Apr 27 – Apr 29 | Python: encapsulation, properties, dataclasses                          | **Exam 3** (Thu Apr 29) |
-|  15   | May 4 – May 6   | Python: protocols, inheritance, ABCs; final review                      | P03 due                |
+|  15   | May 4 – May 6   | Python: protocols, inheritance, ABCs; final review                      | PY01 due; P03 due      |
 |   —   | Thu May 13      | **Final Exam**, 10:30 a.m. – 12:30 p.m.                                 |                        |
 
 ### Key Dates
@@ -314,11 +314,11 @@ Tentative; exam dates are confirmed in class. Holidays, the last day for a "W" a
 - **Exam 1:** Thursday, February 11 (week 4), covering weeks 1 – 3
 - **Exam 2:** Thursday, March 25 (week 9), covering weeks 5 – 8
 - **Exam 3:** Thursday, April 29 (week 14), covering weeks 10 – 13 (C++)
-- **Final Exam:** Thursday, May 13, 10:30 a.m. – 12:30 p.m., comprehensive, including Python
+- **Final Exam:** Thursday, May 13, 10:30 a.m. – 12:30 p.m., comprehensive, C++ only
 - **Spring Break:** March 15 – 19
 - **Quizzes:** when given, the last 10–15 minutes of class on Thursdays, in weeks without an exam
 - **Due dates:** always a class day; uploads are due in your repo by **11:59 p.m.** Worksheets are due the Tuesday after the week they cover (see [SCHEDULE.md](SCHEDULE.md))
-- **Programs:** P01 due Tue Mar 30 · P02 due Thu Apr 15 · P03 due Thu May 6. Bring a printed copy of your program's README to class on the due date
+- **Programs:** P01 due Tue Mar 30 · P02 due Thu Apr 15 · PY01 due Tue May 4 · P03 due Thu May 6. Bring a printed copy of your program's README to class on the due date
 
 ---
 
@@ -349,10 +349,11 @@ All work is due on a class day and must be uploaded to the student's course repo
 
 ### Projects
 
-Three programming projects require students to combine several major course concepts into larger software solutions:
+Four programming projects require students to combine several major course concepts into larger software solutions:
 
 - **P01 — Image Tool, Part 1:** a `Color` class with overloaded operators, an RAII `Image` class (exceptions, static factories), a command-line parser, and six published image-adjustment formulas (BT.601 grayscale, sepia, contrast, gamma, …).
 - **P02 — Party Battle:** heroes vs. monsters. A four-level hierarchy of ten character classes plus one of your own design, teams, and a `Battle` that runs them all without checking types (inheritance and runtime polymorphism). Graded by seeded, reproducible battle logs; an FTXUI arena view lets you watch or play.
+- **PY01 — Battle Arena in Python:** a small, one-file version of the party battle, with a dataclass, a property that guards its data, class methods, and unit tests. Graded by seeded, reproducible battle logs.
 - **P03 — Image Tool, Part 2:** a polymorphic filter pipeline, a `Matrix<T>` class template, convolution kernels, and Sobel edge detection, using the Strategy, Template Method, Adapter, Composite, and Factory patterns, with unit tests.
 
 Every project submission has two parts:
@@ -412,7 +413,7 @@ Study guides will identify the major material students should prepare for each e
 
 ### Final Examination
 
-The final examination will be comprehensive and will emphasize the major concepts developed throughout the semester.
+The final examination will be comprehensive and will emphasize the major concepts developed throughout the semester. All of the code on it is in C++. Python is assessed through PY01, and not on the final.
 
 Students should be prepared to:
 
@@ -422,9 +423,8 @@ Students should be prepared to:
 - use and interpret overloaded operators;
 - compare composition and inheritance;
 - reason about polymorphism;
-- work with templates and generic programming;
-- evaluate alternative software designs; and
-- write and explain object-oriented code in Python.
+- work with templates and generic programming; and
+- evaluate alternative software designs.
 
 The examination will emphasize understanding and application rather than memorization of isolated definitions.
 
@@ -458,7 +458,7 @@ The GitHub portfolio will be evaluated separately as part of the final course gr
 | Exams (3)                |      40% | Weeks 4, 9, 14               |
 | Quizzes                  |      20% | Thursdays, non-exam weeks    |
 | Final Examination        |      15% | Date in General Course Info  |
-| Programming Projects (3) |      10% | Printed README + repo upload |
+| Programming Projects (4) |      10% | Printed README + repo upload |
 | GitHub Portfolio         |      10% | Resume builder               |
 | Participation            |       5% | Just show up                 |
 | **Total**                | **100%** |                              |
