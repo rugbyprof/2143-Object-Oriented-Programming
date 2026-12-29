@@ -8,7 +8,7 @@
 | Yes | [W02](./W02/) | Constructors, const, and static | Building valid objects | Feb 2nd @ 11:59 PM | 36 |
 | Yes | [Q02](./Q02/) | Constructors, const, and static | Second quiz, from Worksheet 02 | Feb 4th @ 1:50 PM | 38 |
 | Yes | [W03](./W03/) | Operator Overloading and Streams | Natural interfaces for value types | Feb 9th @ 11:59 PM | 43 |
-| Yes | [T01-Exam_1](./T01-Exam_1/) | Exam 1 Study Guide | What to know from weeks 1 to 3, code to write from scratch, and 21 practice questions | Feb 11th @ 12:30 PM | 45 |
+| Yes | [T01](./T01/) | Exam 1 Study Guide | What to know from weeks 1 to 3, code to write from scratch, and 21 practice questions | Feb 11th @ 12:30 PM | 45 |
 | Yes | [Q03](./Q03/) | Operator Overloading | Third quiz, from Worksheet 03 | Feb 18th @ 1:50 PM | 52 |
 | Yes | [W04](./W04/) | Lifetime and Copy Semantics | Who owns the memory? Destructors, deep copies, and the Rule of Three | Feb 23rd @ 11:59 PM | 57 |
 | Yes | [Q04](./Q04/) | Lifetime and Copy Semantics | Fourth quiz, from Worksheet 04 | Feb 25th @ 1:50 PM | 59 |
@@ -17,6 +17,7 @@
 | Yes | [W06](./W06/) | RAII, Smart Pointers & Exceptions | Tying resources to objects, smart pointers and who owns what, and code that stays correct when something throws | Mar 9th @ 11:59 PM | 71 |
 | Yes | [Q06](./Q06/) | RAII, Smart Pointers & Exceptions | Sixth quiz, from Worksheet 06 | Mar 11th @ 1:50 PM | 73 |
 | Yes | [W07](./W07/) | Object Relationships & UML | Association, aggregation, and composition, delegation, and reading and drawing class diagrams | Mar 23rd @ 11:59 PM | 85 |
+| Yes | [T02](./T02/) | Exam 2 Study Guide | What to know from weeks 5 to 8, code to write from scratch, and 22 practice questions | Mar 25th @ 12:30 PM | 87 |
 | Yes | [P01](./P01/) | Image Tool, Part 1 — Colors, Images, and Real Formulas | Color class with operator overloading, an RAII Image class (static factory, exceptions), a command-line parser, and six published image-adjustment formulas | Mar 30th @ 11:59 PM | 92 |
 | Yes | [Q07](./Q07/) | Object Relationships & UML | Seventh quiz, from Worksheet 07 | Apr 1st @ 1:50 PM | 94 |
 | Yes | [W08](./W08/) | Inheritance | Is-a and has-a, base and derived classes, constructor chaining, overriding, virtual functions, and virtual destructors | Apr 6th @ 11:59 PM | 99 |
@@ -29,4 +30,4 @@
 | Yes | [W11](./W11/) | Designing with Objects | Cohesion and coupling, three SOLID principles, the Adapter, Composite, and Observer patterns, and unit testing | Apr 27th @ 11:59 PM | 120 |
 | Yes | [P03](./P03/) | Image Tool, Part 2 — Filters, Templates, and Kernels | Filter class hierarchy and polymorphic pipeline, a Matrix<T> class template, convolution kernels and Sobel edge detection; Strategy, Template Method, Adapter, Composite, and Factory patterns; unit tests | May 6th @ 11:59 PM | 129 |
 
-<sup>Last Updated: 2026-12-28 (Mon @ 18:37)</sup>
+<sup>Last Updated: 2026-12-28 (Mon @ 18:48)</sup>

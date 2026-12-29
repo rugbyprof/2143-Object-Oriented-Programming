@@ -1,0 +1,692 @@
+<title>CS 2143: Exam 2 Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Source+Sans+3:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --paper: #f5f6f2;
+    --paper-line: #dfe3da;
+    --ink: #1c211d;
+    --ink-soft: #55605a;
+    --rule: #c7cec4;
+    --accent: #2f6f5e;
+    --accent-soft: #e4ede9;
+    --amber: #9c5a1f;
+    --amber-soft: #f3e6d6;
+    --code-bg: #eceee7;
+    --code-border: #d3d8cd;
+    --shadow: rgba(20, 30, 24, 0.18);
+    --wrap-bg: #e4e6de;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #14181a;
+      --paper-line: #23282a;
+      --ink: #e9ece6;
+      --ink-soft: #a9b3aa;
+      --rule: #3a413b;
+      --accent: #6fc2a8;
+      --accent-soft: #1c2f29;
+      --amber: #e0a25f;
+      --amber-soft: #332417;
+      --code-bg: #1c211f;
+      --code-border: #333b34;
+      --shadow: rgba(0, 0, 0, 0.5);
+      --wrap-bg: #0c0f0d;
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #14181a;
+    --paper-line: #23282a;
+    --ink: #e9ece6;
+    --ink-soft: #a9b3aa;
+    --rule: #3a413b;
+    --accent: #6fc2a8;
+    --accent-soft: #1c2f29;
+    --amber: #e0a25f;
+    --amber-soft: #332417;
+    --code-bg: #1c211f;
+    --code-border: #333b34;
+    --shadow: rgba(0, 0, 0, 0.5);
+    --wrap-bg: #0c0f0d;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--wrap-bg);
+    color: var(--ink);
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    margin: 0;
+    padding: 2.5rem 1rem 4rem;
+  }
+
+  .wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.25rem;
+  }
+
+  .sheet {
+    width: 8.5in;
+    min-height: 11in;
+    flex: 0 0 auto;
+    background:
+      linear-gradient(var(--paper-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px),
+      var(--paper);
+    background-size: 0.25in 0.25in, 0.25in 0.25in, auto;
+    background-position: -1px -1px;
+    box-shadow: 0 12px 32px var(--shadow);
+    padding: 0.42in 0.62in;
+    position: relative;
+  }
+
+  .band {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.1in;
+    margin-bottom: 0.08in;
+  }
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1 {
+    font-family: "Archivo", sans-serif;
+    font-weight: 800;
+    font-size: 1.55rem;
+    letter-spacing: -0.01em;
+    margin: 0.05em 0 0;
+    text-wrap: balance;
+  }
+  .tagline {
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    margin-top: 0.08in;
+  }
+
+  .idbar {
+    display: flex;
+    gap: 1.4em;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.74rem;
+    color: var(--ink-soft);
+    margin-bottom: 0.12in;
+    flex-wrap: wrap;
+  }
+  .idbar span { white-space: nowrap; }
+  .fill {
+    display: inline-block;
+    border-bottom: 1px solid var(--ink-soft);
+    min-width: 1.6in;
+    height: 1.05em;
+  }
+
+  .part-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0.1in 0 0.06in;
+  }
+  .part-tag {
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 0.04em 0.5em;
+  }
+  .part-title {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+  }
+  .part-note {
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin-left: auto;
+  }
+
+  .copy {
+    font-size: 0.79rem;
+    line-height: 1.42;
+    margin: 0 0 0.08in;
+  }
+
+  ol.blanks {
+    margin: 0;
+    padding-left: 1.3em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.075in;
+  }
+  ol.blanks li {
+    font-size: 0.8rem;
+    line-height: 1.32;
+  }
+  .blank {
+    display: inline-block;
+    border-bottom: 1.3px solid var(--ink);
+    min-width: 1.15in;
+    height: 1em;
+    vertical-align: -0.15em;
+  }
+  code.k {
+    font-family: "JetBrains Mono", monospace;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 3px;
+    padding: 0.02em 0.32em;
+    font-size: 0.85em;
+  }
+
+  .wordbank {
+    margin-top: 0.08in;
+    border: 1px dashed var(--rule);
+    border-radius: 4px;
+    padding: 0.06in 0.14in;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.08in 0.3in;
+  }
+  .wordbank strong {
+    color: var(--ink);
+    font-family: "Source Sans 3", sans-serif;
+    font-weight: 600;
+    margin-right: 0.1in;
+  }
+
+  .snippet {
+    border-left: 3px solid var(--amber);
+    background: var(--amber-soft);
+    border-radius: 0 5px 5px 0;
+    padding: 0.06in 0.11in;
+    margin-bottom: 0.045in;
+  }
+  .snippet-head {
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--amber);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 0.04in;
+  }
+  pre {
+    margin: 0 0 0.06in;
+    overflow-x: auto;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0.06in 0.1in;
+  }
+  pre, pre code {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.6rem;
+    line-height: 1.2;
+    color: var(--ink);
+    white-space: pre;
+  }
+  .prompt {
+    font-size: 0.73rem;
+    line-height: 1.26;
+  }
+  .answer-rule {
+    display: block;
+    border-bottom: 1px solid var(--ink-soft);
+    height: 0.17in;
+    margin-top: 0.03in;
+  }
+
+  .twocol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in;
+  }
+  .twocol .span2 { grid-column: 1 / -1; }
+
+  ol.saq {
+    margin: 0;
+    padding-left: 1.25em;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05in;
+  }
+  ol.saq li {
+    font-size: 0.75rem;
+    line-height: 1.22;
+  }
+  ol.saq .answer-rule { margin-top: 0.02in; height: 0.11in; }
+  ol.saq .answer-rule + .answer-rule { margin-top: 0.03in; }
+
+  .diagram {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.62rem;
+    line-height: 1.3;
+    background: var(--code-bg);
+    border: 1px solid var(--code-border);
+    border-radius: 4px;
+    padding: 0.08in 0.14in;
+    margin: 0 0 0.08in;
+    white-space: pre;
+  }
+
+  .matchlist {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.05in;
+  }
+  .matchlist li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.3in;
+    font-size: 0.78rem;
+  }
+  .matchlist code.k { font-size: 0.82em; }
+  .verdict-blank {
+    display: inline-block;
+    border-bottom: 1.3px solid var(--ink);
+    min-width: 1.3in;
+    height: 1em;
+    flex: 0 0 auto;
+  }
+
+  .taskbox {
+    border: 1px dashed var(--rule);
+    border-radius: 5px;
+    background: var(--code-bg);
+    min-height: 1.9in;
+    padding: 0.08in 0.12in;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.62rem;
+    color: var(--ink-soft);
+    margin: 0 0 0.08in;
+  }
+  .taskbox .hint { font-style: italic; }
+
+  table.trace, table.cheat {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.74rem;
+    margin: 0 0 0.08in;
+  }
+  table.trace th, table.trace td,
+  table.cheat th, table.cheat td {
+    border: 1px solid var(--rule);
+    padding: 0.06in 0.09in;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.trace th, table.cheat th {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .predictgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.1in;
+    font-size: 0.75rem;
+  }
+  .predictgrid .obj { font-family: "JetBrains Mono", monospace; color: var(--accent); margin-bottom: 0.02in; }
+  .predictgrid dl { margin: 0; }
+  .predictgrid dt { display: inline-block; min-width: 0.6in; color: var(--ink-soft); }
+
+  .footer-rule {
+    position: absolute;
+    bottom: 0.3in;
+    left: 0.62in;
+    right: 0.62in;
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.68rem;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--rule);
+    padding-top: 0.06in;
+  }
+
+  @page { size: letter; margin: 0; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .wrap { gap: 0; align-items: stretch; }
+    .sheet {
+      box-shadow: none;
+      width: 8.5in;
+      min-height: 11in;
+      page-break-after: always;
+    }
+  }
+  @media (max-width: 9in) {
+    .sheet { width: 100%; min-width: 8.5in; }
+  }
+  pre, code, .diagram { font-variant-ligatures: none; }   /* show >= and != as typed */
+  .twocol { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }   /* long code lines must not squeeze the other column */
+  .compact table.cheat { font-size: 0.71rem; }   /* cheat-sheet page: tighter tables */
+  .compact table.cheat th, .compact table.cheat td { padding: 0.04in 0.08in; }
+</style>
+
+
+<div class="wrap">
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Object-Oriented Programming</div><h1>Exam 2 Study Guide</h1><div class="tagline">Weeks 5 to 8: what to know, what to be able to write, and practice for each part</div></div></div>
+<div class="snippet"><div class="snippet-head"><span>The exam</span><span>Thursday, March 25</span></div><table class="trace compact"><tr><th style="width:1.65in">When</th><th>What to bring</th><th>What's on it</th><th style="width:1.6in">What it's worth</th></tr><tr><td><strong>Thursday, March 25, 12:30 p.m.</strong>, in class (BO 103)</td><td>A pencil. Only the exam and a pencil can be on your desk. <strong>No calculators.</strong></td><td>Weeks 5 to 8: lifetime, ownership, exceptions, and object relationships. The exam is a <strong>subset</strong> of this guide.</td><td>The three exams together are 40% of your grade.</td></tr></table></div><p class="copy" style="margin-top:0.08in;"><strong>How to use this guide.</strong> Go down the checklists with a pencil, and only check a box if you could do it <strong>right now, on paper, with no notes</strong>. Study what's left. Then do the practice questions without your notes, and compare with a classmate. Most of them have code you can type in, so compile it and see if you were right. There's nothing to turn in. To save space, the code here leaves out <code class="k">std::</code>, except on <code class="k">std::move</code>.</p><p class="copy"><strong>Where to start.</strong> Look at what you missed on Quizzes 4, 5, and 6 and on W04 to W07. Object relationships and UML, from week 8, haven't been on a quiz yet, so give them extra time. For almost every question here, start by asking <strong>who owns this object, and when does it die?</strong> Drawing boxes and arrows helps. <strong>When you say no, always say why.</strong></p><div class="part-head"><span class="part-tag">week 5</span><span class="part-title">Lifetime and Copying</span><span class="part-note">W04</span></div><div class="twocol" style="gap:0.28in;align-items:start;margin-bottom:0.05in;"><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Trace when objects are built and destroyed, with blocks, loops, and early returns</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say if an object is on the stack or on the heap</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Spot a leak, a double delete, and a dangling pointer</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Match <code class="k">new</code> with <code class="k">delete</code>, and <code class="k">new[]</code> with <code class="k">delete[]</code></li></ul><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Draw memory after a shallow copy and after a deep one</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Tell the copy constructor from copy assignment</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Write the Big Three, and make <code class="k">a = a</code> safe</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say which classes need the Rule of Three</li></ul></div><div class="part-head"><span class="part-tag">week 6</span><span class="part-title">Move Semantics</span><span class="part-note">W05</span></div><div class="twocol" style="gap:0.28in;align-items:start;margin-bottom:0.05in;"><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Tell an lvalue from an rvalue</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say what <code class="k">std::move</code> does, and what it doesn't</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Write a move constructor and move assignment, with <code class="k">noexcept</code></li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say what you can still do with an object after it's moved from</li></ul><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say which of the five functions runs on a line, or none</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say what the compiler stops writing when you write one of the five</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Use <code class="k">= default</code> and <code class="k">= delete</code></li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Choose between the Rule of Five and the Rule of Zero</li></ul></div><div class="part-head"><span class="part-tag">week 7</span><span class="part-title">RAII, Smart Pointers, Exceptions</span><span class="part-note">W06</span></div><div class="twocol" style="gap:0.28in;align-items:start;margin-bottom:0.05in;"><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Write a class that gets a resource and gives it back</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Trace who owns what, with <code class="k">unique_ptr</code> and <code class="k">std::move</code></li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Count the owners of a <code class="k">shared_ptr</code>, and say what <code class="k">weak_ptr</code> is for</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Pick a plain object, a reference, or a smart pointer</li></ul><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Trace a <code class="k">throw</code>: what gets destroyed, and which <code class="k">catch</code> runs</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Put <code class="k">catch</code> blocks in the right order, and catch by <code class="k">const &amp;</code></li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Write your own exception class</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say if a function gives the basic guarantee, the strong one, or neither</li></ul></div>
+<div class="footer-rule"><span>2143 &middot; Exam 2 study guide &middot; Thu March 25</span><span>page 1 of 13</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Exam 2 Study Guide</div></div></div>
+<div class="part-head"><span class="part-tag">week 8</span><span class="part-title">Object Relationships and UML</span><span class="part-note">W07</span></div><div class="twocol" style="gap:0.28in;align-items:start;margin-bottom:0.05in;"><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Tell association, aggregation, and composition apart</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Read the relationship from a data member's type</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say what copying or destroying the whole does to its parts</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Let a class ask its parts to do the work</li></ul><ul style="list-style:none;margin:0;padding:0;font-size:0.79rem;line-height:1.36;"><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Turn a description into classes</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Read a UML class diagram, and turn it into code</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Draw one, with diamonds, arrows, and numbers</li><li style="padding-left:1.45em;text-indent:-1.45em;margin-bottom:0.035in;"><span style="display:inline-block;width:0.78em;height:0.78em;border:1.2px solid var(--ink-soft);border-radius:2px;margin-right:0.62em;vertical-align:-0.06em;text-indent:0;"></span>Say which rules a diagram shows but the compiler won't check</li></ul></div><div class="part-head"><span class="part-tag">words</span><span class="part-title">Words to Know</span><span class="part-note">say what each one means, in your own words</span></div><table class="trace compact"><tr><th style="width:1.15in">Topic</th><th>Words</th></tr><tr><td>Lifetime</td><td>stack, heap &middot; scope &middot; destructor &middot; leak, double delete, dangling pointer &middot; undefined behavior</td></tr><tr><td>Copy and move</td><td>shallow, deep &middot; copy constructor, copy assignment &middot; lvalue, rvalue &middot; moved-from &middot; Rule of Three, Five, Zero</td></tr><tr><td>Ownership</td><td>RAII &middot; <code class="k">unique_ptr</code>, <code class="k">shared_ptr</code>, <code class="k">weak_ptr</code> &middot; owner, borrower &middot; use count</td></tr><tr><td>Exceptions</td><td>throw, try, catch &middot; stack unwinding &middot; basic and strong guarantee &middot; <code class="k">noexcept</code></td></tr><tr><td>Relationships</td><td>association, aggregation, composition &middot; delegation &middot; UML, multiplicity</td></tr></table><div class="part-head"><span class="part-tag">code</span><span class="part-title">Write It from Scratch</span><span class="part-note">no notes, on paper</span></div><p class="copy" style="margin-bottom:0.04in;">For each one, write the code, and then check it against the second column. That's where most mistakes are.</p><table class="trace compact"><tr><th style="width:3.2in">Be able to write</th><th>Then check</th></tr><tr><td>A destructor and a copy constructor</td><td><code class="k">[]</code> on the delete; the copy makes its own array, and never deletes</td></tr><tr><td>Copy assignment</td><td>Check for self; build the new array <strong>before</strong> deleting the old one; <code class="k">return *this</code></td></tr><tr><td>A move constructor and move assignment</td><td><code class="k">noexcept</code>; the other object ends up with <code class="k">nullptr</code>; assignment frees the old array</td></tr><tr><td>A class that gets a resource and gives it back</td><td>What happens to copies? <code class="k">= delete</code> them, or write them</td></tr><tr><td>A function that takes or returns a <code class="k">unique_ptr</code></td><td><code class="k">std::move</code> where the caller hands it over; no <code class="k">delete</code> anywhere</td></tr><tr><td>An exception class, and a function that throws it</td><td>The message goes to <code class="k">runtime_error(...)</code>; check first, and change things after</td></tr><tr><td>A class declaration from a UML diagram</td><td>A filled diamond is a member; a hollow one is a pointer that you don't delete</td></tr></table>
+<div class="footer-rule"><span>2143 &middot; Exam 2 study guide &middot; Thu March 25</span><span>page 2 of 13</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Exam 2 Study Guide</div></div></div>
+<div class="part-head"><span class="part-tag">practice</span><span class="part-title">Lifetime and Copying</span></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 1</span><span>trace it</span></div><div class="prompt" style="margin-bottom:0.04in;">A <code class="k">Candle</code> prints <code class="k">+name</code> when it's built and <code class="k">-name</code> when it's destroyed. More questions use it later.</div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code>class Candle {
+public:
+    explicit Candle(const string &amp;name)
+        : name_(name) { cout &lt;&lt; "+" &lt;&lt; name_ &lt;&lt; " "; }
+    ~Candle() { cout &lt;&lt; "-" &lt;&lt; name_ &lt;&lt; " "; }
+    string name() const { return name_; }
+private:
+    string name_;
+};</code></pre><pre style="margin:0;"><code>Candle g("g");
+int light(int n) {
+    Candle c("c");
+    if (n == 0) return 0;
+    Candle d("d");
+    return n;
+}
+int main() {
+    Candle *p = new Candle("p");
+    for (int i = 0; i &lt; 2; i++) {
+        Candle x("x");
+        light(i);
+    }
+    Candle *q = p;
+    delete q;
+    cout &lt;&lt; "end ";
+}</code></pre></div><div style="height:0.07in;"></div><ol class="saq" style="gap:0.1in;"><li>What does the whole program print, from <code class="k">+g</code> to the end? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li><li>What does <code class="k">p</code> hold when <code class="k">end</code> is printed? Would <code class="k">delete p;</code> be all right there? Why? <span class="answer-rule" style="height:0.19in;"></span></li><li>Add the line <code class="k">new Candle("z");</code> inside the loop. What else gets printed, what doesn't, and why? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 2</span><span>what's wrong with this copy?</span></div><div class="prompt" style="margin-bottom:0.04in;">Class <code class="k">Mural</code> has <code class="k">int *colors_;</code>, which owns an array from <code class="k">new[]</code>, and <code class="k">int count_;</code>. The destructor is right: <code class="k">delete[] colors_;</code></div><div class="twocol" style="align-items:start;margin-bottom:0.04in;"><div><strong style="font-size:0.75rem;">Case A</strong><pre style="margin:0;"><code>Mural(const Mural &amp;o)
+    : colors_(o.colors_), count_(o.count_) {}</code></pre></div><div><strong style="font-size:0.75rem;">Case B</strong><pre style="margin:0;"><code>Mural &amp;operator=(const Mural &amp;o) {
+    for (int i = 0; i &lt; o.count_; i++)
+        colors_[i] = o.colors_[i];
+    count_ = o.count_;
+    return *this;
+}</code></pre></div></div><div class="twocol" style="align-items:start;margin-bottom:0.04in;"><div><strong style="font-size:0.75rem;">Case C</strong><pre style="margin:0;"><code>Mural(Mural &amp;&amp;o) noexcept
+    : colors_(o.colors_), count_(o.count_) {
+    delete[] o.colors_;
+    o.colors_ = nullptr;
+    o.count_ = 0;
+}</code></pre></div><div><strong style="font-size:0.75rem;">Case D</strong><pre style="margin:0;"><code>Mural &amp;operator=(const Mural &amp;o) {
+    if (*this == o) return *this;
+    // ... the rest is right
+}</code></pre></div></div><table class="trace"><tr><th style="width:0.5in">Case</th><th style="width:0.85in">Compiles?</th><th>What's wrong, and how would you fix it?</th></tr><tr><td>A</td><td style="height:0.34in;"></td><td style="height:0.34in;"></td></tr><tr><td>B</td><td style="height:0.34in;"></td><td style="height:0.34in;"></td></tr><tr><td>C</td><td style="height:0.34in;"></td><td style="height:0.34in;"></td></tr><tr><td>D</td><td style="height:0.34in;"></td><td style="height:0.34in;"></td></tr></table></div>
+<div class="footer-rule"><span>2143 &middot; Exam 2 study guide &middot; Thu March 25</span><span>page 3 of 13</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Exam 2 Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 3</span><span>safe, or not?</span></div><div class="prompt" style="margin-bottom:0.04in;">Each one compiles. Write <strong>fine</strong>, <strong>leak</strong>, or <strong>undefined behavior</strong>, and say why.</div><table class="trace"><tr><th style="width:1.95in">Code</th><th style="width:0.7in">Which?</th><th>Why?</th><th style="width:1.72in">Code</th><th style="width:0.7in">Which?</th><th>Why?</th></tr><tr><td><code class="k">int *p = new int(5);</code><br><code class="k">p = new int(6);</code><br><code class="k">delete p;</code></td><td style="height:0.5in;"></td><td style="height:0.5in;"></td><td><code class="k">int *p = new int(5);</code><br><code class="k">delete p;</code><br><code class="k">p = new int(6);</code><br><code class="k">delete p;</code></td><td style="height:0.5in;"></td><td style="height:0.5in;"></td></tr><tr><td><code class="k">int *p = new int(5);</code><br><code class="k">int *q = p;</code><br><code class="k">delete q;</code><br><code class="k">cout &lt;&lt; *p;</code></td><td style="height:0.5in;"></td><td style="height:0.5in;"></td><td><code class="k">int n = 5;</code><br><code class="k">int *p = &amp;n;</code><br><code class="k">delete p;</code></td><td style="height:0.5in;"></td><td style="height:0.5in;"></td></tr><tr><td><code class="k">vector&lt;int *&gt; v;</code><br><code class="k">v.push_back(new int(5));</code><br><code class="k">v.clear();</code></td><td style="height:0.5in;"></td><td style="height:0.5in;"></td><td><code class="k">int *p = nullptr;</code><br><code class="k">delete p;</code></td><td style="height:0.5in;"></td><td style="height:0.5in;"></td></tr></table></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 4</span><span>some of each</span></div><div class="twocol" style="align-items:start;"><div><pre style="margin:0;"><code>struct Backpack {
+    string owner;
+    vector&lt;string&gt; items;
+    int *weight;      // new int
+};</code></pre><div style="height:0.07in;"></div><pre style="margin:0;"><code>Backpack a{"Ana", {"rope"}, new int(12)};
+Backpack b = a;
+b.owner = "Ben";
+b.items.push_back("map");
+*b.weight = 20;
+cout &lt;&lt; a.owner &lt;&lt; " " &lt;&lt; a.items.size()
+     &lt;&lt; " " &lt;&lt; *a.weight;</code></pre></div><div><div class="prompt" style="margin-bottom:0.04in;">Draw <code class="k">a</code> and <code class="k">b</code>, and everything they point to on the heap, after the last assignment.</div><div class="taskbox" style="min-height:1.5in;"></div></div></div><div style="height:0.07in;"></div><ol class="saq" style="gap:0.1in;"><li>What does it print? <span class="blank" style="min-width:1.6in;"></span> Which members did b get its own copy of? <span class="blank" style="min-width:1.8in;"></span> </li><li>To stop the leak, a classmate adds <code class="k">~Backpack() { delete weight; }</code>. What happens now, and which functions are missing? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li><li>What's the easiest fix of all? How many of the special functions do you need then? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div><div class="part-head"><span class="part-tag">practice</span><span class="part-title">Moving</span></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 5</span><span>what's left?</span></div><div class="twocol" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;"><pre style="margin:0;"><code>vector&lt;int&gt; v{1, 2, 3};
+vector&lt;int&gt; w = std::move(v);
+std::move(w);
+int n = 5;
+int m = std::move(n);
+const vector&lt;int&gt; t{8, 9};
+vector&lt;int&gt; u = std::move(t);
+auto p = make_unique&lt;int&gt;(7);
+auto q = std::move(p);
+cout &lt;&lt; v.size() &lt;&lt; " " &lt;&lt; w.size() &lt;&lt; " "
+     &lt;&lt; n &lt;&lt; " " &lt;&lt; t.size() &lt;&lt; " "
+     &lt;&lt; (p == nullptr) &lt;&lt; " " &lt;&lt; *q;</code></pre><ol class="saq" style="gap:0.1in;"><li>What does it print? <span class="answer-rule" style="height:0.19in;"></span></li><li>Why doesn't <code class="k">std::move(w);</code> change w? <span class="answer-rule" style="height:0.19in;"></span></li><li>Moving n didn't change n. Why not? <span class="answer-rule" style="height:0.19in;"></span></li><li><code class="k">t</code> was moved from too. Why is it still full? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div></div>
+<div class="footer-rule"><span>2143 &middot; Exam 2 study guide &middot; Thu March 25</span><span>page 4 of 13</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Exam 2 Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 6</span><span>which ones run?</span></div><div class="twocol" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:center;margin-bottom:0.04in;"><pre style="margin:0;"><code>class Kite {
+public:
+    explicit Kite(const string &amp;color);       // prints K
+    Kite(const Kite &amp;other);                  // prints C
+    Kite(Kite &amp;&amp;other) noexcept;              // prints M
+    Kite &amp;operator=(const Kite &amp;other);       // prints c
+    Kite &amp;operator=(Kite &amp;&amp;other) noexcept;   // prints m
+    ~Kite();                                  // prints ~
+};
+void fly(Kite k);          void look(const Kite &amp;k);
+Kite make() { return Kite("tan"); }</code></pre><div class="prompt" style="margin-bottom:0;">Every function prints one letter. Capital letters <strong>build</strong> a kite, and small letters change one that's <strong>already there</strong>. Write what each line prints, in order. If it prints nothing, write <strong>none</strong>.</div></div><table class="trace"><tr><th>Line</th><th style="width:1in">Prints</th><th>Line</th><th style="width:1in">Prints</th></tr><tr><td><code class="k">Kite a("red");</code></td><td style="height:0.25in;"></td><td><code class="k">look(b);</code></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">Kite b = a;</code></td><td style="height:0.25in;"></td><td><code class="k">fly(std::move(b));</code></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">b = a;</code></td><td style="height:0.25in;"></td><td><code class="k">Kite d = make();</code></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">b = Kite("blue");</code></td><td style="height:0.25in;"></td><td><code class="k">a = c;</code></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">Kite c = std::move(a);</code></td><td style="height:0.25in;"></td><td><code class="k">Kite *p = &amp;c;</code></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">fly(b);</code></td><td style="height:0.25in;"></td><td><code class="k">delete new Kite(d);</code></td><td style="height:0.25in;"></td></tr></table><ol class="saq" style="gap:0.1in;"><li><code class="k">std::swap(b, c)</code> moves three times and copies nothing. Which three moves are they? (It needs a temporary.) <span class="answer-rule" style="height:0.19in;"></span></li><li>When main ends, how many <code class="k">~</code> get printed? <span class="blank" style="min-width:0.5in;"></span> Why isn't it more? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 7</span><span>what did the compiler write?</span></div><div class="prompt" style="margin-bottom:0.04in;">For each struct, write y or n: does it compile? If the second line compiles, does it really <strong>move</strong>, or does it copy?</div><table class="trace"><tr><th style="width:3.95in">Struct</th><th style="width:0.7in"><span style="text-transform:none;letter-spacing:0;">X b = a;</span></th><th style="width:1.3in"><span style="text-transform:none;letter-spacing:0;">X b = std::move(a);</span></th><th>Move or copy?</th></tr><tr><td><code class="k">struct A { vector&lt;int&gt; v; };</code></td><td style="height:0.26in;"></td><td style="height:0.26in;"></td><td style="height:0.26in;"></td></tr><tr><td><code class="k">struct B { unique_ptr&lt;int&gt; p; };</code></td><td style="height:0.26in;"></td><td style="height:0.26in;"></td><td style="height:0.26in;"></td></tr><tr><td><code class="k">struct C { vector&lt;int&gt; v; ~C() {} };</code></td><td style="height:0.26in;"></td><td style="height:0.26in;"></td><td style="height:0.26in;"></td></tr><tr><td><code class="k">struct D { D() = default; D(const D &amp;) = delete; };</code></td><td style="height:0.26in;"></td><td style="height:0.26in;"></td><td style="height:0.26in;"></td></tr><tr><td><code class="k">struct E { vector&lt;int&gt; v; E() = default; E(E &amp;&amp;) = default; };</code></td><td style="height:0.26in;"></td><td style="height:0.26in;"></td><td style="height:0.26in;"></td></tr></table><ol class="saq" style="gap:0.1in;"><li>Which one is slow, and nobody gets an error or a warning? How would you fix it? <span class="answer-rule" style="height:0.19in;"></span></li><li>Which rule do A and B follow? <span class="blank" style="min-width:1.4in;"></span> Why can't B be copied? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div>
+<div class="footer-rule"><span>2143 &middot; Exam 2 study guide &middot; Thu March 25</span><span>page 5 of 13</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Exam 2 Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 8 &mdash; Write It</span><span>all five</span></div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code>class Secret {
+public:
+    explicit Secret(const string &amp;text)
+        : text_(new string(text)) {}
+    string read() const {
+        return text_ ? *text_ : "(gone)";
+    }
+    // your five go here
+private:
+    string *text_;   // owns it; nullptr after a move
+};</code></pre><div><pre style="margin:0;"><code>Secret a("pie");
+Secret b = std::move(a);
+Secret c = a;
+a = b;
+b = std::move(b);
+cout &lt;&lt; a.read() &lt;&lt; " " &lt;&lt; b.read() &lt;&lt; " " &lt;&lt; c.read();</code></pre><div style="height:0.07in;"></div><div class="prompt" style="margin-bottom:0;">Write all five special functions. This one owns <strong>one</strong> string, not an array. Be careful: any Secret could be an empty one, and it still has to work. Then say what the code above prints: <span class="blank" style="min-width:1.7in;"></span></div></div></div><div style="height:0.07in;"></div><div class="taskbox" style="min-height:3.3in;"></div></div><div class="part-head"><span class="part-tag">practice</span><span class="part-title">Smart Pointers and RAII</span></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 9</span><span>pass it on</span></div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code>using Owner = unique_ptr&lt;Candle&gt;;   // a nickname
+
+Owner pass(Owner c) {
+    cout &lt;&lt; "pass ";
+    return c;
+}
+void burn(Owner c) {
+    cout &lt;&lt; "burn ";
+}</code></pre><pre style="margin:0;"><code>auto a = make_unique&lt;Candle&gt;("a");
+a = pass(std::move(a));
+auto b = make_unique&lt;Candle&gt;("b");
+burn(std::move(b));
+cout &lt;&lt; (b ? "yes " : "no ");
+a = make_unique&lt;Candle&gt;("c");
+vector&lt;Owner&gt; v;
+v.push_back(std::move(a));
+v.push_back(make_unique&lt;Candle&gt;("d"));
+v.pop_back();
+cout &lt;&lt; "end ";</code></pre></div><div style="height:0.07in;"></div><ol class="saq" style="gap:0.1in;"><li>What does it print, through the end of main? (Candle is from Question 1.) <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li><li>Which candle dies because of an <code class="k">=</code> sign? <span class="blank" style="min-width:0.5in;"></span> What would happen if you left out the <code class="k">std::move</code> in <code class="k">pass(std::move(a))</code>? <span class="answer-rule" style="height:0.19in;"></span></li><li>Nobody wrote <code class="k">delete</code>. Find the line where candle b dies, and say why it's that one. <span class="answer-rule" style="height:0.19in;"></span></li></ol></div>
+<div class="footer-rule"><span>2143 &middot; Exam 2 study guide &middot; Thu March 25</span><span>page 6 of 13</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Exam 2 Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 10</span><span>count the owners</span></div><table class="trace"><tr><th style="width:3in">Line</th><th style="width:1.35in">Owners of candle a</th><th>Why?</th></tr><tr><td><code class="k">auto a = make_shared&lt;Candle&gt;("a");</code></td><td>1</td><td style="height:0.25in;"></td></tr><tr><td><code class="k">weak_ptr&lt;Candle&gt; w = a;</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">vector&lt;shared_ptr&lt;Candle&gt;&gt; v(3, a);</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">auto b = std::move(v[0]);</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">v.pop_back();</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">Candle *r = b.get();</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">a = make_shared&lt;Candle&gt;("z");</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">v.clear();</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td><code class="k">b.reset();</code></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr></table><ol class="saq" style="gap:0.1in;"><li>Which line prints <code class="k">-a</code>? <span class="blank" style="min-width:1.4in;"></span> Would using <code class="k">r</code> after that line be all right? Why? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 11 &mdash; Write It</span><span>peace and quiet</span></div><div class="prompt" style="margin-bottom:0.04in;">RAII isn't only for memory. Write a class <code class="k">Quiet</code> that sets a volume to 0, and puts the old volume back when it's destroyed. Copying a Quiet should be a compile error.</div><div class="twocol" style="align-items:center;"><pre style="margin:0;"><code>int volume = 8;
+try {
+    Quiet q(volume);    // sets volume to 0
+    cout &lt;&lt; volume &lt;&lt; " ";
+    throw runtime_error("the phone rang");
+} catch (const exception &amp;e) {
+    cout &lt;&lt; volume &lt;&lt; " " &lt;&lt; e.what();
+}</code></pre><div><ol class="saq" style="gap:0.1in;"><li>With your class, what does this print? <span class="answer-rule" style="height:0.19in;"></span></li><li>What could go wrong if you could copy one? <span class="answer-rule" style="height:0.19in;"></span></li><li>Why not just write <code class="k">volume = 8;</code> at the end of the <code class="k">try</code>? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div></div><div style="height:0.07in;"></div><div class="taskbox" style="min-height:1.75in;"><span class="hint">class Quiet {</span></div></div>
+<div class="footer-rule"><span>2143 &middot; Exam 2 study guide &middot; Thu March 25</span><span>page 7 of 13</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Exam 2 Study Guide</div></div></div>
+<div class="part-head"><span class="part-tag">practice</span><span class="part-title">When Things Go Wrong</span><span class="part-note">exceptions, and a few more pointers</span></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 12</span><span>it compiles, and then&hellip;</span></div><div class="twocol" style="align-items:start;margin-bottom:0.04in;"><div><strong style="font-size:0.75rem;">Case A</strong><pre style="margin:0;"><code>Candle *r = new Candle("r");
+shared_ptr&lt;Candle&gt; a(r);
+shared_ptr&lt;Candle&gt; b(r);</code></pre></div><div><strong style="font-size:0.75rem;">Case B (clang warns you)</strong><pre style="margin:0;"><code>Candle *best() {
+    auto c = make_unique&lt;Candle&gt;("c");
+    return c.get();
+}
+// cout &lt;&lt; best()-&gt;name();</code></pre></div></div><div class="twocol" style="align-items:start;margin-bottom:0.04in;"><div><strong style="font-size:0.75rem;">Case C</strong><pre style="margin:0;"><code>try {
+    throw new runtime_error("oops");
+} catch (const exception &amp;e) {
+    cout &lt;&lt; e.what();
+}</code></pre></div><div><strong style="font-size:0.75rem;">Case D</strong><pre style="margin:0;"><code>auto a = make_unique&lt;Candle&gt;("a");
+auto b = std::move(a);
+cout &lt;&lt; a-&gt;name();</code></pre></div></div><table class="trace"><tr><th style="width:0.5in">Case</th><th>What happens when it runs?</th><th>What's the fix?</th></tr><tr><td>A</td><td style="height:0.34in;"></td><td style="height:0.34in;"></td></tr><tr><td>B</td><td style="height:0.34in;"></td><td style="height:0.34in;"></td></tr><tr><td>C</td><td style="height:0.34in;"></td><td style="height:0.34in;"></td></tr><tr><td>D</td><td style="height:0.34in;"></td><td style="height:0.34in;"></td></tr></table></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 13 &mdash; Write It</span><span>the snack machine</span></div><div class="twocol" style="align-items:center;"><pre style="margin:0;"><code>void Snacks::buy(int slot) {
+    --count_[slot];
+    if (money_ &lt; price_[slot])
+        throw runtime_error("add more money");
+    money_ -= price_[slot];
+    sold_.push_back(slot);    // might throw
+}</code></pre><ol class="saq" style="gap:0.1in;"><li>Slot 0 has 1 snack left, and it costs 75. The machine has 50 in it. After <code class="k">buy(0)</code> throws, how many snacks does the machine think it has? <span class="blank" style="min-width:0.5in;"></span> </li><li>Does <code class="k">buy</code> give the strong guarantee? What did it do in the wrong order? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li></ol></div><div style="height:0.07in;"></div><div class="prompt" style="margin-bottom:0.04in;">Rewrite <code class="k">buy</code> so that it either works or changes nothing. If the slot is empty, throw a <code class="k">SoldOut</code>. Then write the class <code class="k">SoldOut</code>, a kind of <code class="k">runtime_error</code>. It's built from a slot number, <code class="k">slot()</code> returns that number, and <code class="k">what()</code> says <code class="k">slot 4 is sold out</code>.</div><div class="taskbox" style="min-height:2.35in;"></div></div>
+<div class="footer-rule"><span>2143 &middot; Exam 2 study guide &middot; Thu March 25</span><span>page 8 of 13</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Exam 2 Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 14</span><span>follow the throw</span></div><div class="twocol" style="align-items:start;margin-bottom:0.04in;"><pre style="margin:0;"><code>void cook(int n) {
+    Candle c("cook");
+    if (n &lt; 0) throw invalid_argument("cold");
+    if (n &gt; 9) throw runtime_error("too hot");
+    cout &lt;&lt; "cooked ";
+}</code></pre><pre style="margin:0;"><code>void serve(int n) {
+    try {
+        Candle t("try");
+        cook(n);
+        cout &lt;&lt; "served ";
+    } catch (const invalid_argument &amp;e) {
+        cout &lt;&lt; "fixed ";
+    }
+    cout &lt;&lt; "after ";
+}</code></pre></div><div class="prompt" style="margin-bottom:0.04in;">main runs <code class="k">try { serve(n); } catch (const exception &amp;e) { cout &lt;&lt; e.what() &lt;&lt; " "; }</code></div><table class="trace"><tr><th style="width:0.6in">n</th><th>Prints</th></tr><tr><td>5</td><td style="height:0.29in;"></td></tr><tr><td>&minus;1</td><td style="height:0.29in;"></td></tr><tr><td>12</td><td style="height:0.29in;"></td></tr></table><ol class="saq" style="gap:0.1in;"><li>With 12, <code class="k">after</code> never gets printed. Why? Where does the program go next? <span class="answer-rule" style="height:0.19in;"></span></li><li>If main had no <code class="k">try</code>, what would happen with 12? <span class="blank" style="min-width:1.8in;"></span> With &minus;1? <span class="blank" style="min-width:1.8in;"></span> </li></ol></div><div class="part-head"><span class="part-tag">practice</span><span class="part-title">Object Relationships and UML</span><span class="part-note">not on a quiz yet</span></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 15 &mdash; Write It</span><span>let them do it</span></div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code>class Line {
+public:
+    double price() const;
+    int count() const;
+    // ...
+};
+class Shopper {
+public:
+    int points() const;
+    // ...
+};
+class Receipt {
+public:
+    const vector&lt;Line&gt; &amp;lines() const;
+    const Shopper &amp;shopper() const;
+private:
+    vector&lt;Line&gt; lines_;
+    const Shopper *shopper_;
+};</code></pre><div><pre style="margin:0;"><code>// in main, for a Receipt named r:
+double total = 0;
+for (const Line &amp;x : r.lines())
+    total += x.price() * x.count();
+if (r.shopper().points() &gt;= 100)
+    total = total * 0.9;
+
+// we want main to say only this:
+double total = r.total();</code></pre><div style="height:0.07in;"></div><div class="prompt" style="margin-bottom:0;">Give each class the part of the job that it knows about. Write the bodies of <code class="k">Line::cost</code>, <code class="k">Shopper::getsDiscount</code>, and <code class="k">Receipt::total</code>.</div></div></div><div style="height:0.07in;"></div><div class="taskbox" style="min-height:1.4in;"></div><ol class="saq" style="gap:0.1in;"><li>The discount moves to 200 points. How many places change, if ten files have the old loop? <span class="blank" style="min-width:0.4in;"></span> With your version? <span class="blank" style="min-width:0.4in;"></span> </li><li>Which of Receipt's two getters would you take out now? Why? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div>
+<div class="footer-rule"><span>2143 &middot; Exam 2 study guide &middot; Thu March 25</span><span>page 9 of 13</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Exam 2 Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 16</span><span>closing the museum</span></div><div class="twocol" style="align-items:center;margin-bottom:0.04in;"><pre style="margin:0;"><code>class Museum {
+public:
+    void insure(const Agent &amp;agent);
+private:
+    Lobby lobby_;
+    vector&lt;unique_ptr&lt;Exhibit&gt;&gt; exhibits_;
+    vector&lt;const Guide *&gt; guides_;
+    shared_ptr&lt;Logo&gt; logo_;   // shared with the shop
+    Museum *sister_ = nullptr;
+};</code></pre><div><div class="prompt" style="margin-bottom:0;">For each class, name its relationship with Museum, say how many one museum can have, and say what happens to them when the museum is destroyed.</div></div></div><table class="trace"><tr><th style="width:1.2in">Class</th><th style="width:1.4in">Relationship</th><th style="width:1in">How many?</th><th>When the museum is destroyed</th></tr><tr><td>Agent</td><td style="height:0.25in;"></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td>Lobby</td><td style="height:0.25in;"></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td>Exhibit</td><td style="height:0.25in;"></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td>Guide</td><td style="height:0.25in;"></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td>Logo</td><td style="height:0.25in;"></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td>Museum (sister)</td><td style="height:0.25in;"></td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr></table><ol class="saq" style="gap:0.1in;"><li>Can you copy a Museum? <span class="blank" style="min-width:0.5in;"></span> Can you move one? <span class="blank" style="min-width:0.5in;"></span> Which member decides that? <span class="answer-rule" style="height:0.19in;"></span></li><li>Why is <code class="k">sister_</code> a pointer, and not a Museum? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 17</span><span>who got the credit?</span></div><div class="twocol" style="align-items:start;"><pre style="margin:0;"><code>struct Musician { string name; int gigs = 0; };
+class Band {
+public:
+    void add(Musician *m) { members_.push_back(m); }
+    void play() {
+        for (Musician *m : members_) ++m-&gt;gigs;
+    }
+private:
+    vector&lt;Musician *&gt; members_;
+};
+class Solo {
+public:
+    explicit Solo(const Musician &amp;m) : star_(m) {}
+    void play() { ++star_.gigs; }
+    int gigs() const { return star_.gigs; }
+private:
+    Musician star_;
+};</code></pre><div><pre style="margin:0;"><code>Musician ana{"Ana"}, bo{"Bo"};
+Band jazz;
+jazz.add(&amp;ana);
+jazz.add(&amp;bo);
+{
+    Band rock = jazz;
+    rock.play();
+    rock.add(&amp;ana);
+    rock.play();
+}
+jazz.play();
+Solo solo(ana);
+solo.play();
+cout &lt;&lt; ana.gigs &lt;&lt; " " &lt;&lt; bo.gigs
+     &lt;&lt; " " &lt;&lt; solo.gigs();</code></pre><div style="height:0.07in;"></div><div class="prompt" style="margin-bottom:0;">What does it print? <span class="blank" style="min-width:1in;"></span></div></div></div><div style="height:0.07in;"></div><ol class="saq" style="gap:0.1in;"><li>How many Musician objects were ever made? <span class="blank" style="min-width:0.5in;"></span> Which line made the last one? <span class="blank" style="min-width:1.6in;"></span> </li><li>Is jazz a copy of the musicians, or of something else? What did <code class="k">Band rock = jazz;</code> copy? <span class="answer-rule" style="height:0.19in;"></span></li><li>Which class uses composition? Which uses aggregation? Point to the line that tells you. <span class="answer-rule" style="height:0.19in;"></span></li><li>What has to be true about ana and bo for Band to be safe? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div>
+<div class="footer-rule"><span>2143 &middot; Exam 2 study guide &middot; Thu March 25</span><span>page 10 of 13</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Exam 2 Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 18</span><span>read a diagram</span></div><svg viewBox="0 0 640 176" style="display:block;margin:0.04in auto;width:6.67in;height:auto;"><rect x="5" y="30" width="120" height="43" fill="#fff" stroke="#1c211d" stroke-width="1.3"/><text x="65" y="45.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">Festival</text><line x1="5" y1="52" x2="125" y2="52" stroke="#1c211d" stroke-width="1"/><text x="11" y="65.5" font-size="9.5" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">- year: int</text><rect x="215" y="3" width="190" height="90" fill="#fff" stroke="#1c211d" stroke-width="1.3"/><text x="310" y="18.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">Stage</text><line x1="215" y1="25" x2="405" y2="25" stroke="#1c211d" stroke-width="1"/><text x="221" y="38.5" font-size="9.5" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">- name: string</text><line x1="215" y1="46" x2="405" y2="46" stroke="#1c211d" stroke-width="1"/><text x="221" y="59.5" font-size="9.5" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">+ book(act: Act): bool</text><text x="221" y="72.5" font-size="9.5" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">+ isFull(): bool</text><text x="221" y="85.5" font-size="9.5" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">+ open(w: Weather): void</text><rect x="515" y="30" width="120" height="43" fill="#fff" stroke="#1c211d" stroke-width="1.3"/><text x="575" y="45.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">Act</text><line x1="515" y1="52" x2="635" y2="52" stroke="#1c211d" stroke-width="1"/><text x="521" y="65.5" font-size="9.5" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">- name: string</text><rect x="255" y="150" width="110" height="22" fill="#fff" stroke="#1c211d" stroke-width="1.3"/><text x="310" y="165.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">Weather</text><rect x="515" y="150" width="120" height="22" fill="#fff" stroke="#1c211d" stroke-width="1.3"/><text x="575" y="165.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1c211d" font-family="'JetBrains Mono',Menlo,monospace">Agent</text><line x1="125" y1="52" x2="215" y2="52" stroke="#1c211d" stroke-width="1.3"/><polygon points="125,52 133,57 141,52 133,47" fill="#1c211d" stroke="#1c211d" stroke-width="1.2"/><text x="209" y="47" font-size="10" text-anchor="end" fill="#9c5a1f" font-family="'JetBrains Mono',Menlo,monospace">1..*</text><line x1="405" y1="52" x2="515" y2="52" stroke="#1c211d" stroke-width="1.3"/><polygon points="405,52 413,57 421,52 413,47" fill="#fff" stroke="#1c211d" stroke-width="1.2"/><text x="509" y="47" font-size="10" text-anchor="end" fill="#9c5a1f" font-family="'JetBrains Mono',Menlo,monospace">0..8</text><text x="425" y="46" font-size="10" text-anchor="start" fill="#9c5a1f" font-family="'JetBrains Mono',Menlo,monospace">*</text><line x1="310" y1="99" x2="310" y2="150" stroke="#1c211d" stroke-width="1.3" stroke-dasharray="5 4"/><polyline points="305,141 310,150 315,141" fill="none" stroke="#1c211d" stroke-width="1.3"/><line x1="575" y1="73" x2="575" y2="150" stroke="#1c211d" stroke-width="1.3"/><polyline points="570,141 575,150 580,141" fill="none" stroke="#1c211d" stroke-width="1.3"/><text x="582" y="145" font-size="10" text-anchor="start" fill="#9c5a1f" font-family="'JetBrains Mono',Menlo,monospace">1</text></svg><table class="trace"><tr><th style="width:3.1in"></th><th style="width:0.55in">y / n</th><th>How does the diagram say so?</th></tr><tr><td>Can a festival have no stages?</td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td>Can an act play on two stages?</td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td>If a stage is destroyed, are its acts destroyed too?</td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td>Does a Stage keep a Weather object?</td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr><tr><td>Can main change a stage's name directly?</td><td style="height:0.25in;"></td><td style="height:0.25in;"></td></tr></table><div class="prompt" style="margin:0.06in 0 0.04in;">Write the definition of <code class="k">Stage</code>, with no function bodies. Add a constructor.</div><div class="taskbox" style="min-height:2.3in;"><span class="hint">class Stage {</span></div><ol class="saq" style="gap:0.1in;"><li>Which part of the diagram can't the compiler check for you? Which function has to check it? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div>
+<div class="footer-rule"><span>2143 &middot; Exam 2 study guide &middot; Thu March 25</span><span>page 11 of 13</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Exam 2 Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 19</span><span>design it</span></div><div class="prompt" style="margin-bottom:0.04in;">A food truck has one grill, and a menu with at least one item on it. Each item has a name and a price. An order lists the items that somebody bought, with how many of each. A driver can work for several trucks, and a truck might not have a driver today.</div><ol class="saq" style="gap:0.1in;"><li>Which nouns should be classes? Which ones are only data members? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li><li>&ldquo;How many of each&rdquo; doesn't belong to the menu item. Why not? What class does it need? <span class="answer-rule" style="height:0.19in;"></span></li></ol><div class="prompt" style="margin:0.04in 0;">Draw the UML diagram. Class names are enough. Show every diamond, arrow, and number.</div><div class="taskbox" style="min-height:2.1in;"></div></div><div class="part-head"><span class="part-tag">practice</span><span class="part-title">Putting It Together</span></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 20 &mdash; True or False</span><span>if it's false, fix it</span></div><table class="trace"><tr><th style="width:3.9in"></th><th style="width:0.55in">T / F</th><th>If it's false, what would make it true?</th></tr><tr><td><code class="k">delete p;</code> sets p to <code class="k">nullptr</code>.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td>If you write a destructor, you don't get a copy constructor.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td>Once you've moved from an object, you can't use it again.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td>You can return a <code class="k">unique_ptr</code> from a function.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td>A <code class="k">shared_ptr</code>'s object is deleted when its first owner goes away.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td><code class="k">catch (const exception &amp;e)</code> catches anything that's thrown.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td>If a <code class="k">noexcept</code> function throws, the program ends.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td>In a UML diagram, the diamond touches the part.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td>In aggregation, the whole deletes its parts.</td><td>T / F</td><td style="height:0.25in;"></td></tr><tr><td>When a constructor throws, that object's destructor doesn't run.</td><td>T / F</td><td style="height:0.25in;"></td></tr></table></div>
+<div class="footer-rule"><span>2143 &middot; Exam 2 study guide &middot; Thu March 25</span><span>page 12 of 13</span></div>
+</section>
+
+<section class="sheet">
+<div class="band"><div><div class="eyebrow">CS 2143 &middot; Exam 2 Study Guide</div></div></div>
+<div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 21</span><span>from usage to class</span></div><div class="twocol" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;margin-bottom:0.04in;"><pre style="margin:0;"><code>Inbox mine("ana", 2);         // room for 2 messages
+mine.deliver(make_unique&lt;Message&gt;("hi"));
+const Inbox &amp;view = mine;
+cout &lt;&lt; view.size() &lt;&lt; view.newest().text();
+Inbox work = std::move(mine);
+// Inbox copy = work;            doesn't compile
+try {
+    work.deliver(make_unique&lt;Message&gt;("lunch?"));
+    work.deliver(make_unique&lt;Message&gt;("hello??"));
+} catch (const InboxFull &amp;e) {
+    cout &lt;&lt; e.what() &lt;&lt; e.limit();
+}
+unique_ptr&lt;Message&gt; m = work.takeOldest();</code></pre><div class="prompt" style="margin-bottom:0;">Nobody gave you <code class="k">Inbox</code> or <code class="k">InboxFull</code>. Work backward from how they're used, and write the <strong>definitions</strong>: every data member and its type, and a declaration for every function. You don't need the bodies. <code class="k">Message</code> is already written.</div></div><div class="taskbox" style="min-height:3.3in;"></div><ol class="saq" style="gap:0.1in;"><li>How many of the five special functions did you write? <span class="blank" style="min-width:0.5in;"></span> Why does <code class="k">Inbox copy = work;</code> fail anyway? <span class="answer-rule" style="height:0.19in;"></span></li></ol></div><div class="snippet" style="margin-top:0.08in;"><div class="snippet-head"><span>Question 22</span><span>in your own words</span></div><ol class="saq" style="gap:0.1in;"><li>Why does a class with a raw owning pointer need five functions, when a class with a <code class="k">vector</code> needs none? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li><li>A function has three <code class="k">return</code>s and calls two functions that might throw. Why is one local object with a destructor better than cleaning up by hand? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li><li>Give your own example of a composition and an aggregation. What question did you ask to tell them apart? <span class="answer-rule" style="height:0.19in;"></span><span class="answer-rule" style="height:0.19in;"></span></li></ol></div>
+<div class="footer-rule"><span>2143 &middot; Exam 2 study guide &middot; Thu March 25</span><span>page 13 of 13</span></div>
+</section>
+
+</div>
